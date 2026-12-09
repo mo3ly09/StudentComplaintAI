@@ -1,0 +1,70 @@
+STUDENT COMPLAINT AI - EDA SUMMARY
+============================================================
+Training records analysed: 273
+Complaint categories: 5
+Severity levels: 4
+Primary departments: 10
+Unique complaint groups: 153
+
+CATEGORY DISTRIBUTION
+------------------------------------------------------------
+Category
+Infrastructure    114
+Technical          58
+Academic           48
+Finance            29
+Administrative     24
+
+SEVERITY DISTRIBUTION
+------------------------------------------------------------
+Severity
+Urgent    97
+Medium    79
+High      75
+Low       22
+
+PRIMARY DEPARTMENT DISTRIBUTION
+------------------------------------------------------------
+Primary_Department
+Maintenance            79
+IT                     56
+Department Head        52
+Finance                21
+Transport & Parking    21
+Student Welfare        17
+Library                12
+Proctorial              8
+Registrar               4
+Canteen                 3
+
+CLASS IMBALANCE
+------------------------------------------------------------
+Largest category: Infrastructure
+Smallest category: Administrative
+Imbalance ratio: 4.75:1
+
+COMPLAINT LENGTH STATISTICS
+------------------------------------------------------------
+Minimum words: 4
+Maximum words: 94
+Mean words: 17.97
+Median words: 15.00
+
+COMPLAINT GROUP STATISTICS
+------------------------------------------------------------
+Unique groups: 153
+Largest group size: 8
+Mean group size: 1.78
+
+REPEATED TEXT ANALYSIS
+------------------------------------------------------------
+Repeated records: 5
+Texts with conflicting categories: 0
+Texts with conflicting severity labels: 0
+Texts assigned to multiple complaint groups: 0
+
+Independent test data was not used.
+No complaint descriptions were exported.
+Five research figures were generated.
+
+Exploratory data analysis completed successfully.
