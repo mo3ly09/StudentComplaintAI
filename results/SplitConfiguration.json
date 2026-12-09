@@ -1,0 +1,42 @@
+{
+    "RandomSeed": 42,
+    "NumberOfFolds": 5,
+    "SelectedFold": 3,
+    "TargetValidationFraction": 0.2,
+    "ActualValidationFraction": 0.20149253731343283,
+    "OriginalTrainingPool": 273,
+    "RemovedRepeatedTexts": 5,
+    "TrainingRecords": 214,
+    "ValidationRecords": 54,
+    "TestingRecords": 59,
+    "LabelMapping": {
+        "Academic": 0,
+        "Administrative": 1,
+        "Finance": 2,
+        "Infrastructure": 3,
+        "Technical": 4
+    },
+    "Checksums": {
+        "TrainingPool": "c5045648cbd3d19bc563d7b28312e67779d67c0d4e49bfebef9f25335f0629f7",
+        "Training": "00ecdc09e1e0eda155b857023eb748e2995928ef7933aeeaa8d32439a62f47d2",
+        "Validation": "d6ef4031d278e3f38bb2c7d5e121169851bf39fa6bf55e5f313a431a91c52589",
+        "Testing": "6ab53a1b7798684c2662007cad63587514cac2384796831499b345ccc5b27dd0"
+    },
+    "LeakageChecks": [
+        {
+            "Comparison": "Training vs Validation",
+            "GroupOverlap": 0,
+            "TextOverlap": 0
+        },
+        {
+            "Comparison": "Training vs Testing",
+            "GroupOverlap": 0,
+            "TextOverlap": 0
+        },
+        {
+            "Comparison": "Validation vs Testing",
+            "GroupOverlap": 0,
+            "TextOverlap": 0
+        }
+    ]
+}

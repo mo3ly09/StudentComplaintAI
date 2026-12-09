@@ -1,0 +1,37 @@
+STUDENT COMPLAINT AI - DATASET SPLIT SUMMARY
+============================================================
+Original training pool: 273
+Repeated texts removed: 5
+Unique training pool: 268
+Final training records: 214
+Final validation records: 54
+Independent test records: 59
+Random seed: 42
+Selected fold: 3
+
+COMPLAINT GROUP DISTRIBUTION
+------------------------------------------------------------
+Training groups: 121
+Validation groups: 32
+Testing groups: 33
+
+CATEGORY DISTRIBUTION
+------------------------------------------------------------
+                Training  Validation
+Category                            
+Academic              34           9
+Administrative        19           5
+Finance               23           6
+Infrastructure        91          23
+Technical             47          11
+
+DATA LEAKAGE VERIFICATION
+------------------------------------------------------------
+Training vs Validation: Group overlap = 0, Text overlap = 0
+Training vs Testing: Group overlap = 0, Text overlap = 0
+Validation vs Testing: Group overlap = 0, Text overlap = 0
+
+All five categories are represented in both splits.
+Original training pool remains unchanged.
+Independent test dataset remains unchanged.
+Dataset splitting completed successfully.
