@@ -1,0 +1,110 @@
+﻿============================================================
+STUDENT COMPLAINT AI - DATASET AUDIT
+============================================================
+
+Training Dataset
+------------------------------------------------------------
+Total records: 273
+Total columns: 12
+Duplicate rows: 0
+
+Missing Values:
+ID                         0
+Timestamp                  0
+Gender                     0
+Semester                   0
+Student_Dept               0
+Complaint_Description      0
+Category                   0
+Responsible_Departments    0
+Primary_Department         0
+Aspects                    0
+Severity                   0
+Complaint_Group_ID         0
+
+Complaint Category Distribution:
+Category
+Infrastructure    114
+Technical          58
+Academic           48
+Finance            29
+Administrative     24
+
+Complaint Severity Distribution:
+Severity
+Urgent    97
+Medium    79
+High      75
+Low       22
+
+Unique Complaint Groups:
+153
+
+Empty Complaint Texts: 0
+Unique Complaint Texts: 268
+Repeated Complaint Texts: 5
+
+Testing Dataset
+------------------------------------------------------------
+Total records: 59
+Total columns: 12
+Duplicate rows: 0
+
+Missing Values:
+ID                         0
+Timestamp                  0
+Gender                     0
+Semester                   0
+Student_Dept               0
+Complaint_Description      0
+Category                   0
+Responsible_Departments    0
+Primary_Department         0
+Aspects                    0
+Severity                   0
+Complaint_Group_ID         0
+
+Complaint Category Distribution:
+Category
+Infrastructure    29
+Academic          16
+Technical          7
+Finance            4
+Administrative     3
+
+Complaint Severity Distribution:
+Severity
+High      23
+Medium    20
+Urgent    11
+Low        5
+
+Unique Complaint Groups:
+33
+
+Empty Complaint Texts: 0
+Unique Complaint Texts: 59
+Repeated Complaint Texts: 0
+
+DATA LEAKAGE VERIFICATION
+------------------------------------------------------------
+Overlapping Complaint Groups: 0
+Overlapping Complaint Texts: 0
+No exact text or complaint group overlap detected.
+
+DATASET INTEGRITY
+------------------------------------------------------------
+train.csv: 42827688fea7e114ce61cf7b72a20cec7ba8b31de3c0ca3c59a50415aa7229fe
+test.csv: b62b5b334389e9171f6d819ca80d98f72aa593a5a3f5d0b4738398f9aa409aaa
+
+DATASET SUMMARY
+------------------------------------------------------------
+Total Records: 332
+Training Records: 273
+Testing Records: 59
+Total Categories: 5
+Total Severity Levels: 4
+Total Complaint Groups: 186
+
+Dataset audit completed successfully.
+============================================================
