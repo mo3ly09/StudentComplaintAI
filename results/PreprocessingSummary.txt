@@ -1,0 +1,23 @@
+STUDENT COMPLAINT AI - PREPROCESSING SUMMARY
+============================================================
+Original records: 332
+Retained records: 296
+Redacted records: 36
+Excluded records: 0
+Prepared training pool: 273
+Prepared test records: 59
+Total prepared records: 332
+Retained columns: 7
+Overlapping complaint groups: 0
+Overlapping complaint texts: 0
+Repeated training texts: 5
+Repeated testing texts: 0
+
+Removed unnecessary attributes:
+ID, Timestamp, Gender, Semester, Student_Dept
+
+Privacy review: AI-assisted and student-confirmed.
+Original dataset files remain unchanged.
+Independent test set remains separate.
+
+Dataset preparation completed successfully.
