@@ -18,10 +18,10 @@ Classification and Prioritisation of Student Complaints
 ### Supervisor Meeting
 
 Discussed university complaint datasets, transformer-based
-classification, machine learning model development,
-web application integration and GitHub documentation.
+classification, machine learning development, web application
+integration and GitHub documentation.
 
-### Agreed Actions
+Agreed actions:
 
 - Review the approved project specification.
 - Research appropriate university complaint datasets.
@@ -30,18 +30,14 @@ web application integration and GitHub documentation.
 
 ---
 
-## 30 November 2026
-
-### Dataset Selection and Supervisor Feedback
+## Dataset Selection and Supervisor Feedback
 
 The supervisor recommended the University Students
 Complaints dataset from Hugging Face as the primary
 source for the initial machine learning experiments.
 
-Other shortlisted datasets were retained for possible
+Other shortlisted datasets were retained for potential
 future experimentation and validation.
-
-### Model Selection
 
 The supervisor recommended comparing three pretrained
 transformer architectures:
@@ -50,16 +46,17 @@ transformer architectures:
 - DistilBERT
 - ALBERT
 
-The experiments will examine classification performance,
-model optimisation and computational efficiency.
+The research will investigate classification performance,
+parameter efficiency, model optimisation, compression
+and computational requirements.
 
-### Required Evaluation Metrics
+Required evaluation metrics:
 
 - Accuracy
 - Precision
 - Recall
 - F1-score
-- Number of model parameters
+- Model parameter count
 - Model size
 - Inference time
 
@@ -74,7 +71,7 @@ model optimisation and computational efficiency.
 - Cloned the repository to the local development machine.
 - Installed Python 3.11.9.
 - Created an isolated Python virtual environment.
-- Identified the NVIDIA RTX 5060 graphics card.
+- Identified the NVIDIA RTX 5060 Laptop GPU.
 - Identified approximately 8 GB of GPU memory.
 - Identified 31.4 GB of system RAM.
 - Installed PyTorch and supporting machine learning libraries.
@@ -92,11 +89,9 @@ model optimisation and computational efficiency.
 
 ### Development Evidence
 
-Project foundation commit: fe4a7da
-
-Experimental methodology commit: f09065b
-
-Dataset documentation commit: 99b5a94
+- Project foundation commit: fe4a7da
+- Experimental methodology commit: f09065b
+- Dataset documentation commit: 99b5a94
 
 ---
 
@@ -104,8 +99,8 @@ Dataset documentation commit: 99b5a94
 
 ### Supervisor Meeting and Ethics
 
-Discussed ethical considerations associated with the use
-of the publicly available university complaint dataset.
+Discussed ethical considerations associated with
+the publicly available university complaint dataset.
 
 The ethics form was revised to clarify that no new
 human participants will be recruited and unnecessary
@@ -124,7 +119,7 @@ and December monthly meeting record.
 ### Dataset Acquisition and Quality Audit
 
 Downloaded the approved primary dataset from Hugging Face
-using the original published training and testing CSV files.
+using the published training and testing CSV files.
 
 Implemented AuditDataset.py to examine dataset quality,
 label distributions, duplicate records and data leakage.
@@ -132,7 +127,7 @@ label distributions, duplicate records and data leakage.
 Verified results:
 
 - Total records: 332
-- Training pool: 273
+- Original training pool: 273
 - Independent testing records: 59
 - Complaint categories: 5
 - Severity levels: 4
@@ -140,13 +135,14 @@ Verified results:
 - Overlapping complaint groups: 0
 - Overlapping complaint texts: 0
 
-Generated SHA-256 checksums to record dataset integrity.
+Generated SHA-256 checksums for dataset verification.
 
-Aggregate results were saved in results/DatasetAudit.txt.
+Aggregate audit results were saved in
+results/DatasetAudit.txt.
 
 Dataset audit commit: 3905d36
 
-### Privacy Screening
+### Privacy Screening and Review
 
 Implemented PrivacyScreening.py to identify potential
 personal identifiers and sensitive information.
@@ -154,15 +150,11 @@ personal identifiers and sensitive information.
 All 332 complaint descriptions were screened.
 
 No matches were detected against the implemented
-automated privacy patterns.
+automated privacy patterns. This was not treated
+as proof of complete anonymisation.
 
-Automated screening was not treated as proof of
-complete anonymisation.
-
-### Privacy Review
-
-An AI-assisted privacy review was completed and the
-proposed decisions were accepted through the student's
+An AI-assisted privacy review was performed and
+the decisions were accepted through the student's
 preprocessing confirmation.
 
 Review decisions:
@@ -171,9 +163,6 @@ Review decisions:
 - REDACT: 36
 - EXCLUDE: 0
 - Pending decisions: 0
-
-Potentially identifying institutional and personal
-references were generalised where appropriate.
 
 The privacy review workbook remains stored locally
 and excluded from GitHub.
@@ -191,7 +180,7 @@ Removed unnecessary attributes:
 - Semester
 - Student_Dept
 
-Retained complaint descriptions, classification labels,
+Retained complaint descriptions, category labels,
 severity labels, departmental routing information,
 aspects and complaint group identifiers.
 
@@ -206,18 +195,17 @@ Verified preprocessing results:
 - Repeated training texts: 5
 - Repeated testing texts: 0
 
-Original dataset files remain unchanged.
+The original dataset files remain unchanged.
 
-Aggregate preprocessing results were saved in
+Aggregate results were saved in
 results/PreprocessingSummary.txt.
 
 ### Exploratory Data Analysis
 
-Implemented ExploreDataset.py to investigate the
-characteristics of the prepared training pool.
+Implemented ExploreDataset.py to analyse the
+prepared training dataset.
 
-The analysis examined 273 records and generated
-five high-resolution research figures.
+Generated five high-resolution research figures.
 
 Category distribution:
 
@@ -245,45 +233,37 @@ Additional findings:
 - Median complaint length: 15 words
 - Largest complaint group: 8 records
 
-Five repeated training text occurrences were identified.
+Five repeated text occurrences were identified.
 
-No conflicting category labels, conflicting severity
-labels or inconsistent group assignments were detected
-among the repeated texts.
+No conflicting category labels, severity labels or
+complaint group assignments were detected among
+the repeated texts.
 
-The independent testing dataset was not used for
-exploratory analysis.
+The independent testing dataset was not used
+for exploratory analysis.
 
-### Duplicate Removal and Dataset Splitting
+### Group-Aware Dataset Splitting
 
 Implemented SplitDataset.py to create reproducible
 training and validation datasets.
 
 Removed five redundant complaint text occurrences
-from the classification training pool after confirming
-category and group consistency.
+from the classification training pool.
 
-Used StratifiedGroupKFold to create an approximately
-80/20 training and validation split within the unique
-training pool.
+Used StratifiedGroupKFold to establish an approximately
+80/20 group-aware training and validation split.
 
-Final experimental dataset:
+Final experimental datasets:
 
-- Original training pool: 273
-- Removed repeated occurrences: 5
-- Unique training pool: 268
-- Final training records: 214
-- Final validation records: 54
+- Training records: 214
+- Validation records: 54
 - Independent testing records: 59
 - Total classification records: 327
 
-Data leakage verification:
+No exact-text or complaint-group overlap was detected
+between any of the three experimental splits.
 
-- Training vs Validation: 0 group and text overlaps
-- Training vs Testing: 0 group and text overlaps
-- Validation vs Testing: 0 group and text overlaps
-
-Established a consistent category label mapping:
+Established a consistent category mapping:
 
 - Academic: 0
 - Administrative: 1
@@ -291,58 +271,194 @@ Established a consistent category label mapping:
 - Infrastructure: 3
 - Technical: 4
 
-Saved the experimental configuration, distribution
-statistics and SHA-256 checksums.
+Recorded dataset checksums and experimental configuration.
 
-All three transformer models will use the same
-experimental dataset splits.
+The original prepared dataset remains available for
+future urgency and departmental routing experiments.
 
-The original prepared dataset remains unchanged
-for future urgency and departmental routing experiments.
+### Baseline Transformer Training
 
-### Research Limitations
+Implemented TrainClassifier.py as a reusable training
+pipeline for BERT, DistilBERT and ALBERT.
 
-The primary dataset has a relatively small number
-of independent complaint groups and an imbalanced
-category distribution.
+Shared experimental configuration:
 
-The initial experiments use five original categories.
-The final application will retain the eight categories
-specified in the approved project specification.
+- Training records: 214
+- Validation records: 54
+- Random seed: 42
+- Epochs: 5
+- Batch size: 8
+- Maximum sequence length: 128 tokens
+- Learning rate: 0.00002
+- Weight decay: 0.01
+- Optimiser: AdamW
+- Training precision: FP16 mixed precision
+- Model selection: Validation macro F1-score
 
-Macro-averaged evaluation metrics will be used alongside
-accuracy to account for differences in category frequency.
+Hardware and software environment:
+
+- NVIDIA GeForce RTX 5060 Laptop GPU
+- Python 3.11.9
+- PyTorch 2.11.0+cu128
+- Transformers 4.57.0
+- Accelerate 1.16.0
+
+### Experiment 1 - BERT
+
+Pretrained model: google-bert/bert-base-uncased
+
+Results:
+
+- Validation accuracy: 77.78%
+- Macro precision: 63.70%
+- Macro recall: 61.92%
+- Macro F1-score: 60.72%
+- Total parameters: 109486085
+- Trainable parameters: 109486085
+- Model weight size: 437.97 MB
+- Training runtime: 22.3264 seconds
+- Peak allocated GPU memory: 2.0952 GiB
+- Best checkpoint: Epoch 4
+
+### Experiment 2 - DistilBERT
+
+Pretrained model: distilbert/distilbert-base-uncased
+
+Results:
+
+- Validation accuracy: 85.19%
+- Macro precision: 68.91%
+- Macro recall: 71.52%
+- Macro F1-score: 68.92%
+- Total parameters: 66957317
+- Trainable parameters: 66957317
+- Model weight size: 267.84 MB
+- Training runtime: 20.0725 seconds
+- Peak allocated GPU memory: 1.2841 GiB
+- Best checkpoint: Epoch 4
+- Parameter reduction relative to BERT: 38.84%
+
+### Experiment 3 - ALBERT
+
+Pretrained model: albert/albert-base-v2
+
+Results:
+
+- Validation accuracy: 83.33%
+- Macro precision: 69.07%
+- Macro recall: 67.78%
+- Macro F1-score: 65.83%
+- Total parameters: 11687429
+- Trainable parameters: 11687429
+- Model weight size: 46.75 MB
+- Training runtime: 21.8993 seconds
+- Peak allocated GPU memory: 0.9894 GiB
+- Best checkpoint: Epoch 3
+- Parameter reduction relative to BERT: 89.33%
+
+All three models used the same experimental dataset
+splits and configured training settings.
+
+No training or validation complaints were truncated.
+
+Pretrained model revisions, dataset checksums and
+training histories were recorded for reproducibility.
+
+The independent testing dataset was not used
+for training or model selection.
+
+### Comparative Baseline Evaluation
+
+Implemented CompareBaselines.py to reload the saved
+models and verify their classification performance.
+
+Recorded accuracy and macro F1-score were reproduced
+successfully for all three models.
+
+Generated comparative research figures, category-level
+classification reports and confusion matrices.
+
+Correct validation predictions:
+
+- BERT: 42 out of 54
+- DistilBERT: 46 out of 54
+- ALBERT: 45 out of 54
+
+DistilBERT achieved the highest validation accuracy
+and macro F1-score in the initial experiments.
+
+ALBERT achieved the smallest model weight size and
+lowest peak allocated GPU memory during training.
+
+### Identified Classification Weakness
+
+All three baseline models failed to classify any
+of the five Administrative validation complaints
+correctly.
+
+Administrative category F1-score and recall were
+zero for all three architectures.
+
+All three models correctly classified the 23
+Infrastructure validation complaints.
+
+ALBERT correctly classified all 11 Technical
+validation complaints.
+
+These findings establish a research justification
+for investigating class-weighted classification loss
+and other optimisation strategies.
+
+### Experimental Limitations
+
+- Small dataset and imbalanced complaint categories.
+- Only 54 validation records.
+- Initial results obtained using one random seed.
+- Minor differences in recorded learning-rate progression
+  require investigation.
+- Inference latency has not yet been measured.
+- Independent testing has not yet been completed.
+- The initial five-category classification task does not
+  fully represent the final eight-category specification.
+
+No final deployment model has been selected.
 
 ---
 
 ## Next Planned Activities
 
-1. Verify GPU execution and transformer compatibility.
-2. Train the BERT baseline classification model.
-3. Train the DistilBERT classification model.
-4. Train the ALBERT classification model.
-5. Compare validation performance.
-6. Investigate parameter-efficient fine-tuning.
-7. Investigate model compression and quantisation.
-8. Measure model parameters, storage and inference time.
-9. Complete independent comparative testing.
-10. Present initial experimental findings to the supervisor.
-11. Prepare the Semester 1 report.
-12. Develop the web application and integrate the models.
+1. Benchmark CPU and GPU inference latency.
+2. Investigate class-weighted classification loss.
+3. Assess minority-category classification performance.
+4. Investigate layer freezing and parameter-efficient training.
+5. Investigate model compression and quantisation.
+6. Evaluate alternative sequence lengths.
+7. Assess experimental stability using multiple random seeds.
+8. Complete independent comparative testing.
+9. Present research findings to the supervisor.
+10. Prepare the Semester 1 report.
+11. Extend classification to the required eight categories.
+12. Implement urgency assessment and departmental routing.
+13. Develop and integrate the web application.
+14. Conduct functional and technical system testing.
+15. Complete the final project report and presentation.
 
 ---
 
 ## Research Integrity
 
-All reported experimental results must originate from
-actual executions.
+All reported experimental results must originate
+from actual executions.
 
 Raw complaint data, privacy review records, confidential
-university documents and trained model weights must not
-be uploaded to GitHub.
+university documents and trained model weights must
+remain outside GitHub tracking.
 
-The independent test dataset must not be used for model
+The independent test dataset must not be used for
 training, hyperparameter selection or optimisation decisions.
 
-Additional datasets will be considered following the
-supervisor's review of the initial experimental findings.
+Additional datasets will be considered following
+supervisor review.
+
+Experimental limitations and unsuccessful results
+will be reported accurately.

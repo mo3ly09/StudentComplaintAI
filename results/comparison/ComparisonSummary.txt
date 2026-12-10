@@ -1,0 +1,16 @@
+STUDENT COMPLAINT AI - BASELINE COMPARISON
+============================================================
+Validation records: 54
+Models evaluated: 3
+
+     Model  Accuracy  MacroPrecision  MacroRecall  MacroF1  TotalParameters  TrainableParameters  WeightSizeMB  TrainingSeconds  PeakGPUMemoryGiB  RecordedMetricsMatch  ParameterReductionPercent  SizeReductionPercent
+      BERT    0.7778          0.6370       0.6192   0.6072        109486085            109486085      437.9679          22.3264            2.0952                  True                     0.0000                0.0000
+DistilBERT    0.8519          0.6891       0.7152   0.6892         66957317             66957317      267.8418          20.0725            1.2841                  True                    38.8440               38.8444
+    ALBERT    0.8333          0.6907       0.6778   0.6583         11687429             11687429       46.7531          21.8993            0.9894                  True                    89.3252               89.3250
+
+Independent test predictions were not generated.
+No models were retrained or modified.
+No individual complaint descriptions were exported.
+Inference latency requires a separate benchmark.
+
+Comparative baseline evaluation completed.
