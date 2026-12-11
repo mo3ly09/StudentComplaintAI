@@ -1,0 +1,72 @@
+{
+    "Fold": 3,
+    "Approach": "Full",
+    "TrainingRecords": 179,
+    "ValidationRecords": 89,
+    "LearningRate": 2e-05,
+    "Accuracy": 0.8314606741573034,
+    "MacroPrecision": 0.6865079365079365,
+    "MacroRecall": 0.6789473684210526,
+    "MacroF1": 0.6544855381697487,
+    "AdministrativeRecall": 0.0,
+    "AdministrativeF1": 0.0,
+    "OriginalParameters": 66957317,
+    "TotalParameters": 66957317,
+    "TrainableParameters": 66957317,
+    "AdapterParameters": 0,
+    "TrainableHeadParameters": 0,
+    "TrainableReductionPercent": 0.0,
+    "FrozenParametersUnchanged": null,
+    "AdapterWeightSizeMB": null,
+    "TrainingSeconds": 6.5688,
+    "PeakGPUMemoryGiB": 1.2878880500793457,
+    "TruncatedTrainingRecords": 0,
+    "TruncatedValidationRecords": 0,
+    "TrainingHistory": [
+        {
+            "loss": 1.4821,
+            "grad_norm": 5.775374889373779,
+            "learning_rate": 1.6173913043478262e-05,
+            "epoch": 1.0,
+            "step": 23
+        },
+        {
+            "loss": 1.1929,
+            "grad_norm": 5.944065570831299,
+            "learning_rate": 1.2173913043478263e-05,
+            "epoch": 2.0,
+            "step": 46
+        },
+        {
+            "loss": 0.8908,
+            "grad_norm": 4.699413776397705,
+            "learning_rate": 8.173913043478263e-06,
+            "epoch": 3.0,
+            "step": 69
+        },
+        {
+            "loss": 0.6741,
+            "grad_norm": 5.41648006439209,
+            "learning_rate": 4.173913043478261e-06,
+            "epoch": 4.0,
+            "step": 92
+        },
+        {
+            "loss": 0.5827,
+            "grad_norm": 7.820594310760498,
+            "learning_rate": 1.7391304347826088e-07,
+            "epoch": 5.0,
+            "step": 115
+        },
+        {
+            "train_runtime": 6.5688,
+            "train_samples_per_second": 136.25,
+            "train_steps_per_second": 17.507,
+            "total_flos": 29641166188800.0,
+            "train_loss": 0.9645070946734885,
+            "epoch": 5.0,
+            "step": 115
+        }
+    ],
+    "IndependentTestUsed": false
+}

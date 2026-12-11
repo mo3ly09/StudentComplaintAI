@@ -1,0 +1,72 @@
+{
+    "Fold": 3,
+    "Approach": "LoRA",
+    "TrainingRecords": 179,
+    "ValidationRecords": 89,
+    "LearningRate": 0.0002,
+    "Accuracy": 0.7752808988764045,
+    "MacroPrecision": 0.5994179894179895,
+    "MacroRecall": 0.631578947368421,
+    "MacroF1": 0.5950158242841169,
+    "AdministrativeRecall": 0.0,
+    "AdministrativeF1": 0.0,
+    "OriginalParameters": 66957317,
+    "TotalParameters": 67699210,
+    "TrainableParameters": 741893,
+    "AdapterParameters": 147456,
+    "TrainableHeadParameters": 594437,
+    "TrainableReductionPercent": 98.89199114713631,
+    "FrozenParametersUnchanged": true,
+    "AdapterWeightSizeMB": 2.971428,
+    "TrainingSeconds": 5.7379,
+    "PeakGPUMemoryGiB": 0.5184183120727539,
+    "TruncatedTrainingRecords": 0,
+    "TruncatedValidationRecords": 0,
+    "TrainingHistory": [
+        {
+            "loss": 1.4444,
+            "grad_norm": 3.556028127670288,
+            "learning_rate": 0.00016173913043478262,
+            "epoch": 1.0,
+            "step": 23
+        },
+        {
+            "loss": 1.2297,
+            "grad_norm": 2.71427845954895,
+            "learning_rate": 0.00012173913043478263,
+            "epoch": 2.0,
+            "step": 46
+        },
+        {
+            "loss": 0.9313,
+            "grad_norm": 2.925445556640625,
+            "learning_rate": 8.173913043478262e-05,
+            "epoch": 3.0,
+            "step": 69
+        },
+        {
+            "loss": 0.6781,
+            "grad_norm": 3.6543359756469727,
+            "learning_rate": 4.1739130434782605e-05,
+            "epoch": 4.0,
+            "step": 92
+        },
+        {
+            "loss": 0.5515,
+            "grad_norm": 8.340478897094727,
+            "learning_rate": 1.7391304347826088e-06,
+            "epoch": 5.0,
+            "step": 115
+        },
+        {
+            "train_runtime": 5.7379,
+            "train_samples_per_second": 155.981,
+            "train_steps_per_second": 20.042,
+            "total_flos": 30151113761280.0,
+            "train_loss": 0.9669827502706777,
+            "epoch": 5.0,
+            "step": 115
+        }
+    ],
+    "IndependentTestUsed": false
+}

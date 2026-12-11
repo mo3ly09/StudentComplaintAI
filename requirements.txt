@@ -62,3 +62,4 @@ tzdata==2026.6
 urllib3==2.8.0
 xxhash==4.1.0
 yarl==1.25.1
+peft==0.18.0
