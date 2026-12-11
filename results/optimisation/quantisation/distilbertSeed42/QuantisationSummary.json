@@ -1,0 +1,148 @@
+{
+    "Experiment": "DynamicINT8Quantisation",
+    "Model": "DistilBERT",
+    "SourceModel": "models\\distilbert\\baselineSeed42\\final",
+    "SourceModelSHA256": "cead492ab5efc4242534d52598e355c0942847a5bf6c0b3dee964a55a5056246",
+    "SourceSafetensorsMB": 267.841796,
+    "ValidationChecksum": "d6ef4031d278e3f38bb2c7d5e121169851bf39fa6bf55e5f313a431a91c52589",
+    "ValidationRecords": 54,
+    "LabelMapping": {
+        "Academic": 0,
+        "Administrative": 1,
+        "Finance": 2,
+        "Infrastructure": 3,
+        "Technical": 4
+    },
+    "OriginalParameters": 66957317,
+    "OriginalLinearLayers": 38,
+    "QuantisedLinearLayers": 38,
+    "QuantisedWeightType": "torch.qint8",
+    "Backend": "onednn",
+    "SupportedBackends": [
+        "onednn"
+    ],
+    "CPU": "Intel64 Family 6 Model 197 Stepping 2, GenuineIntel",
+    "CPUThreads": 4,
+    "CPUInteropThreads": 16,
+    "PythonVersion": "3.11.9",
+    "PyTorchVersion": "2.11.0+cu128",
+    "TransformersVersion": "4.57.0",
+    "ScikitLearnVersion": "1.9.1",
+    "RandomSeed": 42,
+    "MaximumTokenLength": 128,
+    "TruncatedValidationRecords": 0,
+    "BatchSize": 1,
+    "WarmupIterationsPerCondition": 15,
+    "MeasurementRounds": 3,
+    "MeasurementsPerCondition": 162,
+    "BenchmarkOrder": "Seeded record permutations; alternating FP32/INT8 order",
+    "ModelOnlyDefinition": "Forward pass with pretokenised inputs",
+    "PipelineDefinition": "Tokenisation, forward pass, softmax, argmax and confidence extraction",
+    "ModelLoadingIncluded": false,
+    "NetworkLatencyIncluded": false,
+    "StorageReductionPercent": 48.21468947505744,
+    "StorageInterpretation": "Both state_dict archives; excludes shared config and tokenizer",
+    "PredictionAgreementCount": 52,
+    "PredictionAgreementPercent": 96.29629629629629,
+    "MeanAbsoluteLogitDifference": 0.11954260617494583,
+    "MaximumAbsoluteLogitDifference": 0.6880191564559937,
+    "AccuracyChangePercentagePoints": 3.703703703703698,
+    "MacroF1ChangePercentagePoints": 4.328750035040518,
+    "ClassificationResults": [
+        {
+            "Model": "FP32",
+            "Accuracy": 0.8518518518518519,
+            "MacroPrecision": 0.6891282051282052,
+            "MacroRecall": 0.7151515151515151,
+            "MacroF1": 0.6892160737812911,
+            "AdministrativeRecall": 0.0,
+            "AdministrativeF1": 0.0,
+            "CorrectPredictions": 46,
+            "StateDictSizeMB": 267.869899,
+            "StateDictSHA256": "6f603cb621988af8053c6904b09080c14d956c442b9ee4aab665febb9ca96698",
+            "ReloadVerified": true,
+            "ReloadMaximumLogitDifference": 0.0,
+            "QuantisedLinearLayers": 0
+        },
+        {
+            "Model": "INT8",
+            "Accuracy": 0.8888888888888888,
+            "MacroPrecision": 0.7134615384615384,
+            "MacroRecall": 0.7666666666666667,
+            "MacroF1": 0.7325035741316963,
+            "AdministrativeRecall": 0.0,
+            "AdministrativeF1": 0.0,
+            "CorrectPredictions": 48,
+            "StateDictSizeMB": 138.717259,
+            "StateDictSHA256": "e87607183d9d61b8a4daf3366b905aa270d7d05087a5b74a1f2cf96a7f080de6",
+            "ReloadVerified": true,
+            "ReloadMaximumLogitDifference": 0.0,
+            "QuantisedLinearLayers": 38
+        }
+    ],
+    "LatencyResults": [
+        {
+            "Model": "FP32",
+            "Device": "CPU",
+            "Mode": "ModelOnly",
+            "Samples": 162,
+            "MeanMilliseconds": 10.140993209876543,
+            "MedianMilliseconds": 10.032599999999999,
+            "P95Milliseconds": 14.73711,
+            "StandardDeviationMilliseconds": 2.528320524758746,
+            "MinimumMilliseconds": 6.3995,
+            "MaximumMilliseconds": 17.8115
+        },
+        {
+            "Model": "FP32",
+            "Device": "CPU",
+            "Mode": "Pipeline",
+            "Samples": 162,
+            "MeanMilliseconds": 9.95997037037037,
+            "MedianMilliseconds": 9.79195,
+            "P95Milliseconds": 13.84846,
+            "StandardDeviationMilliseconds": 2.524189468036265,
+            "MinimumMilliseconds": 6.4766,
+            "MaximumMilliseconds": 22.7166
+        },
+        {
+            "Model": "INT8",
+            "Device": "CPU",
+            "Mode": "ModelOnly",
+            "Samples": 162,
+            "MeanMilliseconds": 6.855199999999999,
+            "MedianMilliseconds": 6.4404,
+            "P95Milliseconds": 10.806534999999998,
+            "StandardDeviationMilliseconds": 2.271621156767954,
+            "MinimumMilliseconds": 4.4601,
+            "MaximumMilliseconds": 25.1516
+        },
+        {
+            "Model": "INT8",
+            "Device": "CPU",
+            "Mode": "Pipeline",
+            "Samples": 162,
+            "MeanMilliseconds": 6.583172222222222,
+            "MedianMilliseconds": 6.50465,
+            "P95Milliseconds": 8.45381,
+            "StandardDeviationMilliseconds": 1.1304439404568134,
+            "MinimumMilliseconds": 3.9554,
+            "MaximumMilliseconds": 9.9462
+        }
+    ],
+    "LatencyComparison": [
+        {
+            "Mode": "ModelOnly",
+            "MedianSpeedup": 1.5577603875535677,
+            "MedianLatencyReductionPercent": 35.8052748041385
+        },
+        {
+            "Mode": "Pipeline",
+            "MedianSpeedup": 1.505376922663018,
+            "MedianLatencyReductionPercent": 33.57145410260469
+        }
+    ],
+    "IndependentTestUsed": false,
+    "TrainingPerformed": false,
+    "OriginalWeightsAndValidationUnchanged": true
+}
