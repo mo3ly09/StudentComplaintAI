@@ -1,0 +1,6 @@
+Category,Label,TrainingRecords,ClassWeight
+Academic,0,34,1.2588235294117647
+Administrative,1,19,2.2526315789473683
+Finance,2,23,1.8608695652173912
+Infrastructure,3,91,0.4703296703296703
+Technical,4,47,0.9106382978723404
