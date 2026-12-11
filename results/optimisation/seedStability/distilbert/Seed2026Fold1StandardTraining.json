@@ -1,0 +1,67 @@
+{
+    "Seed": 2026,
+    "Fold": 1,
+    "Approach": "Standard",
+    "TrainingRecords": 179,
+    "ValidationRecords": 89,
+    "TrainableParameters": 66957317,
+    "TrainingSeconds": 6.2489,
+    "PeakGPUMemoryGiB": 1.2878880500793457,
+    "QuantisedLinearLayers": 38,
+    "CPUAgreementCount": 84,
+    "CPUAgreementPercent": 94.38202247191012,
+    "ClassWeights": {
+        "Academic": 1.0,
+        "Administrative": 1.0,
+        "Finance": 1.0,
+        "Infrastructure": 1.0,
+        "Technical": 1.0
+    },
+    "TrainingHistory": [
+        {
+            "loss": 1.5192,
+            "grad_norm": 5.273861408233643,
+            "learning_rate": 1.6173913043478262e-05,
+            "epoch": 1.0,
+            "step": 23
+        },
+        {
+            "loss": 1.2204,
+            "grad_norm": 6.320831775665283,
+            "learning_rate": 1.2173913043478263e-05,
+            "epoch": 2.0,
+            "step": 46
+        },
+        {
+            "loss": 0.9182,
+            "grad_norm": 5.098483562469482,
+            "learning_rate": 8.173913043478263e-06,
+            "epoch": 3.0,
+            "step": 69
+        },
+        {
+            "loss": 0.7238,
+            "grad_norm": 4.616528511047363,
+            "learning_rate": 4.173913043478261e-06,
+            "epoch": 4.0,
+            "step": 92
+        },
+        {
+            "loss": 0.6232,
+            "grad_norm": 7.796689033508301,
+            "learning_rate": 1.7391304347826088e-07,
+            "epoch": 5.0,
+            "step": 115
+        },
+        {
+            "train_runtime": 6.2489,
+            "train_samples_per_second": 143.225,
+            "train_steps_per_second": 18.403,
+            "total_flos": 29641166188800.0,
+            "train_loss": 1.00096318618111,
+            "epoch": 5.0,
+            "step": 115
+        }
+    ],
+    "IndependentTestUsed": false
+}
