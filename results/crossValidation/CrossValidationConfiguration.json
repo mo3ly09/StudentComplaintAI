@@ -1,0 +1,55 @@
+{
+    "Method": "StratifiedGroupKFold",
+    "NumberOfFolds": 3,
+    "RandomSeed": 42,
+    "Shuffle": true,
+    "DevelopmentRecords": 268,
+    "DevelopmentGroups": 153,
+    "DevelopmentOrder": "Training followed by validation",
+    "GroupColumn": "Complaint_Group_ID",
+    "CategoryColumn": "Category",
+    "LabelMapping": {
+        "Academic": 0,
+        "Administrative": 1,
+        "Finance": 2,
+        "Infrastructure": 3,
+        "Technical": 4
+    },
+    "ScikitLearnVersion": "1.9.1",
+    "SourceChecksums": {
+        "Training": "00ecdc09e1e0eda155b857023eb748e2995928ef7933aeeaa8d32439a62f47d2",
+        "Validation": "d6ef4031d278e3f38bb2c7d5e121169851bf39fa6bf55e5f313a431a91c52589"
+    },
+    "AllCategoriesRepresented": true,
+    "EveryRecordValidatedOnce": true,
+    "IndependentTestUsed": false,
+    "FoldSummaries": [
+        {
+            "Fold": 1,
+            "TrainingRecords": 179,
+            "ValidationRecords": 89,
+            "TrainingGroups": 103,
+            "ValidationGroups": 50,
+            "GroupOverlap": 0,
+            "TextOverlap": 0
+        },
+        {
+            "Fold": 2,
+            "TrainingRecords": 178,
+            "ValidationRecords": 90,
+            "TrainingGroups": 101,
+            "ValidationGroups": 52,
+            "GroupOverlap": 0,
+            "TextOverlap": 0
+        },
+        {
+            "Fold": 3,
+            "TrainingRecords": 179,
+            "ValidationRecords": 89,
+            "TrainingGroups": 102,
+            "ValidationGroups": 51,
+            "GroupOverlap": 0,
+            "TextOverlap": 0
+        }
+    ]
+}
