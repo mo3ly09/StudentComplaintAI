@@ -1,0 +1,71 @@
+{
+    "Experiment": "CategoryAgreement",
+    "ReviewMethod": "AI-assisted blinded diagnostic review",
+    "IndependentHumanAnnotationStudy": false,
+    "SampleSelection": {
+        "Administrative": 24,
+        "Academic": 8,
+        "Infrastructure": 8
+    },
+    "ReviewedRecords": 40,
+    "DistinctComplaintGroups": 24,
+    "MatchingRecords": 27,
+    "NonMatchingRecords": 13,
+    "NonAmbiguousDisagreements": 10,
+    "AgreementPercent": 67.5,
+    "AmbiguousRecords": 3,
+    "AmbiguousPercent": 7.5,
+    "NonAmbiguousRecords": 37,
+    "NonAmbiguousAgreementPercent": 72.97297297297297,
+    "CohenKappaIncludingAmbiguous": 0.5038167938931297,
+    "CohenKappaExcludingAmbiguous": 0.5536791314837153,
+    "GroupWeightedAgreementPercent": 70.83333333333334,
+    "AdministrativeReviewDistribution": {
+        "Academic": 0,
+        "Administrative": 15,
+        "Finance": 0,
+        "Infrastructure": 9,
+        "Technical": 0,
+        "Ambiguous": 0
+    },
+    "ConfidenceDistribution": {
+        "High": 27,
+        "Medium": 10,
+        "Low": 3
+    },
+    "CategoryResults": [
+        {
+            "OriginalCategory": "Academic",
+            "ReviewedRecords": 8,
+            "DistinctGroups": 8,
+            "MatchingRecords": 4,
+            "NonMatchingRecords": 4,
+            "AmbiguousRecords": 3,
+            "AgreementPercent": 50.0
+        },
+        {
+            "OriginalCategory": "Administrative",
+            "ReviewedRecords": 24,
+            "DistinctGroups": 8,
+            "MatchingRecords": 15,
+            "NonMatchingRecords": 9,
+            "AmbiguousRecords": 0,
+            "AgreementPercent": 62.5
+        },
+        {
+            "OriginalCategory": "Infrastructure",
+            "ReviewedRecords": 8,
+            "DistinctGroups": 8,
+            "MatchingRecords": 8,
+            "NonMatchingRecords": 0,
+            "AmbiguousRecords": 0,
+            "AgreementPercent": 100.0
+        }
+    ],
+    "ReviewWorkbookChecksum": "1bcbb2d62d9cb4eaf29669993508f29a9216809930f4f9a3de41bde2adc97d5b",
+    "ReviewKeyChecksum": "0d6c0805db675fb8ff83794075a7d6976252ee892b6ff367f761720395752dab",
+    "ScikitLearnVersion": "1.9.1",
+    "OriginalLabelsModified": false,
+    "IndependentTestUsed": false,
+    "Interpretation": "Diagnostic agreement only. Disagreements do not establish that the original labels are incorrect."
+}

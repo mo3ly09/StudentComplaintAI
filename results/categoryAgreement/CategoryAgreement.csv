@@ -1,0 +1,4 @@
+OriginalCategory,ReviewedRecords,DistinctGroups,MatchingRecords,NonMatchingRecords,AmbiguousRecords,AgreementPercent
+Academic,8,8,4,4,3,50.0
+Administrative,24,8,15,9,0,62.5
+Infrastructure,8,8,8,0,0,100.0
