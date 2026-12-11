@@ -1,0 +1,70 @@
+{
+    "Fold": 1,
+    "Approach": "Frozen",
+    "TrainingRecords": 179,
+    "ValidationRecords": 89,
+    "Accuracy": 0.6292134831460674,
+    "MacroPrecision": 0.6863492063492063,
+    "MacroRecall": 0.45460317460317456,
+    "MacroF1": 0.4941624914038707,
+    "AdministrativeRecall": 0.0,
+    "AdministrativeF1": 0.0,
+    "TotalParameters": 66957317,
+    "TrainableParameters": 21858053,
+    "FrozenParameters": 45099264,
+    "TrainableReductionPercent": 67.35524363976532,
+    "FrozenParametersUnchanged": true,
+    "TrainingSeconds": 2.488,
+    "PeakGPUMemoryGiB": 0.6015009880065918,
+    "TruncatedTrainingRecords": 0,
+    "TruncatedValidationRecords": 0,
+    "TrainingHistory": [
+        {
+            "loss": 1.4745,
+            "grad_norm": 5.188928127288818,
+            "learning_rate": 1.6173913043478262e-05,
+            "epoch": 1.0,
+            "step": 23
+        },
+        {
+            "loss": 1.2669,
+            "grad_norm": 6.657149791717529,
+            "learning_rate": 1.2173913043478263e-05,
+            "epoch": 2.0,
+            "step": 46
+        },
+        {
+            "loss": 1.0718,
+            "grad_norm": 5.472294807434082,
+            "learning_rate": 8.173913043478263e-06,
+            "epoch": 3.0,
+            "step": 69
+        },
+        {
+            "loss": 0.9308,
+            "grad_norm": 6.08696985244751,
+            "learning_rate": 4.173913043478261e-06,
+            "epoch": 4.0,
+            "step": 92
+        },
+        {
+            "loss": 0.8478,
+            "grad_norm": 5.699191570281982,
+            "learning_rate": 1.7391304347826088e-07,
+            "epoch": 5.0,
+            "step": 115
+        },
+        {
+            "train_runtime": 2.488,
+            "train_samples_per_second": 359.731,
+            "train_steps_per_second": 46.222,
+            "total_flos": 29641166188800.0,
+            "train_loss": 1.1183891130530317,
+            "epoch": 5.0,
+            "step": 115
+        }
+    ],
+    "FrozenEmbeddings": true,
+    "FrozenTransformerLayers": 3,
+    "IndependentTestUsed": false
+}
