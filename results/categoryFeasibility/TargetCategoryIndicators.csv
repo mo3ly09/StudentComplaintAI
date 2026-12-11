@@ -1,0 +1,9 @@
+TargetCategory,IndicatorField,IndicatorValue,IndicatorRecords,IndicatorGroups,VerifiedEightClassLabels,Interpretation
+Academic,Category,Academic,43,16,False,Existing broad label; may include assessment issues
+Assessment,Not available,Not available,,,False,No dedicated category or reliable department-only indicator
+Registration,Primary_Department,Registrar,4,1,False,Department proxy; not a registration label
+Fees,Primary_Department,Finance,21,19,False,Department proxy; not all finance issues concern fees
+Facilities,Primary_Department,Maintenance,79,58,False,Department proxy; narrower than facilities
+IT,Primary_Department,IT,56,27,False,Department proxy; routing is not category ground truth
+Library,Primary_Department,Library,12,4,False,Department proxy; routing is not category ground truth
+Student Services,Primary_Department,Student Welfare,17,5,False,Department proxy; narrower than student services

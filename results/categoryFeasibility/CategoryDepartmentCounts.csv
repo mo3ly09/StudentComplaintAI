@@ -1,0 +1,18 @@
+Category,Primary_Department,Records,DistinctGroups
+Academic,Department Head,39,15
+Academic,Student Welfare,4,1
+Administrative,Canteen,3,1
+Administrative,Library,8,2
+Administrative,Proctorial,8,3
+Administrative,Student Welfare,5,2
+Finance,Finance,21,19
+Finance,Registrar,4,1
+Finance,Student Welfare,4,1
+Infrastructure,IT,10,5
+Infrastructure,Library,4,2
+Infrastructure,Maintenance,79,58
+Infrastructure,Student Welfare,4,1
+Infrastructure,Transport & Parking,17,17
+Technical,Department Head,8,2
+Technical,IT,46,22
+Technical,Transport & Parking,4,1

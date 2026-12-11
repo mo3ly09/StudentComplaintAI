@@ -1,0 +1,40 @@
+{
+    "OriginalDevelopmentPoolRecords": 273,
+    "UniqueDevelopmentRecords": 268,
+    "RepeatedTextsRemoved": 5,
+    "DistinctComplaintGroups": 153,
+    "DuplicateTextAnnotationConflicts": {
+        "Category": 0,
+        "Complaint_Group_ID": 0,
+        "Primary_Department": 0
+    },
+    "GroupsWithMultiplePrimaryDepartments": 0,
+    "ExistingBroadCategories": [
+        "Academic",
+        "Administrative",
+        "Finance",
+        "Infrastructure",
+        "Technical"
+    ],
+    "ExistingPrimaryDepartments": [
+        "Canteen",
+        "Department Head",
+        "Finance",
+        "IT",
+        "Library",
+        "Maintenance",
+        "Proctorial",
+        "Registrar",
+        "Student Welfare",
+        "Transport & Parking"
+    ],
+    "TargetCategoryCount": 8,
+    "VerifiedEightClassLabels": false,
+    "Interpretation": "Exploratory annotation coverage only. Indicator counts can overlap and are not eight-class label counts.",
+    "IndependentTestAccessed": false,
+    "ExternalDataUsed": false,
+    "LabelsModified": false,
+    "TrainingPerformed": false,
+    "DevelopmentPoolSHA256": "c5045648cbd3d19bc563d7b28312e67779d67c0d4e49bfebef9f25335f0629f7",
+    "SourceUnchanged": true
+}

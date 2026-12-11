@@ -1,0 +1,6 @@
+Category,Canteen,Department Head,Finance,IT,Library,Maintenance,Proctorial,Registrar,Student Welfare,Transport & Parking
+Academic,0,15,0,0,0,0,0,0,1,0
+Administrative,1,0,0,0,2,0,3,0,2,0
+Finance,0,0,19,0,0,0,0,1,1,0
+Infrastructure,0,0,0,5,2,58,0,0,1,17
+Technical,0,2,0,22,0,0,0,0,0,1
