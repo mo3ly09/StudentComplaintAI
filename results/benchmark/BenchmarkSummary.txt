@@ -1,0 +1,32 @@
+STUDENT COMPLAINT AI - INFERENCE BENCHMARK SUMMARY
+============================================================
+Validation complaints: 54
+Measurements per condition: 162
+Benchmark conditions: 18
+
+     Model Device Precision      Mode  MeanMilliseconds  MedianMilliseconds  P95Milliseconds
+      BERT    CPU      FP32 ModelOnly          198.7344            196.9169         283.6108
+      BERT    CPU      FP32  Pipeline          149.9498            126.5589         268.2053
+DistilBERT    CPU      FP32 ModelOnly           61.4758             62.2730          68.1883
+DistilBERT    CPU      FP32  Pipeline           64.8375             64.2660          76.1186
+    ALBERT    CPU      FP32 ModelOnly          126.9922            129.3968         136.4517
+    ALBERT    CPU      FP32  Pipeline          129.6878            129.5858         141.3491
+      BERT   CUDA      FP32 ModelOnly           13.7585             14.5236          18.2329
+      BERT   CUDA      FP32  Pipeline           13.8542             13.5719          18.3254
+DistilBERT   CUDA      FP32 ModelOnly            5.5269              4.9598           9.3363
+DistilBERT   CUDA      FP32  Pipeline            6.5254              6.0399           8.6858
+    ALBERT   CUDA      FP32 ModelOnly           12.6614             11.0289          21.3815
+    ALBERT   CUDA      FP32  Pipeline           16.2165             15.9086          17.9858
+      BERT   CUDA      FP16 ModelOnly           16.4383             14.7452          27.6976
+      BERT   CUDA      FP16  Pipeline           16.8364             16.3004          22.3052
+DistilBERT   CUDA      FP16 ModelOnly            7.5257              7.2232          10.7864
+DistilBERT   CUDA      FP16  Pipeline            8.8024              8.2579          14.8265
+    ALBERT   CUDA      FP16 ModelOnly           17.4728             16.6468          24.0490
+    ALBERT   CUDA      FP16  Pipeline           21.2177             20.1290          31.1382
+
+All latency measurements are in milliseconds.
+Model loading and network latency are excluded.
+The independent test dataset was not accessed.
+No complaint descriptions were exported.
+
+Inference benchmarking completed successfully.

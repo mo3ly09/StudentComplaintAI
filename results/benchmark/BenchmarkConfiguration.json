@@ -1,0 +1,19 @@
+{
+    "ValidationRecords": 54,
+    "BatchSize": 1,
+    "MaximumTokenLength": 128,
+    "WarmupIterations": 15,
+    "MeasurementRounds": 3,
+    "MeasurementsPerCondition": 162,
+    "CPUThreads": 4,
+    "CPU": "Intel64 Family 6 Model 197 Stepping 2, GenuineIntel",
+    "GPU": "NVIDIA GeForce RTX 5060 Laptop GPU",
+    "PythonVersion": "3.11.9",
+    "PyTorchVersion": "2.11.0+cu128",
+    "TransformersVersion": "4.57.0",
+    "GPUFP32TF32Enabled": false,
+    "ValidationChecksum": "d6ef4031d278e3f38bb2c7d5e121169851bf39fa6bf55e5f313a431a91c52589",
+    "IndependentTestUsed": false,
+    "ModelLoadingIncluded": false,
+    "NetworkLatencyIncluded": false
+}
