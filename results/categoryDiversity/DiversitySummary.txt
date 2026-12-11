@@ -1,0 +1,21 @@
+STUDENT COMPLAINT AI - CATEGORY DIVERSITY
+============================================================
+
+                Records  UniqueGroups  RecordsPerGroup
+Category                                              
+Academic             34            12           2.8333
+Administrative       19             6           3.1667
+Finance              23            17           1.3529
+Infrastructure       91            66           1.3788
+Technical            47            20           2.3500
+
+Training records: 214
+Unique complaint groups: 121
+Groups with conflicting categories: 0
+Record imbalance ratio: 4.79:1
+Group imbalance ratio: 11.00:1
+
+Only the training dataset was analysed.
+No individual complaint descriptions were exported.
+The independent test dataset was not accessed.
+No datasets or models were modified.
