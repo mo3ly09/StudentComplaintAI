@@ -1,0 +1,72 @@
+{
+    "Protocol": "SeverityGroupCV",
+    "Fold": 2,
+    "Method": "WeightedDistilBERT",
+    "TrainingRecords": 179,
+    "ValidationRecords": 89,
+    "Seed": 42,
+    "Epochs": 5,
+    "TrainingSeconds": 6.6467,
+    "PeakAllocatedGPUMemoryGiB": 1.2878737449645996,
+    "TotalParameters": 66956548,
+    "TrainableParameters": 66956548,
+    "ClassWeights": {
+        "Low": 3.1964285714285716,
+        "Medium": 0.8443396226415094,
+        "High": 0.9521276595744681,
+        "Urgent": 0.6884615384615385
+    },
+    "TruncatedTrainingRecords": 0,
+    "TruncatedValidationRecords": 0,
+    "LoggedNonFiniteGradientNorms": 0,
+    "FinalParametersFinite": true,
+    "EvaluationLogitsFinite": true,
+    "SavedFixedSplitModel": false,
+    "TrainingHistory": [
+        {
+            "loss": 1.3806,
+            "grad_norm": 6.072017192840576,
+            "learning_rate": 1.6173913043478262e-05,
+            "epoch": 1.0,
+            "step": 23
+        },
+        {
+            "loss": 1.2749,
+            "grad_norm": 5.651505947113037,
+            "learning_rate": 1.2173913043478263e-05,
+            "epoch": 2.0,
+            "step": 46
+        },
+        {
+            "loss": 1.1685,
+            "grad_norm": 8.61551284790039,
+            "learning_rate": 8.173913043478263e-06,
+            "epoch": 3.0,
+            "step": 69
+        },
+        {
+            "loss": 1.0392,
+            "grad_norm": 8.176299095153809,
+            "learning_rate": 4.173913043478261e-06,
+            "epoch": 4.0,
+            "step": 92
+        },
+        {
+            "loss": 0.9529,
+            "grad_norm": 6.9364423751831055,
+            "learning_rate": 1.7391304347826088e-07,
+            "epoch": 5.0,
+            "step": 115
+        },
+        {
+            "train_runtime": 6.6467,
+            "train_samples_per_second": 134.652,
+            "train_steps_per_second": 17.302,
+            "total_flos": 29640637608960.0,
+            "train_loss": 1.1632160684336788,
+            "epoch": 5.0,
+            "step": 115
+        }
+    ],
+    "NonFiniteGradientNormEvents": []
+}

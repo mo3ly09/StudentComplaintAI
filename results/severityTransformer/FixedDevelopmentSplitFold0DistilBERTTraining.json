@@ -1,0 +1,75 @@
+{
+    "Protocol": "FixedDevelopmentSplit",
+    "Fold": 0,
+    "Method": "DistilBERT",
+    "TrainingRecords": 214,
+    "ValidationRecords": 54,
+    "Seed": 42,
+    "Epochs": 5,
+    "TrainingSeconds": 7.9932,
+    "PeakAllocatedGPUMemoryGiB": 1.2840895652770996,
+    "TotalParameters": 66956548,
+    "TrainableParameters": 66956548,
+    "ClassWeights": {
+        "Low": 1.0,
+        "Medium": 1.0,
+        "High": 1.0,
+        "Urgent": 1.0
+    },
+    "TruncatedTrainingRecords": 0,
+    "TruncatedValidationRecords": 0,
+    "LoggedNonFiniteGradientNorms": 0,
+    "FinalParametersFinite": true,
+    "EvaluationLogitsFinite": true,
+    "SavedFixedSplitModel": true,
+    "ModelWeightSHA256": "bf9ef4cb5b41eea5936cd38c40f0debfdb0106fd32b60499534616f43e9e876c",
+    "ModelWeightSizeMB": 267.83872,
+    "ModelFolder": "models/severity/distilbertSeed42/FixedDevelopmentSplitFold0DistilBERT/final",
+    "TrainingHistory": [
+        {
+            "loss": 1.2768,
+            "grad_norm": 3.4515843391418457,
+            "learning_rate": 1.614814814814815e-05,
+            "epoch": 1.0,
+            "step": 27
+        },
+        {
+            "loss": 1.0652,
+            "grad_norm": 5.0558295249938965,
+            "learning_rate": 1.2148148148148149e-05,
+            "epoch": 2.0,
+            "step": 54
+        },
+        {
+            "loss": 0.8332,
+            "grad_norm": 4.62705659866333,
+            "learning_rate": 8.148148148148148e-06,
+            "epoch": 3.0,
+            "step": 81
+        },
+        {
+            "loss": 0.6609,
+            "grad_norm": 3.642350435256958,
+            "learning_rate": 4.296296296296296e-06,
+            "epoch": 4.0,
+            "step": 108
+        },
+        {
+            "loss": 0.5697,
+            "grad_norm": 3.1960840225219727,
+            "learning_rate": 2.9629629629629634e-07,
+            "epoch": 5.0,
+            "step": 135
+        },
+        {
+            "train_runtime": 7.9932,
+            "train_samples_per_second": 133.863,
+            "train_steps_per_second": 16.889,
+            "total_flos": 35436293007360.0,
+            "train_loss": 0.8811507260357893,
+            "epoch": 5.0,
+            "step": 135
+        }
+    ],
+    "NonFiniteGradientNormEvents": []
+}

@@ -1,0 +1,72 @@
+{
+    "Protocol": "SeverityGroupCV",
+    "Fold": 1,
+    "Method": "DistilBERT",
+    "TrainingRecords": 178,
+    "ValidationRecords": 90,
+    "Seed": 42,
+    "Epochs": 5,
+    "TrainingSeconds": 6.3523,
+    "PeakAllocatedGPUMemoryGiB": 1.2878737449645996,
+    "TotalParameters": 66956548,
+    "TrainableParameters": 66956548,
+    "ClassWeights": {
+        "Low": 1.0,
+        "Medium": 1.0,
+        "High": 1.0,
+        "Urgent": 1.0
+    },
+    "TruncatedTrainingRecords": 0,
+    "TruncatedValidationRecords": 0,
+    "LoggedNonFiniteGradientNorms": 0,
+    "FinalParametersFinite": true,
+    "EvaluationLogitsFinite": true,
+    "SavedFixedSplitModel": false,
+    "TrainingHistory": [
+        {
+            "loss": 1.3196,
+            "grad_norm": 9.062823295593262,
+            "learning_rate": 1.6173913043478262e-05,
+            "epoch": 1.0,
+            "step": 23
+        },
+        {
+            "loss": 1.1333,
+            "grad_norm": 9.18845272064209,
+            "learning_rate": 1.2173913043478263e-05,
+            "epoch": 2.0,
+            "step": 46
+        },
+        {
+            "loss": 0.9126,
+            "grad_norm": 6.328381061553955,
+            "learning_rate": 8.173913043478263e-06,
+            "epoch": 3.0,
+            "step": 69
+        },
+        {
+            "loss": 0.7596,
+            "grad_norm": 6.293722152709961,
+            "learning_rate": 4.173913043478261e-06,
+            "epoch": 4.0,
+            "step": 92
+        },
+        {
+            "loss": 0.6736,
+            "grad_norm": 4.706663608551025,
+            "learning_rate": 1.7391304347826088e-07,
+            "epoch": 5.0,
+            "step": 115
+        },
+        {
+            "train_runtime": 6.3523,
+            "train_samples_per_second": 140.108,
+            "train_steps_per_second": 18.104,
+            "total_flos": 29475047454720.0,
+            "train_loss": 0.9597333078799041,
+            "epoch": 5.0,
+            "step": 115
+        }
+    ],
+    "NonFiniteGradientNormEvents": []
+}

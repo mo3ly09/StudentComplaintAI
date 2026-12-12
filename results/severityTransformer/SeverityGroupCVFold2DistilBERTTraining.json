@@ -1,0 +1,80 @@
+{
+    "Protocol": "SeverityGroupCV",
+    "Fold": 2,
+    "Method": "DistilBERT",
+    "TrainingRecords": 179,
+    "ValidationRecords": 89,
+    "Seed": 42,
+    "Epochs": 5,
+    "TrainingSeconds": 6.4236,
+    "PeakAllocatedGPUMemoryGiB": 1.2878737449645996,
+    "TotalParameters": 66956548,
+    "TrainableParameters": 66956548,
+    "ClassWeights": {
+        "Low": 1.0,
+        "Medium": 1.0,
+        "High": 1.0,
+        "Urgent": 1.0
+    },
+    "TruncatedTrainingRecords": 0,
+    "TruncatedValidationRecords": 0,
+    "LoggedNonFiniteGradientNorms": 1,
+    "FinalParametersFinite": true,
+    "EvaluationLogitsFinite": true,
+    "SavedFixedSplitModel": false,
+    "TrainingHistory": [
+        {
+            "loss": 1.3169,
+            "grad_norm": 7.1952948570251465,
+            "learning_rate": 1.6173913043478262e-05,
+            "epoch": 1.0,
+            "step": 23
+        },
+        {
+            "loss": 1.1627,
+            "grad_norm": 6.004231929779053,
+            "learning_rate": 1.2173913043478263e-05,
+            "epoch": 2.0,
+            "step": 46
+        },
+        {
+            "loss": 1.0417,
+            "grad_norm": 6.476484775543213,
+            "learning_rate": 8.173913043478263e-06,
+            "epoch": 3.0,
+            "step": 69
+        },
+        {
+            "loss": 0.8833,
+            "grad_norm": 5.569440841674805,
+            "learning_rate": 4.173913043478261e-06,
+            "epoch": 4.0,
+            "step": 92
+        },
+        {
+            "loss": 0.7974,
+            "grad_norm": null,
+            "learning_rate": 1.7391304347826088e-07,
+            "epoch": 5.0,
+            "step": 115
+        },
+        {
+            "train_runtime": 6.4236,
+            "train_samples_per_second": 139.331,
+            "train_steps_per_second": 17.903,
+            "total_flos": 29640637608960.0,
+            "train_loss": 1.040395620594854,
+            "epoch": 5.0,
+            "step": 115
+        }
+    ],
+    "NonFiniteGradientNormEvents": [
+        {
+            "LogEntry": 4,
+            "Epoch": 5.0,
+            "Step": 115,
+            "Field": "grad_norm",
+            "OriginalValue": "inf"
+        }
+    ]
+}
