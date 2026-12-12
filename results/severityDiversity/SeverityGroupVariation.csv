@@ -1,0 +1,4 @@
+Split,Records,DistinctGroups,SingleSeverityGroups,MixedSeverityGroups,GroupsWithRankSpan0,GroupsWithRankSpan1,GroupsWithRankSpan2,GroupsWithRankSpan3
+Training,214,121,121,0,121,0,0,0
+Validation,54,32,32,0,32,0,0,0
+Development,268,153,153,0,153,0,0,0

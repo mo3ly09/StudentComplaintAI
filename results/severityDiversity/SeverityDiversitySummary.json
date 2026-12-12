@@ -1,0 +1,195 @@
+{
+    "Experiment": "DevelopmentSeverityDiversity",
+    "TrainingRecords": 214,
+    "ValidationRecords": 54,
+    "DevelopmentRecords": 268,
+    "RepeatedTextsRemoved": 5,
+    "DevelopmentGroups": 153,
+    "SeverityMapping": {
+        "Low": 0,
+        "Medium": 1,
+        "High": 2,
+        "Urgent": 3
+    },
+    "SourceChecksums": {
+        "DevelopmentPool": "c5045648cbd3d19bc563d7b28312e67779d67c0d4e49bfebef9f25335f0629f7",
+        "Training": "00ecdc09e1e0eda155b857023eb748e2995928ef7933aeeaa8d32439a62f47d2",
+        "Validation": "d6ef4031d278e3f38bb2c7d5e121169851bf39fa6bf55e5f313a431a91c52589"
+    },
+    "SourceFilesUnchanged": true,
+    "IndependentTestAccessed": false,
+    "ExternalDataUsed": false,
+    "LabelsModified": false,
+    "TrainingPerformed": false,
+    "GroupCountsMayOverlapAcrossSeverityLevels": true,
+    "Interpretation": "Mixed-severity groups are diagnostic observations, not proof of incorrect annotations. Rank spans assume equally spaced ordinal levels.",
+    "GroupVariation": [
+        {
+            "Split": "Training",
+            "Records": 214,
+            "DistinctGroups": 121,
+            "SingleSeverityGroups": 121,
+            "MixedSeverityGroups": 0,
+            "GroupsWithRankSpan0": 121,
+            "GroupsWithRankSpan1": 0,
+            "GroupsWithRankSpan2": 0,
+            "GroupsWithRankSpan3": 0
+        },
+        {
+            "Split": "Validation",
+            "Records": 54,
+            "DistinctGroups": 32,
+            "SingleSeverityGroups": 32,
+            "MixedSeverityGroups": 0,
+            "GroupsWithRankSpan0": 32,
+            "GroupsWithRankSpan1": 0,
+            "GroupsWithRankSpan2": 0,
+            "GroupsWithRankSpan3": 0
+        },
+        {
+            "Split": "Development",
+            "Records": 268,
+            "DistinctGroups": 153,
+            "SingleSeverityGroups": 153,
+            "MixedSeverityGroups": 0,
+            "GroupsWithRankSpan0": 153,
+            "GroupsWithRankSpan1": 0,
+            "GroupsWithRankSpan2": 0,
+            "GroupsWithRankSpan3": 0
+        }
+    ],
+    "SeverityDiversity": [
+        {
+            "Split": "Training",
+            "Severity": "Low",
+            "Records": 13,
+            "DistinctGroups": 11,
+            "RecordsPerGroup": 1.1818181818181819,
+            "LargestGroupRecordsAtLevel": 3,
+            "LargestGroupSharePercent": 23.076923076923077,
+            "GroupsAlsoContainingOtherLevels": 0,
+            "MeanWords": 10.0
+        },
+        {
+            "Split": "Training",
+            "Severity": "Medium",
+            "Records": 76,
+            "DistinctGroups": 39,
+            "RecordsPerGroup": 1.9487179487179487,
+            "LargestGroupRecordsAtLevel": 4,
+            "LargestGroupSharePercent": 5.2631578947368425,
+            "GroupsAlsoContainingOtherLevels": 0,
+            "MeanWords": 23.592105263157894
+        },
+        {
+            "Split": "Training",
+            "Severity": "High",
+            "Records": 49,
+            "DistinctGroups": 26,
+            "RecordsPerGroup": 1.8846153846153846,
+            "LargestGroupRecordsAtLevel": 6,
+            "LargestGroupSharePercent": 12.244897959183673,
+            "GroupsAlsoContainingOtherLevels": 0,
+            "MeanWords": 15.448979591836734
+        },
+        {
+            "Split": "Training",
+            "Severity": "Urgent",
+            "Records": 76,
+            "DistinctGroups": 45,
+            "RecordsPerGroup": 1.6888888888888889,
+            "LargestGroupRecordsAtLevel": 4,
+            "LargestGroupSharePercent": 5.2631578947368425,
+            "GroupsAlsoContainingOtherLevels": 0,
+            "MeanWords": 17.539473684210527
+        },
+        {
+            "Split": "Validation",
+            "Severity": "Low",
+            "Records": 9,
+            "DistinctGroups": 7,
+            "RecordsPerGroup": 1.2857142857142858,
+            "LargestGroupRecordsAtLevel": 3,
+            "LargestGroupSharePercent": 33.333333333333336,
+            "GroupsAlsoContainingOtherLevels": 0,
+            "MeanWords": 11.666666666666666
+        },
+        {
+            "Split": "Validation",
+            "Severity": "Medium",
+            "Records": 3,
+            "DistinctGroups": 3,
+            "RecordsPerGroup": 1.0,
+            "LargestGroupRecordsAtLevel": 1,
+            "LargestGroupSharePercent": 33.333333333333336,
+            "GroupsAlsoContainingOtherLevels": 0,
+            "MeanWords": 9.0
+        },
+        {
+            "Split": "Validation",
+            "Severity": "High",
+            "Records": 21,
+            "DistinctGroups": 13,
+            "RecordsPerGroup": 1.6153846153846154,
+            "LargestGroupRecordsAtLevel": 4,
+            "LargestGroupSharePercent": 19.047619047619047,
+            "GroupsAlsoContainingOtherLevels": 0,
+            "MeanWords": 13.904761904761905
+        },
+        {
+            "Split": "Validation",
+            "Severity": "Urgent",
+            "Records": 21,
+            "DistinctGroups": 9,
+            "RecordsPerGroup": 2.3333333333333335,
+            "LargestGroupRecordsAtLevel": 4,
+            "LargestGroupSharePercent": 19.047619047619047,
+            "GroupsAlsoContainingOtherLevels": 0,
+            "MeanWords": 19.523809523809526
+        },
+        {
+            "Split": "Development",
+            "Severity": "Low",
+            "Records": 22,
+            "DistinctGroups": 18,
+            "RecordsPerGroup": 1.2222222222222223,
+            "LargestGroupRecordsAtLevel": 3,
+            "LargestGroupSharePercent": 13.636363636363637,
+            "GroupsAlsoContainingOtherLevels": 0,
+            "MeanWords": 10.681818181818182
+        },
+        {
+            "Split": "Development",
+            "Severity": "Medium",
+            "Records": 79,
+            "DistinctGroups": 42,
+            "RecordsPerGroup": 1.880952380952381,
+            "LargestGroupRecordsAtLevel": 4,
+            "LargestGroupSharePercent": 5.063291139240507,
+            "GroupsAlsoContainingOtherLevels": 0,
+            "MeanWords": 23.037974683544302
+        },
+        {
+            "Split": "Development",
+            "Severity": "High",
+            "Records": 70,
+            "DistinctGroups": 39,
+            "RecordsPerGroup": 1.794871794871795,
+            "LargestGroupRecordsAtLevel": 6,
+            "LargestGroupSharePercent": 8.571428571428571,
+            "GroupsAlsoContainingOtherLevels": 0,
+            "MeanWords": 14.985714285714286
+        },
+        {
+            "Split": "Development",
+            "Severity": "Urgent",
+            "Records": 97,
+            "DistinctGroups": 54,
+            "RecordsPerGroup": 1.7962962962962963,
+            "LargestGroupRecordsAtLevel": 4,
+            "LargestGroupSharePercent": 4.123711340206185,
+            "GroupsAlsoContainingOtherLevels": 0,
+            "MeanWords": 17.969072164948454
+        }
+    ]
+}
