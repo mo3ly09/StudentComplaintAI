@@ -1,0 +1,9 @@
+Protocol,Fold,Method,Records,CrossingRecords,MeanAbsoluteProjectionChange
+FixedDevelopmentSplit,0,OrdinalTFIDF,54,0,0.0
+FixedDevelopmentSplit,0,WeightedOrdinalTFIDF,54,7,0.0027560528237787264
+SeverityGroupCV,1,OrdinalTFIDF,90,0,0.0
+SeverityGroupCV,1,WeightedOrdinalTFIDF,90,13,0.0016205322246262003
+SeverityGroupCV,2,OrdinalTFIDF,89,0,0.0
+SeverityGroupCV,2,WeightedOrdinalTFIDF,89,4,0.0001436113992351462
+SeverityGroupCV,3,OrdinalTFIDF,89,0,0.0
+SeverityGroupCV,3,WeightedOrdinalTFIDF,89,13,0.0005348827316418072

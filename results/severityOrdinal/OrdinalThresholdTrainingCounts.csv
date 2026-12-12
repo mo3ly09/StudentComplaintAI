@@ -1,0 +1,25 @@
+Protocol,Fold,Method,Threshold,PositiveTrainingRecords,NegativeTrainingRecords
+FixedDevelopmentSplit,0,OrdinalTFIDF,Above Low,201,13
+FixedDevelopmentSplit,0,OrdinalTFIDF,Above Medium,125,89
+FixedDevelopmentSplit,0,OrdinalTFIDF,Above High,76,138
+FixedDevelopmentSplit,0,WeightedOrdinalTFIDF,Above Low,201,13
+FixedDevelopmentSplit,0,WeightedOrdinalTFIDF,Above Medium,125,89
+FixedDevelopmentSplit,0,WeightedOrdinalTFIDF,Above High,76,138
+SeverityGroupCV,1,OrdinalTFIDF,Above Low,163,15
+SeverityGroupCV,1,OrdinalTFIDF,Above Medium,111,67
+SeverityGroupCV,1,OrdinalTFIDF,Above High,65,113
+SeverityGroupCV,1,WeightedOrdinalTFIDF,Above Low,163,15
+SeverityGroupCV,1,WeightedOrdinalTFIDF,Above Medium,111,67
+SeverityGroupCV,1,WeightedOrdinalTFIDF,Above High,65,113
+SeverityGroupCV,2,OrdinalTFIDF,Above Low,165,14
+SeverityGroupCV,2,OrdinalTFIDF,Above Medium,112,67
+SeverityGroupCV,2,OrdinalTFIDF,Above High,65,114
+SeverityGroupCV,2,WeightedOrdinalTFIDF,Above Low,165,14
+SeverityGroupCV,2,WeightedOrdinalTFIDF,Above Medium,112,67
+SeverityGroupCV,2,WeightedOrdinalTFIDF,Above High,65,114
+SeverityGroupCV,3,OrdinalTFIDF,Above Low,164,15
+SeverityGroupCV,3,OrdinalTFIDF,Above Medium,111,68
+SeverityGroupCV,3,OrdinalTFIDF,Above High,64,115
+SeverityGroupCV,3,WeightedOrdinalTFIDF,Above Low,164,15
+SeverityGroupCV,3,WeightedOrdinalTFIDF,Above Medium,111,68
+SeverityGroupCV,3,WeightedOrdinalTFIDF,Above High,64,115
