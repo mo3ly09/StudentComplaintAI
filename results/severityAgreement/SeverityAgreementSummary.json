@@ -1,0 +1,151 @@
+{
+    "Experiment": "SeverityAnnotationAgreement",
+    "ReviewMethod": "AI-assisted text-only diagnostic review",
+    "IndependentHumanAnnotationStudy": false,
+    "StudentConfirmationVerifiedByScript": false,
+    "SampleSelection": {
+        "Low": 18,
+        "Medium": 12,
+        "High": 12,
+        "Urgent": 12
+    },
+    "DistinctComplaintGroups": 54,
+    "SourceChecksums": {
+        "DevelopmentPool": "c5045648cbd3d19bc563d7b28312e67779d67c0d4e49bfebef9f25335f0629f7",
+        "Training": "00ecdc09e1e0eda155b857023eb748e2995928ef7933aeeaa8d32439a62f47d2",
+        "Validation": "d6ef4031d278e3f38bb2c7d5e121169851bf39fa6bf55e5f313a431a91c52589"
+    },
+    "ReviewWorkbookSHA256": "e0035740bf7cf82fd2d6af513f55bec8ea5e148e991535605dfc6c5af46c833f",
+    "ReviewKeySHA256": "1aeb84adbae02c26f183771dc1ac0459635789715775468a59579a5b3a387f14",
+    "ScikitLearnVersion": "1.9.1",
+    "ReviewKeyAndDescriptionsVerified": true,
+    "ReviewedRecords": 54,
+    "MatchingRecords": 14,
+    "NonMatchingRecords": 40,
+    "AmbiguousRecords": 3,
+    "NonAmbiguousDisagreements": 37,
+    "AgreementPercent": 25.925925925925927,
+    "NonAmbiguousAgreementPercent": 27.45098039215686,
+    "NonAmbiguousRecords": 51,
+    "ReviewSeverityDistribution": {
+        "Low": 10,
+        "Medium": 22,
+        "High": 18,
+        "Urgent": 1,
+        "Ambiguous": 3
+    },
+    "ConfidenceDistribution": {
+        "High": 28,
+        "Medium": 23,
+        "Low": 3
+    },
+    "CohenKappaIncludingAmbiguous": 0.03743315508021394,
+    "CohenKappaExcludingAmbiguous": 0.0367534456355284,
+    "LinearWeightedKappa": 0.1367875647668394,
+    "QuadraticWeightedKappa": 0.26086956521739124,
+    "OrdinalMeanAbsoluteDifference": 0.9607843137254902,
+    "WithinOneLevelPercent": 76.47058823529412,
+    "ReviewLowerThanOriginal": 22,
+    "ReviewHigherThanOriginal": 15,
+    "OriginalHighUrgentNonAmbiguous": 24,
+    "OriginalHighUrgentReviewedBelowHigh": 14,
+    "OriginalLowMediumReviewedHighUrgent": 9,
+    "OriginalUrgentReviewedUrgent": 0,
+    "OriginalUrgentNonAmbiguous": 12,
+    "CategoryResults": [
+        {
+            "OriginalSeverity": "Low",
+            "ReviewedRecords": 18,
+            "MatchingRecords": 6,
+            "NonMatchingRecords": 12,
+            "AmbiguousRecords": 3,
+            "NonAmbiguousDisagreements": 9,
+            "AgreementPercent": 33.333333333333336,
+            "NonAmbiguousAgreementPercent": 40.0
+        },
+        {
+            "OriginalSeverity": "Medium",
+            "ReviewedRecords": 12,
+            "MatchingRecords": 3,
+            "NonMatchingRecords": 9,
+            "AmbiguousRecords": 0,
+            "NonAmbiguousDisagreements": 9,
+            "AgreementPercent": 25.0,
+            "NonAmbiguousAgreementPercent": 25.0
+        },
+        {
+            "OriginalSeverity": "High",
+            "ReviewedRecords": 12,
+            "MatchingRecords": 5,
+            "NonMatchingRecords": 7,
+            "AmbiguousRecords": 0,
+            "NonAmbiguousDisagreements": 7,
+            "AgreementPercent": 41.666666666666664,
+            "NonAmbiguousAgreementPercent": 41.666666666666664
+        },
+        {
+            "OriginalSeverity": "Urgent",
+            "ReviewedRecords": 12,
+            "MatchingRecords": 0,
+            "NonMatchingRecords": 12,
+            "AmbiguousRecords": 0,
+            "NonAmbiguousDisagreements": 12,
+            "AgreementPercent": 0.0,
+            "NonAmbiguousAgreementPercent": 0.0
+        }
+    ],
+    "ConfidenceResults": [
+        {
+            "Confidence": "High",
+            "ReviewedRecords": 28,
+            "MatchingRecords": 11,
+            "NonMatchingRecords": 17,
+            "AmbiguousRecords": 0,
+            "NonAmbiguousDisagreements": 17,
+            "AgreementPercent": 39.285714285714285,
+            "NonAmbiguousAgreementPercent": 39.285714285714285
+        },
+        {
+            "Confidence": "Medium",
+            "ReviewedRecords": 23,
+            "MatchingRecords": 3,
+            "NonMatchingRecords": 20,
+            "AmbiguousRecords": 0,
+            "NonAmbiguousDisagreements": 20,
+            "AgreementPercent": 13.043478260869565,
+            "NonAmbiguousAgreementPercent": 13.043478260869565
+        },
+        {
+            "Confidence": "Low",
+            "ReviewedRecords": 3,
+            "MatchingRecords": 0,
+            "NonMatchingRecords": 3,
+            "AmbiguousRecords": 3,
+            "NonAmbiguousDisagreements": 0,
+            "AgreementPercent": 0.0,
+            "NonAmbiguousAgreementPercent": null
+        }
+    ],
+    "RankDistanceResults": [
+        {
+            "AbsoluteRankDifference": 0,
+            "Records": 14
+        },
+        {
+            "AbsoluteRankDifference": 1,
+            "Records": 25
+        },
+        {
+            "AbsoluteRankDifference": 2,
+            "Records": 12
+        },
+        {
+            "AbsoluteRankDifference": 3,
+            "Records": 0
+        }
+    ],
+    "OriginalLabelsModified": false,
+    "IndependentTestAccessed": false,
+    "TrainingPerformed": false,
+    "Interpretation": "Targeted group sample; not population agreement. Disagreements are not proven errors. Ordinal measures exclude ambiguous reviews; ranks assume equal steps."
+}

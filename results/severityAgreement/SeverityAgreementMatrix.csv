@@ -1,0 +1,5 @@
+Original Severity,Low,Medium,High,Urgent,Ambiguous
+Low,6,5,4,0,3
+Medium,4,3,5,0,0
+High,0,6,5,1,0
+Urgent,0,8,4,0,0

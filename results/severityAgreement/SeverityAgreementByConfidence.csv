@@ -1,0 +1,4 @@
+Confidence,ReviewedRecords,MatchingRecords,NonMatchingRecords,AmbiguousRecords,NonAmbiguousDisagreements,AgreementPercent,NonAmbiguousAgreementPercent
+High,28,11,17,0,17,39.285714285714285,39.285714285714285
+Medium,23,3,20,0,20,13.043478260869565,13.043478260869565
+Low,3,0,3,3,0,0.0,
