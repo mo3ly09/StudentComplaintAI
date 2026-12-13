@@ -1,0 +1,11 @@
+Protocol,Fold,Method,MatrixMatched
+FixedDevelopmentSplit,0,TFIDFLogistic,True
+DepartmentGroupCV,1,TFIDFLogistic,True
+DepartmentGroupCV,2,TFIDFLogistic,True
+DepartmentGroupCV,3,TFIDFLogistic,True
+PooledDepartmentGroupCV,0,TFIDFLogistic,True
+FixedDevelopmentSplit,0,WeightedTFIDFLogistic,True
+DepartmentGroupCV,1,WeightedTFIDFLogistic,True
+DepartmentGroupCV,2,WeightedTFIDFLogistic,True
+DepartmentGroupCV,3,WeightedTFIDFLogistic,True
+PooledDepartmentGroupCV,0,WeightedTFIDFLogistic,True

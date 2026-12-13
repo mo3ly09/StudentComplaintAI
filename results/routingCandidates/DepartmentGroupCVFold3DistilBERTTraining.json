@@ -1,0 +1,94 @@
+{
+    "Protocol": "DepartmentGroupCV",
+    "Fold": 3,
+    "Method": "DistilBERT",
+    "TrainingRecords": 177,
+    "ValidationRecords": 91,
+    "TrainingDepartments": [
+        "Department Head",
+        "Finance",
+        "IT",
+        "Library",
+        "Maintenance",
+        "Proctorial",
+        "Student Welfare",
+        "Transport & Parking"
+    ],
+    "MissingTrainingDepartments": [
+        "Canteen",
+        "Registrar"
+    ],
+    "ClassWeights": {
+        "Department Head": 1.0,
+        "Finance": 1.0,
+        "IT": 1.0,
+        "Library": 1.0,
+        "Maintenance": 1.0,
+        "Proctorial": 1.0,
+        "Student Welfare": 1.0,
+        "Transport & Parking": 1.0
+    },
+    "TrainingSeconds": 6.4335,
+    "PeakAllocatedGPUMemoryGiB": 1.287930965423584,
+    "TruncatedTrainingRecords": 0,
+    "TruncatedValidationRecords": 0,
+    "LoggedNonFiniteGradientNorms": 1,
+    "FinalParametersFinite": true,
+    "EvaluationLogitsFinite": true,
+    "SavedFixedSplitModel": false,
+    "TrainingHistory": [
+        {
+            "loss": 1.9505,
+            "grad_norm": null,
+            "learning_rate": 1.6173913043478262e-05,
+            "epoch": 1.0,
+            "step": 23
+        },
+        {
+            "loss": 1.5663,
+            "grad_norm": 10.149821281433105,
+            "learning_rate": 1.2347826086956523e-05,
+            "epoch": 2.0,
+            "step": 46
+        },
+        {
+            "loss": 1.2528,
+            "grad_norm": 8.0338716506958,
+            "learning_rate": 8.347826086956522e-06,
+            "epoch": 3.0,
+            "step": 69
+        },
+        {
+            "loss": 1.0691,
+            "grad_norm": 15.084693908691406,
+            "learning_rate": 4.347826086956522e-06,
+            "epoch": 4.0,
+            "step": 92
+        },
+        {
+            "loss": 0.9315,
+            "grad_norm": 28.398752212524414,
+            "learning_rate": 3.4782608695652175e-07,
+            "epoch": 5.0,
+            "step": 115
+        },
+        {
+            "train_runtime": 6.4335,
+            "train_samples_per_second": 137.561,
+            "train_steps_per_second": 17.875,
+            "total_flos": 29311547996160.0,
+            "train_loss": 1.3540559022322944,
+            "epoch": 5.0,
+            "step": 115
+        }
+    ],
+    "NonFiniteGradientNormEvents": [
+        {
+            "LogEntry": 0,
+            "Epoch": 1.0,
+            "Step": 23,
+            "Field": "grad_norm",
+            "OriginalValue": "inf"
+        }
+    ]
+}

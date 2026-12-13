@@ -1,0 +1,201 @@
+Protocol,Fold,Method,Department,Support,Correct,Recall,Precision,F1,Top2Correct,Top3Correct
+FixedDevelopmentSplit,0,TFIDFLogistic,Canteen,0,0,,0.0,0.0,0,0
+FixedDevelopmentSplit,0,TFIDFLogistic,Department Head,13,6,0.46153846153846156,1.0,0.631578947368421,9,13
+FixedDevelopmentSplit,0,TFIDFLogistic,Finance,6,1,0.16666666666666666,1.0,0.2857142857142857,3,5
+FixedDevelopmentSplit,0,TFIDFLogistic,IT,9,9,1.0,0.75,0.8571428571428571,9,9
+FixedDevelopmentSplit,0,TFIDFLogistic,Library,0,0,,0.0,0.0,0,0
+FixedDevelopmentSplit,0,TFIDFLogistic,Maintenance,18,18,1.0,0.5454545454545454,0.7058823529411765,18,18
+FixedDevelopmentSplit,0,TFIDFLogistic,Proctorial,4,0,0.0,0.0,0.0,0,0
+FixedDevelopmentSplit,0,TFIDFLogistic,Registrar,0,0,,0.0,0.0,0,0
+FixedDevelopmentSplit,0,TFIDFLogistic,Student Welfare,1,0,0.0,0.0,0.0,0,0
+FixedDevelopmentSplit,0,TFIDFLogistic,Transport & Parking,3,2,0.6666666666666666,1.0,0.8,3,3
+DepartmentGroupCV,1,TFIDFLogistic,Canteen,0,0,,0.0,0.0,0,0
+DepartmentGroupCV,1,TFIDFLogistic,Department Head,16,10,0.625,1.0,0.7692307692307693,10,16
+DepartmentGroupCV,1,TFIDFLogistic,Finance,7,2,0.2857142857142857,1.0,0.4444444444444444,5,6
+DepartmentGroupCV,1,TFIDFLogistic,IT,19,7,0.3684210526315789,0.875,0.5185185185185185,19,19
+DepartmentGroupCV,1,TFIDFLogistic,Library,4,0,0.0,0.0,0.0,0,0
+DepartmentGroupCV,1,TFIDFLogistic,Maintenance,27,27,1.0,0.40298507462686567,0.574468085106383,27,27
+DepartmentGroupCV,1,TFIDFLogistic,Proctorial,1,1,1.0,1.0,1.0,1,1
+DepartmentGroupCV,1,TFIDFLogistic,Registrar,0,0,,0.0,0.0,0,0
+DepartmentGroupCV,1,TFIDFLogistic,Student Welfare,8,0,0.0,0.0,0.0,0,0
+DepartmentGroupCV,1,TFIDFLogistic,Transport & Parking,7,1,0.14285714285714285,1.0,0.25,3,3
+DepartmentGroupCV,2,TFIDFLogistic,Canteen,0,0,,0.0,0.0,0,0
+DepartmentGroupCV,2,TFIDFLogistic,Department Head,16,3,0.1875,1.0,0.3157894736842105,5,16
+DepartmentGroupCV,2,TFIDFLogistic,Finance,7,1,0.14285714285714285,0.5,0.2222222222222222,6,7
+DepartmentGroupCV,2,TFIDFLogistic,IT,19,12,0.631578947368421,0.6666666666666666,0.6486486486486487,16,19
+DepartmentGroupCV,2,TFIDFLogistic,Library,4,0,0.0,0.0,0.0,0,0
+DepartmentGroupCV,2,TFIDFLogistic,Maintenance,26,25,0.9615384615384616,0.390625,0.5555555555555556,26,26
+DepartmentGroupCV,2,TFIDFLogistic,Proctorial,4,0,0.0,0.0,0.0,0,0
+DepartmentGroupCV,2,TFIDFLogistic,Registrar,0,0,,0.0,0.0,0,0
+DepartmentGroupCV,2,TFIDFLogistic,Student Welfare,5,0,0.0,0.0,0.0,0,0
+DepartmentGroupCV,2,TFIDFLogistic,Transport & Parking,7,1,0.14285714285714285,1.0,0.25,6,7
+DepartmentGroupCV,3,TFIDFLogistic,Canteen,3,0,0.0,0.0,0.0,0,0
+DepartmentGroupCV,3,TFIDFLogistic,Department Head,15,3,0.2,1.0,0.3333333333333333,8,15
+DepartmentGroupCV,3,TFIDFLogistic,Finance,7,1,0.14285714285714285,1.0,0.25,3,6
+DepartmentGroupCV,3,TFIDFLogistic,IT,18,10,0.5555555555555556,1.0,0.7142857142857143,16,18
+DepartmentGroupCV,3,TFIDFLogistic,Library,4,0,0.0,0.0,0.0,0,0
+DepartmentGroupCV,3,TFIDFLogistic,Maintenance,26,26,1.0,0.3466666666666667,0.5148514851485149,26,26
+DepartmentGroupCV,3,TFIDFLogistic,Proctorial,3,0,0.0,0.0,0.0,0,0
+DepartmentGroupCV,3,TFIDFLogistic,Registrar,4,0,0.0,0.0,0.0,0,0
+DepartmentGroupCV,3,TFIDFLogistic,Student Welfare,4,0,0.0,0.0,0.0,0,0
+DepartmentGroupCV,3,TFIDFLogistic,Transport & Parking,7,2,0.2857142857142857,1.0,0.4444444444444444,5,6
+PooledDepartmentGroupCV,0,TFIDFLogistic,Canteen,3,0,0.0,0.0,0.0,0,0
+PooledDepartmentGroupCV,0,TFIDFLogistic,Department Head,47,16,0.3404255319148936,1.0,0.5079365079365079,23,47
+PooledDepartmentGroupCV,0,TFIDFLogistic,Finance,21,4,0.19047619047619047,0.8,0.3076923076923077,14,19
+PooledDepartmentGroupCV,0,TFIDFLogistic,IT,56,29,0.5178571428571429,0.8055555555555556,0.6304347826086957,51,56
+PooledDepartmentGroupCV,0,TFIDFLogistic,Library,12,0,0.0,0.0,0.0,0,0
+PooledDepartmentGroupCV,0,TFIDFLogistic,Maintenance,79,78,0.9873417721518988,0.3786407766990291,0.5473684210526316,79,79
+PooledDepartmentGroupCV,0,TFIDFLogistic,Proctorial,8,1,0.125,1.0,0.2222222222222222,1,1
+PooledDepartmentGroupCV,0,TFIDFLogistic,Registrar,4,0,0.0,0.0,0.0,0,0
+PooledDepartmentGroupCV,0,TFIDFLogistic,Student Welfare,17,0,0.0,0.0,0.0,0,0
+PooledDepartmentGroupCV,0,TFIDFLogistic,Transport & Parking,21,4,0.19047619047619047,1.0,0.32,14,16
+FixedDevelopmentSplit,0,WeightedTFIDFLogistic,Canteen,0,0,,0.0,0.0,0,0
+FixedDevelopmentSplit,0,WeightedTFIDFLogistic,Department Head,13,9,0.6923076923076923,0.9,0.782608695652174,10,13
+FixedDevelopmentSplit,0,WeightedTFIDFLogistic,Finance,6,6,1.0,1.0,1.0,6,6
+FixedDevelopmentSplit,0,WeightedTFIDFLogistic,IT,9,9,1.0,0.6,0.75,9,9
+FixedDevelopmentSplit,0,WeightedTFIDFLogistic,Library,0,0,,0.0,0.0,0,0
+FixedDevelopmentSplit,0,WeightedTFIDFLogistic,Maintenance,18,14,0.7777777777777778,0.9333333333333333,0.8484848484848485,18,18
+FixedDevelopmentSplit,0,WeightedTFIDFLogistic,Proctorial,4,0,0.0,0.0,0.0,0,0
+FixedDevelopmentSplit,0,WeightedTFIDFLogistic,Registrar,0,0,,0.0,0.0,0,0
+FixedDevelopmentSplit,0,WeightedTFIDFLogistic,Student Welfare,1,0,0.0,0.0,0.0,0,0
+FixedDevelopmentSplit,0,WeightedTFIDFLogistic,Transport & Parking,3,3,1.0,1.0,1.0,3,3
+DepartmentGroupCV,1,WeightedTFIDFLogistic,Canteen,0,0,,0.0,0.0,0,0
+DepartmentGroupCV,1,WeightedTFIDFLogistic,Department Head,16,10,0.625,0.7142857142857143,0.6666666666666666,10,16
+DepartmentGroupCV,1,WeightedTFIDFLogistic,Finance,7,6,0.8571428571428571,0.8571428571428571,0.8571428571428571,6,7
+DepartmentGroupCV,1,WeightedTFIDFLogistic,IT,19,13,0.6842105263157895,0.5416666666666666,0.6046511627906976,16,19
+DepartmentGroupCV,1,WeightedTFIDFLogistic,Library,4,0,0.0,0.0,0.0,0,1
+DepartmentGroupCV,1,WeightedTFIDFLogistic,Maintenance,27,21,0.7777777777777778,0.5384615384615384,0.6363636363636364,26,27
+DepartmentGroupCV,1,WeightedTFIDFLogistic,Proctorial,1,1,1.0,1.0,1.0,1,1
+DepartmentGroupCV,1,WeightedTFIDFLogistic,Registrar,0,0,,0.0,0.0,0,0
+DepartmentGroupCV,1,WeightedTFIDFLogistic,Student Welfare,8,0,0.0,0.0,0.0,0,0
+DepartmentGroupCV,1,WeightedTFIDFLogistic,Transport & Parking,7,3,0.42857142857142855,0.75,0.5454545454545454,3,3
+DepartmentGroupCV,2,WeightedTFIDFLogistic,Canteen,0,0,,0.0,0.0,0,0
+DepartmentGroupCV,2,WeightedTFIDFLogistic,Department Head,16,5,0.3125,0.5,0.38461538461538464,10,16
+DepartmentGroupCV,2,WeightedTFIDFLogistic,Finance,7,7,1.0,0.875,0.9333333333333333,7,7
+DepartmentGroupCV,2,WeightedTFIDFLogistic,IT,19,14,0.7368421052631579,0.4827586206896552,0.5833333333333334,16,17
+DepartmentGroupCV,2,WeightedTFIDFLogistic,Library,4,0,0.0,0.0,0.0,0,0
+DepartmentGroupCV,2,WeightedTFIDFLogistic,Maintenance,26,19,0.7307692307692307,0.5757575757575758,0.6440677966101694,24,25
+DepartmentGroupCV,2,WeightedTFIDFLogistic,Proctorial,4,0,0.0,0.0,0.0,0,0
+DepartmentGroupCV,2,WeightedTFIDFLogistic,Registrar,0,0,,0.0,0.0,0,0
+DepartmentGroupCV,2,WeightedTFIDFLogistic,Student Welfare,5,0,0.0,0.0,0.0,0,0
+DepartmentGroupCV,2,WeightedTFIDFLogistic,Transport & Parking,7,6,0.8571428571428571,1.0,0.9230769230769231,7,7
+DepartmentGroupCV,3,WeightedTFIDFLogistic,Canteen,3,0,0.0,0.0,0.0,0,0
+DepartmentGroupCV,3,WeightedTFIDFLogistic,Department Head,15,5,0.3333333333333333,1.0,0.5,11,13
+DepartmentGroupCV,3,WeightedTFIDFLogistic,Finance,7,6,0.8571428571428571,0.6666666666666666,0.75,7,7
+DepartmentGroupCV,3,WeightedTFIDFLogistic,IT,18,11,0.6111111111111112,0.55,0.5789473684210527,16,18
+DepartmentGroupCV,3,WeightedTFIDFLogistic,Library,4,0,0.0,0.0,0.0,0,0
+DepartmentGroupCV,3,WeightedTFIDFLogistic,Maintenance,26,23,0.8846153846153846,0.5111111111111111,0.647887323943662,26,26
+DepartmentGroupCV,3,WeightedTFIDFLogistic,Proctorial,3,3,1.0,1.0,1.0,3,3
+DepartmentGroupCV,3,WeightedTFIDFLogistic,Registrar,4,0,0.0,0.0,0.0,0,0
+DepartmentGroupCV,3,WeightedTFIDFLogistic,Student Welfare,4,0,0.0,0.0,0.0,0,0
+DepartmentGroupCV,3,WeightedTFIDFLogistic,Transport & Parking,7,7,1.0,0.875,0.9333333333333333,7,7
+PooledDepartmentGroupCV,0,WeightedTFIDFLogistic,Canteen,3,0,0.0,0.0,0.0,0,0
+PooledDepartmentGroupCV,0,WeightedTFIDFLogistic,Department Head,47,20,0.425531914893617,0.6896551724137931,0.5263157894736842,31,45
+PooledDepartmentGroupCV,0,WeightedTFIDFLogistic,Finance,21,19,0.9047619047619048,0.7916666666666666,0.8444444444444444,20,21
+PooledDepartmentGroupCV,0,WeightedTFIDFLogistic,IT,56,38,0.6785714285714286,0.5205479452054794,0.5891472868217055,48,54
+PooledDepartmentGroupCV,0,WeightedTFIDFLogistic,Library,12,0,0.0,0.0,0.0,0,1
+PooledDepartmentGroupCV,0,WeightedTFIDFLogistic,Maintenance,79,63,0.7974683544303798,0.5384615384615384,0.6428571428571429,76,78
+PooledDepartmentGroupCV,0,WeightedTFIDFLogistic,Proctorial,8,4,0.5,1.0,0.6666666666666666,4,4
+PooledDepartmentGroupCV,0,WeightedTFIDFLogistic,Registrar,4,0,0.0,0.0,0.0,0,0
+PooledDepartmentGroupCV,0,WeightedTFIDFLogistic,Student Welfare,17,0,0.0,0.0,0.0,0,0
+PooledDepartmentGroupCV,0,WeightedTFIDFLogistic,Transport & Parking,21,16,0.7619047619047619,0.8888888888888888,0.8205128205128205,17,17
+FixedDevelopmentSplit,0,DistilBERT,Canteen,0,0,,0.0,0.0,0,0
+FixedDevelopmentSplit,0,DistilBERT,Department Head,13,9,0.6923076923076923,0.6923076923076923,0.6923076923076923,9,13
+FixedDevelopmentSplit,0,DistilBERT,Finance,6,3,0.5,1.0,0.6666666666666666,3,3
+FixedDevelopmentSplit,0,DistilBERT,IT,9,9,1.0,0.8181818181818182,0.9,9,9
+FixedDevelopmentSplit,0,DistilBERT,Library,0,0,,0.0,0.0,0,0
+FixedDevelopmentSplit,0,DistilBERT,Maintenance,18,18,1.0,0.75,0.8571428571428571,18,18
+FixedDevelopmentSplit,0,DistilBERT,Proctorial,4,0,0.0,0.0,0.0,0,0
+FixedDevelopmentSplit,0,DistilBERT,Registrar,0,0,,0.0,0.0,0,0
+FixedDevelopmentSplit,0,DistilBERT,Student Welfare,1,0,0.0,0.0,0.0,0,0
+FixedDevelopmentSplit,0,DistilBERT,Transport & Parking,3,3,1.0,1.0,1.0,3,3
+DepartmentGroupCV,1,DistilBERT,Canteen,0,0,,0.0,0.0,0,0
+DepartmentGroupCV,1,DistilBERT,Department Head,16,13,0.8125,0.8666666666666667,0.8387096774193549,16,16
+DepartmentGroupCV,1,DistilBERT,Finance,7,5,0.7142857142857143,1.0,0.8333333333333334,6,6
+DepartmentGroupCV,1,DistilBERT,IT,19,18,0.9473684210526315,0.782608695652174,0.8571428571428571,18,19
+DepartmentGroupCV,1,DistilBERT,Library,4,0,0.0,0.0,0.0,0,0
+DepartmentGroupCV,1,DistilBERT,Maintenance,27,27,1.0,0.627906976744186,0.7714285714285715,27,27
+DepartmentGroupCV,1,DistilBERT,Proctorial,1,0,0.0,0.0,0.0,0,0
+DepartmentGroupCV,1,DistilBERT,Registrar,0,0,,0.0,0.0,0,0
+DepartmentGroupCV,1,DistilBERT,Student Welfare,8,0,0.0,0.0,0.0,0,0
+DepartmentGroupCV,1,DistilBERT,Transport & Parking,7,3,0.42857142857142855,1.0,0.6,3,3
+DepartmentGroupCV,2,DistilBERT,Canteen,0,0,,0.0,0.0,0,0
+DepartmentGroupCV,2,DistilBERT,Department Head,16,10,0.625,0.5555555555555556,0.5882352941176471,16,16
+DepartmentGroupCV,2,DistilBERT,Finance,7,4,0.5714285714285714,1.0,0.7272727272727273,4,4
+DepartmentGroupCV,2,DistilBERT,IT,19,17,0.8947368421052632,0.8947368421052632,0.8947368421052632,18,19
+DepartmentGroupCV,2,DistilBERT,Library,4,0,0.0,0.0,0.0,0,0
+DepartmentGroupCV,2,DistilBERT,Maintenance,26,26,1.0,0.5909090909090909,0.7428571428571429,26,26
+DepartmentGroupCV,2,DistilBERT,Proctorial,4,0,0.0,0.0,0.0,0,0
+DepartmentGroupCV,2,DistilBERT,Registrar,0,0,,0.0,0.0,0,0
+DepartmentGroupCV,2,DistilBERT,Student Welfare,5,0,0.0,0.0,0.0,0,0
+DepartmentGroupCV,2,DistilBERT,Transport & Parking,7,3,0.42857142857142855,1.0,0.6,7,7
+DepartmentGroupCV,3,DistilBERT,Canteen,3,0,0.0,0.0,0.0,0,0
+DepartmentGroupCV,3,DistilBERT,Department Head,15,11,0.7333333333333333,0.4583333333333333,0.5641025641025641,11,11
+DepartmentGroupCV,3,DistilBERT,Finance,7,5,0.7142857142857143,1.0,0.8333333333333334,7,7
+DepartmentGroupCV,3,DistilBERT,IT,18,14,0.7777777777777778,1.0,0.875,18,18
+DepartmentGroupCV,3,DistilBERT,Library,4,0,0.0,0.0,0.0,0,0
+DepartmentGroupCV,3,DistilBERT,Maintenance,26,26,1.0,0.5531914893617021,0.7123287671232876,26,26
+DepartmentGroupCV,3,DistilBERT,Proctorial,3,0,0.0,0.0,0.0,0,0
+DepartmentGroupCV,3,DistilBERT,Registrar,4,0,0.0,0.0,0.0,0,0
+DepartmentGroupCV,3,DistilBERT,Student Welfare,4,0,0.0,0.0,0.0,0,4
+DepartmentGroupCV,3,DistilBERT,Transport & Parking,7,1,0.14285714285714285,1.0,0.25,7,7
+PooledDepartmentGroupCV,0,DistilBERT,Canteen,3,0,0.0,0.0,0.0,0,0
+PooledDepartmentGroupCV,0,DistilBERT,Department Head,47,34,0.723404255319149,0.5964912280701754,0.6538461538461539,43,43
+PooledDepartmentGroupCV,0,DistilBERT,Finance,21,14,0.6666666666666666,1.0,0.8,17,17
+PooledDepartmentGroupCV,0,DistilBERT,IT,56,49,0.875,0.875,0.875,54,56
+PooledDepartmentGroupCV,0,DistilBERT,Library,12,0,0.0,0.0,0.0,0,0
+PooledDepartmentGroupCV,0,DistilBERT,Maintenance,79,79,1.0,0.5895522388059702,0.7417840375586855,79,79
+PooledDepartmentGroupCV,0,DistilBERT,Proctorial,8,0,0.0,0.0,0.0,0,0
+PooledDepartmentGroupCV,0,DistilBERT,Registrar,4,0,0.0,0.0,0.0,0,0
+PooledDepartmentGroupCV,0,DistilBERT,Student Welfare,17,0,0.0,0.0,0.0,0,4
+PooledDepartmentGroupCV,0,DistilBERT,Transport & Parking,21,7,0.3333333333333333,1.0,0.5,17,17
+FixedDevelopmentSplit,0,WeightedDistilBERT,Canteen,0,0,,0.0,0.0,0,0
+FixedDevelopmentSplit,0,WeightedDistilBERT,Department Head,13,9,0.6923076923076923,0.6923076923076923,0.6923076923076923,9,13
+FixedDevelopmentSplit,0,WeightedDistilBERT,Finance,6,6,1.0,1.0,1.0,6,6
+FixedDevelopmentSplit,0,WeightedDistilBERT,IT,9,9,1.0,0.75,0.8571428571428571,9,9
+FixedDevelopmentSplit,0,WeightedDistilBERT,Library,0,0,,0.0,0.0,0,0
+FixedDevelopmentSplit,0,WeightedDistilBERT,Maintenance,18,16,0.8888888888888888,0.9411764705882353,0.9142857142857143,18,18
+FixedDevelopmentSplit,0,WeightedDistilBERT,Proctorial,4,0,0.0,0.0,0.0,0,0
+FixedDevelopmentSplit,0,WeightedDistilBERT,Registrar,0,0,,0.0,0.0,0,0
+FixedDevelopmentSplit,0,WeightedDistilBERT,Student Welfare,1,0,0.0,0.0,0.0,0,0
+FixedDevelopmentSplit,0,WeightedDistilBERT,Transport & Parking,3,3,1.0,0.75,0.8571428571428571,3,3
+DepartmentGroupCV,1,WeightedDistilBERT,Canteen,0,0,,0.0,0.0,0,0
+DepartmentGroupCV,1,WeightedDistilBERT,Department Head,16,14,0.875,0.9333333333333333,0.9032258064516129,16,16
+DepartmentGroupCV,1,WeightedDistilBERT,Finance,7,7,1.0,1.0,1.0,7,7
+DepartmentGroupCV,1,WeightedDistilBERT,IT,19,18,0.9473684210526315,0.8181818181818182,0.8780487804878049,18,19
+DepartmentGroupCV,1,WeightedDistilBERT,Library,4,0,0.0,0.0,0.0,1,4
+DepartmentGroupCV,1,WeightedDistilBERT,Maintenance,27,27,1.0,0.6585365853658537,0.7941176470588235,27,27
+DepartmentGroupCV,1,WeightedDistilBERT,Proctorial,1,1,1.0,1.0,1.0,1,1
+DepartmentGroupCV,1,WeightedDistilBERT,Registrar,0,0,,0.0,0.0,0,0
+DepartmentGroupCV,1,WeightedDistilBERT,Student Welfare,8,0,0.0,0.0,0.0,0,0
+DepartmentGroupCV,1,WeightedDistilBERT,Transport & Parking,7,3,0.42857142857142855,1.0,0.6,3,3
+DepartmentGroupCV,2,WeightedDistilBERT,Canteen,0,0,,0.0,0.0,0,0
+DepartmentGroupCV,2,WeightedDistilBERT,Department Head,16,10,0.625,0.5555555555555556,0.5882352941176471,12,12
+DepartmentGroupCV,2,WeightedDistilBERT,Finance,7,7,1.0,0.7777777777777778,0.875,7,7
+DepartmentGroupCV,2,WeightedDistilBERT,IT,19,17,0.8947368421052632,0.68,0.7727272727272727,19,19
+DepartmentGroupCV,2,WeightedDistilBERT,Library,4,0,0.0,0.0,0.0,1,1
+DepartmentGroupCV,2,WeightedDistilBERT,Maintenance,26,21,0.8076923076923077,0.84,0.8235294117647058,23,26
+DepartmentGroupCV,2,WeightedDistilBERT,Proctorial,4,0,0.0,0.0,0.0,0,2
+DepartmentGroupCV,2,WeightedDistilBERT,Registrar,0,0,,0.0,0.0,0,0
+DepartmentGroupCV,2,WeightedDistilBERT,Student Welfare,5,0,0.0,0.0,0.0,0,0
+DepartmentGroupCV,2,WeightedDistilBERT,Transport & Parking,7,7,1.0,0.7777777777777778,0.875,7,7
+DepartmentGroupCV,3,WeightedDistilBERT,Canteen,3,0,0.0,0.0,0.0,0,0
+DepartmentGroupCV,3,WeightedDistilBERT,Department Head,15,11,0.7333333333333333,0.5789473684210527,0.6470588235294118,11,11
+DepartmentGroupCV,3,WeightedDistilBERT,Finance,7,7,1.0,0.7,0.8235294117647058,7,7
+DepartmentGroupCV,3,WeightedDistilBERT,IT,18,16,0.8888888888888888,0.9411764705882353,0.9142857142857143,18,18
+DepartmentGroupCV,3,WeightedDistilBERT,Library,4,0,0.0,0.0,0.0,0,0
+DepartmentGroupCV,3,WeightedDistilBERT,Maintenance,26,24,0.9230769230769231,0.6486486486486487,0.7619047619047619,26,26
+DepartmentGroupCV,3,WeightedDistilBERT,Proctorial,3,0,0.0,0.0,0.0,0,3
+DepartmentGroupCV,3,WeightedDistilBERT,Registrar,4,0,0.0,0.0,0.0,0,0
+DepartmentGroupCV,3,WeightedDistilBERT,Student Welfare,4,0,0.0,0.0,0.0,0,4
+DepartmentGroupCV,3,WeightedDistilBERT,Transport & Parking,7,7,1.0,0.875,0.9333333333333333,7,7
+PooledDepartmentGroupCV,0,WeightedDistilBERT,Canteen,3,0,0.0,0.0,0.0,0,0
+PooledDepartmentGroupCV,0,WeightedDistilBERT,Department Head,47,35,0.7446808510638298,0.6730769230769231,0.7070707070707071,39,39
+PooledDepartmentGroupCV,0,WeightedDistilBERT,Finance,21,21,1.0,0.8076923076923077,0.8936170212765957,21,21
+PooledDepartmentGroupCV,0,WeightedDistilBERT,IT,56,51,0.9107142857142857,0.796875,0.85,55,56
+PooledDepartmentGroupCV,0,WeightedDistilBERT,Library,12,0,0.0,0.0,0.0,2,5
+PooledDepartmentGroupCV,0,WeightedDistilBERT,Maintenance,79,72,0.9113924050632911,0.6990291262135923,0.7912087912087912,76,79
+PooledDepartmentGroupCV,0,WeightedDistilBERT,Proctorial,8,1,0.125,1.0,0.2222222222222222,1,6
+PooledDepartmentGroupCV,0,WeightedDistilBERT,Registrar,4,0,0.0,0.0,0.0,0,0
+PooledDepartmentGroupCV,0,WeightedDistilBERT,Student Welfare,17,0,0.0,0.0,0.0,0,4
+PooledDepartmentGroupCV,0,WeightedDistilBERT,Transport & Parking,21,17,0.8095238095238095,0.85,0.8292682926829268,17,17

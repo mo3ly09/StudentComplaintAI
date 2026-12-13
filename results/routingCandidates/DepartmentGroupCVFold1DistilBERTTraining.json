@@ -1,0 +1,87 @@
+{
+    "Protocol": "DepartmentGroupCV",
+    "Fold": 1,
+    "Method": "DistilBERT",
+    "TrainingRecords": 179,
+    "ValidationRecords": 89,
+    "TrainingDepartments": [
+        "Canteen",
+        "Department Head",
+        "Finance",
+        "IT",
+        "Library",
+        "Maintenance",
+        "Proctorial",
+        "Registrar",
+        "Student Welfare",
+        "Transport & Parking"
+    ],
+    "MissingTrainingDepartments": [],
+    "ClassWeights": {
+        "Canteen": 1.0,
+        "Department Head": 1.0,
+        "Finance": 1.0,
+        "IT": 1.0,
+        "Library": 1.0,
+        "Maintenance": 1.0,
+        "Proctorial": 1.0,
+        "Registrar": 1.0,
+        "Student Welfare": 1.0,
+        "Transport & Parking": 1.0
+    },
+    "TrainingSeconds": 8.1055,
+    "PeakAllocatedGPUMemoryGiB": 1.2879595756530762,
+    "TruncatedTrainingRecords": 0,
+    "TruncatedValidationRecords": 0,
+    "LoggedNonFiniteGradientNorms": 0,
+    "FinalParametersFinite": true,
+    "EvaluationLogitsFinite": true,
+    "SavedFixedSplitModel": false,
+    "TrainingHistory": [
+        {
+            "loss": 2.1326,
+            "grad_norm": 6.632026195526123,
+            "learning_rate": 1.6173913043478262e-05,
+            "epoch": 1.0,
+            "step": 23
+        },
+        {
+            "loss": 1.8048,
+            "grad_norm": 7.461539268493652,
+            "learning_rate": 1.2173913043478263e-05,
+            "epoch": 2.0,
+            "step": 46
+        },
+        {
+            "loss": 1.5369,
+            "grad_norm": 8.298369407653809,
+            "learning_rate": 8.173913043478263e-06,
+            "epoch": 3.0,
+            "step": 69
+        },
+        {
+            "loss": 1.3137,
+            "grad_norm": 9.635884284973145,
+            "learning_rate": 4.173913043478261e-06,
+            "epoch": 4.0,
+            "step": 92
+        },
+        {
+            "loss": 1.2023,
+            "grad_norm": 6.571099281311035,
+            "learning_rate": 1.7391304347826088e-07,
+            "epoch": 5.0,
+            "step": 115
+        },
+        {
+            "train_runtime": 8.1055,
+            "train_samples_per_second": 110.419,
+            "train_steps_per_second": 14.188,
+            "total_flos": 29643809088000.0,
+            "train_loss": 1.5980633113695228,
+            "epoch": 5.0,
+            "step": 115
+        }
+    ],
+    "NonFiniteGradientNormEvents": []
+}
