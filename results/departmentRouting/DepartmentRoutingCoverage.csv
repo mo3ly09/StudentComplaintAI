@@ -1,0 +1,81 @@
+Protocol,Fold,Split,Department,Records,DistinctGroups
+FixedDevelopmentSplit,0,Training,Canteen,3,1
+FixedDevelopmentSplit,0,Validation,Canteen,0,0
+FixedDevelopmentSplit,0,Training,Department Head,34,12
+FixedDevelopmentSplit,0,Validation,Department Head,13,5
+FixedDevelopmentSplit,0,Training,Finance,15,15
+FixedDevelopmentSplit,0,Validation,Finance,6,4
+FixedDevelopmentSplit,0,Training,IT,47,21
+FixedDevelopmentSplit,0,Validation,IT,9,6
+FixedDevelopmentSplit,0,Training,Library,12,4
+FixedDevelopmentSplit,0,Validation,Library,0,0
+FixedDevelopmentSplit,0,Training,Maintenance,61,46
+FixedDevelopmentSplit,0,Validation,Maintenance,18,12
+FixedDevelopmentSplit,0,Training,Proctorial,4,2
+FixedDevelopmentSplit,0,Validation,Proctorial,4,1
+FixedDevelopmentSplit,0,Training,Registrar,4,1
+FixedDevelopmentSplit,0,Validation,Registrar,0,0
+FixedDevelopmentSplit,0,Training,Student Welfare,16,4
+FixedDevelopmentSplit,0,Validation,Student Welfare,1,1
+FixedDevelopmentSplit,0,Training,Transport & Parking,18,15
+FixedDevelopmentSplit,0,Validation,Transport & Parking,3,3
+DepartmentGroupCV,1,Training,Canteen,3,1
+DepartmentGroupCV,1,Validation,Canteen,0,0
+DepartmentGroupCV,1,Training,Department Head,31,11
+DepartmentGroupCV,1,Validation,Department Head,16,6
+DepartmentGroupCV,1,Training,Finance,14,12
+DepartmentGroupCV,1,Validation,Finance,7,7
+DepartmentGroupCV,1,Training,IT,37,17
+DepartmentGroupCV,1,Validation,IT,19,10
+DepartmentGroupCV,1,Training,Library,8,3
+DepartmentGroupCV,1,Validation,Library,4,1
+DepartmentGroupCV,1,Training,Maintenance,52,38
+DepartmentGroupCV,1,Validation,Maintenance,27,20
+DepartmentGroupCV,1,Training,Proctorial,7,2
+DepartmentGroupCV,1,Validation,Proctorial,1,1
+DepartmentGroupCV,1,Training,Registrar,4,1
+DepartmentGroupCV,1,Validation,Registrar,0,0
+DepartmentGroupCV,1,Training,Student Welfare,9,3
+DepartmentGroupCV,1,Validation,Student Welfare,8,2
+DepartmentGroupCV,1,Training,Transport & Parking,14,14
+DepartmentGroupCV,1,Validation,Transport & Parking,7,4
+DepartmentGroupCV,2,Training,Canteen,3,1
+DepartmentGroupCV,2,Validation,Canteen,0,0
+DepartmentGroupCV,2,Training,Department Head,31,11
+DepartmentGroupCV,2,Validation,Department Head,16,6
+DepartmentGroupCV,2,Training,Finance,14,14
+DepartmentGroupCV,2,Validation,Finance,7,5
+DepartmentGroupCV,2,Training,IT,37,18
+DepartmentGroupCV,2,Validation,IT,19,9
+DepartmentGroupCV,2,Training,Library,8,3
+DepartmentGroupCV,2,Validation,Library,4,1
+DepartmentGroupCV,2,Training,Maintenance,53,39
+DepartmentGroupCV,2,Validation,Maintenance,26,19
+DepartmentGroupCV,2,Training,Proctorial,4,2
+DepartmentGroupCV,2,Validation,Proctorial,4,1
+DepartmentGroupCV,2,Training,Registrar,4,1
+DepartmentGroupCV,2,Validation,Registrar,0,0
+DepartmentGroupCV,2,Training,Student Welfare,12,3
+DepartmentGroupCV,2,Validation,Student Welfare,5,2
+DepartmentGroupCV,2,Training,Transport & Parking,14,11
+DepartmentGroupCV,2,Validation,Transport & Parking,7,7
+DepartmentGroupCV,3,Training,Canteen,0,0
+DepartmentGroupCV,3,Validation,Canteen,3,1
+DepartmentGroupCV,3,Training,Department Head,32,12
+DepartmentGroupCV,3,Validation,Department Head,15,5
+DepartmentGroupCV,3,Training,Finance,14,12
+DepartmentGroupCV,3,Validation,Finance,7,7
+DepartmentGroupCV,3,Training,IT,38,19
+DepartmentGroupCV,3,Validation,IT,18,8
+DepartmentGroupCV,3,Training,Library,8,2
+DepartmentGroupCV,3,Validation,Library,4,2
+DepartmentGroupCV,3,Training,Maintenance,53,39
+DepartmentGroupCV,3,Validation,Maintenance,26,19
+DepartmentGroupCV,3,Training,Proctorial,5,2
+DepartmentGroupCV,3,Validation,Proctorial,3,1
+DepartmentGroupCV,3,Training,Registrar,0,0
+DepartmentGroupCV,3,Validation,Registrar,4,1
+DepartmentGroupCV,3,Training,Student Welfare,13,4
+DepartmentGroupCV,3,Validation,Student Welfare,4,1
+DepartmentGroupCV,3,Training,Transport & Parking,14,11
+DepartmentGroupCV,3,Validation,Transport & Parking,7,7

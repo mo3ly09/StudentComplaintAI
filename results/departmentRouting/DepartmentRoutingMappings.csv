@@ -1,0 +1,21 @@
+Protocol,Fold,Category,MappedDepartment,UsedGlobalFallback
+FixedDevelopmentSplit,0,Academic,Department Head,False
+FixedDevelopmentSplit,0,Administrative,Library,False
+FixedDevelopmentSplit,0,Finance,Finance,False
+FixedDevelopmentSplit,0,Infrastructure,Maintenance,False
+FixedDevelopmentSplit,0,Technical,IT,False
+DepartmentGroupCV,1,Academic,Department Head,False
+DepartmentGroupCV,1,Administrative,Proctorial,False
+DepartmentGroupCV,1,Finance,Finance,False
+DepartmentGroupCV,1,Infrastructure,Maintenance,False
+DepartmentGroupCV,1,Technical,IT,False
+DepartmentGroupCV,2,Academic,Department Head,False
+DepartmentGroupCV,2,Administrative,Library,False
+DepartmentGroupCV,2,Finance,Finance,False
+DepartmentGroupCV,2,Infrastructure,Maintenance,False
+DepartmentGroupCV,2,Technical,IT,False
+DepartmentGroupCV,3,Academic,Department Head,False
+DepartmentGroupCV,3,Administrative,Library,False
+DepartmentGroupCV,3,Finance,Finance,False
+DepartmentGroupCV,3,Infrastructure,Maintenance,False
+DepartmentGroupCV,3,Technical,IT,False

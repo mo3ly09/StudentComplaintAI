@@ -1,0 +1,5 @@
+Protocol,Fold,TrainingRecords,ValidationRecords,TrainingGroups,ValidationGroups,GroupOverlap,TextOverlap,MissingTrainingDepartmentsPresentInValidation,ValidationRecordsWithUnseenTrainingDepartment
+FixedDevelopmentSplit,0,214,54,121,32,0,0,,0
+DepartmentGroupCV,1,179,89,102,51,0,0,,0
+DepartmentGroupCV,2,180,88,103,50,0,0,,0
+DepartmentGroupCV,3,177,91,101,52,0,0,Canteen; Registrar,7
