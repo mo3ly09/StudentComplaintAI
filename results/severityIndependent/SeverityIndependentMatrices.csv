@@ -1,0 +1,17 @@
+Protocol,Fold,Model,Threshold,ActualSeverity,Low,Medium,High,Urgent,Deferred
+FixedDevelopmentSplit,0,WeightedTFIDFLogistic,0.0,Low,4,5,0,0,0
+FixedDevelopmentSplit,0,WeightedTFIDFLogistic,0.0,Medium,0,3,0,0,0
+FixedDevelopmentSplit,0,WeightedTFIDFLogistic,0.0,High,1,7,13,0,0
+FixedDevelopmentSplit,0,WeightedTFIDFLogistic,0.0,Urgent,0,5,3,13,0
+FixedDevelopmentSplit,0,WeightedTFIDFLogistic,0.4,Low,3,0,0,0,6
+FixedDevelopmentSplit,0,WeightedTFIDFLogistic,0.4,Medium,0,0,0,0,3
+FixedDevelopmentSplit,0,WeightedTFIDFLogistic,0.4,High,0,0,9,0,12
+FixedDevelopmentSplit,0,WeightedTFIDFLogistic,0.4,Urgent,0,0,0,4,17
+HeldOutSeverity,0,WeightedTFIDFLogistic,0.0,Low,0,2,2,1,0
+HeldOutSeverity,0,WeightedTFIDFLogistic,0.0,Medium,0,17,3,0,0
+HeldOutSeverity,0,WeightedTFIDFLogistic,0.0,High,0,4,16,3,0
+HeldOutSeverity,0,WeightedTFIDFLogistic,0.0,Urgent,0,0,1,10,0
+HeldOutSeverity,0,WeightedTFIDFLogistic,0.4,Low,0,0,1,0,4
+HeldOutSeverity,0,WeightedTFIDFLogistic,0.4,Medium,0,7,0,0,13
+HeldOutSeverity,0,WeightedTFIDFLogistic,0.4,High,0,0,11,0,12
+HeldOutSeverity,0,WeightedTFIDFLogistic,0.4,Urgent,0,0,0,5,6
