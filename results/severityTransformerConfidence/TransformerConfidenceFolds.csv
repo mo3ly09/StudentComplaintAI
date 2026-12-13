@@ -1,0 +1,4 @@
+Fold,TrainingRecords,ValidationRecords,TrainingGroups,ValidationGroups,GroupOverlap,TextOverlap,TrainingLevelsPresent,ValidationLevelsPresent
+1,178,90,101,52,0,0,4,4
+2,179,89,102,51,0,0,4,4
+3,179,89,103,50,0,0,4,4
