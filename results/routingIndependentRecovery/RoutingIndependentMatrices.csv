@@ -1,0 +1,22 @@
+Protocol,Fold,Method,ActualDepartment,Canteen,Department Head,Finance,IT,Library,Maintenance,Proctorial,Registrar,Student Welfare,Transport & Parking
+FixedDevelopmentSplit,0,WeightedDistilBERT,Canteen,0,0,0,0,0,0,0,0,0,0
+FixedDevelopmentSplit,0,WeightedDistilBERT,Department Head,0,9,0,3,0,1,0,0,0,0
+FixedDevelopmentSplit,0,WeightedDistilBERT,Finance,0,0,6,0,0,0,0,0,0,0
+FixedDevelopmentSplit,0,WeightedDistilBERT,IT,0,0,0,9,0,0,0,0,0,0
+FixedDevelopmentSplit,0,WeightedDistilBERT,Library,0,0,0,0,0,0,0,0,0,0
+FixedDevelopmentSplit,0,WeightedDistilBERT,Maintenance,0,0,0,0,0,16,0,0,2,0
+FixedDevelopmentSplit,0,WeightedDistilBERT,Proctorial,0,4,0,0,0,0,0,0,0,0
+FixedDevelopmentSplit,0,WeightedDistilBERT,Registrar,0,0,0,0,0,0,0,0,0,0
+FixedDevelopmentSplit,0,WeightedDistilBERT,Student Welfare,0,0,0,0,0,0,0,0,0,1
+FixedDevelopmentSplit,0,WeightedDistilBERT,Transport & Parking,0,0,0,0,0,0,0,0,0,3
+HeldOutDepartmentRouting,0,WeightedDistilBERT,Canteen,0,0,0,0,0,0,0,0,0,0
+HeldOutDepartmentRouting,0,WeightedDistilBERT,Department Head,0,8,0,0,0,0,0,0,0,0
+HeldOutDepartmentRouting,0,WeightedDistilBERT,Finance,0,0,4,0,0,0,0,0,0,0
+HeldOutDepartmentRouting,0,WeightedDistilBERT,IT,0,1,0,12,0,0,0,0,0,0
+HeldOutDepartmentRouting,0,WeightedDistilBERT,Library,0,0,0,0,0,0,0,0,0,0
+HeldOutDepartmentRouting,0,WeightedDistilBERT,Maintenance,0,0,0,0,0,19,0,0,0,0
+HeldOutDepartmentRouting,0,WeightedDistilBERT,Proctorial,0,0,0,0,0,0,0,0,0,0
+HeldOutDepartmentRouting,0,WeightedDistilBERT,Registrar,0,0,0,0,0,0,0,0,0,0
+HeldOutDepartmentRouting,0,WeightedDistilBERT,Student Welfare,0,0,0,0,0,0,0,0,0,3
+HeldOutDepartmentRouting,0,WeightedDistilBERT,Transport & Parking,0,0,0,0,0,0,0,0,0,4
+HeldOutDepartmentRouting,0,WeightedDistilBERT,OutsideTrainingVocabulary,0,5,0,0,0,0,0,0,3,0

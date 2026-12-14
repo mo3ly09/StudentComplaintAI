@@ -1,0 +1,43 @@
+Protocol,Fold,Method,Threshold,Department,Support,Accepted,Deferred,CorrectAccepted,RetainedRecall,Top1Correct,Top2Correct,Top3Correct
+FixedDevelopmentSplit,0,WeightedDistilBERT,0.0,Canteen,0,0,0,0,,0,0,0
+FixedDevelopmentSplit,0,WeightedDistilBERT,0.0,Department Head,13,13,0,9,0.6923076923076923,9,9,13
+FixedDevelopmentSplit,0,WeightedDistilBERT,0.0,Finance,6,6,0,6,1.0,6,6,6
+FixedDevelopmentSplit,0,WeightedDistilBERT,0.0,IT,9,9,0,9,1.0,9,9,9
+FixedDevelopmentSplit,0,WeightedDistilBERT,0.0,Library,0,0,0,0,,0,0,0
+FixedDevelopmentSplit,0,WeightedDistilBERT,0.0,Maintenance,18,18,0,16,0.8888888888888888,16,18,18
+FixedDevelopmentSplit,0,WeightedDistilBERT,0.0,Proctorial,4,4,0,0,0.0,0,0,0
+FixedDevelopmentSplit,0,WeightedDistilBERT,0.0,Registrar,0,0,0,0,,0,0,0
+FixedDevelopmentSplit,0,WeightedDistilBERT,0.0,Student Welfare,1,1,0,0,0.0,0,0,0
+FixedDevelopmentSplit,0,WeightedDistilBERT,0.0,Transport & Parking,3,3,0,3,1.0,3,3,3
+FixedDevelopmentSplit,0,WeightedDistilBERT,0.2,Canteen,0,0,0,0,,0,0,0
+FixedDevelopmentSplit,0,WeightedDistilBERT,0.2,Department Head,13,5,8,5,1.0,9,9,13
+FixedDevelopmentSplit,0,WeightedDistilBERT,0.2,Finance,6,3,3,3,1.0,6,6,6
+FixedDevelopmentSplit,0,WeightedDistilBERT,0.2,IT,9,9,0,9,1.0,9,9,9
+FixedDevelopmentSplit,0,WeightedDistilBERT,0.2,Library,0,0,0,0,,0,0,0
+FixedDevelopmentSplit,0,WeightedDistilBERT,0.2,Maintenance,18,16,2,16,1.0,16,18,18
+FixedDevelopmentSplit,0,WeightedDistilBERT,0.2,Proctorial,4,3,1,0,0.0,0,0,0
+FixedDevelopmentSplit,0,WeightedDistilBERT,0.2,Registrar,0,0,0,0,,0,0,0
+FixedDevelopmentSplit,0,WeightedDistilBERT,0.2,Student Welfare,1,1,0,0,0.0,0,0,0
+FixedDevelopmentSplit,0,WeightedDistilBERT,0.2,Transport & Parking,3,3,0,3,1.0,3,3,3
+HeldOutDepartmentRouting,0,WeightedDistilBERT,0.0,Canteen,0,0,0,0,,0,0,0
+HeldOutDepartmentRouting,0,WeightedDistilBERT,0.0,Department Head,8,8,0,8,1.0,8,8,8
+HeldOutDepartmentRouting,0,WeightedDistilBERT,0.0,Finance,4,4,0,4,1.0,4,4,4
+HeldOutDepartmentRouting,0,WeightedDistilBERT,0.0,IT,13,13,0,12,0.9230769230769231,12,13,13
+HeldOutDepartmentRouting,0,WeightedDistilBERT,0.0,Library,0,0,0,0,,0,0,0
+HeldOutDepartmentRouting,0,WeightedDistilBERT,0.0,Maintenance,19,19,0,19,1.0,19,19,19
+HeldOutDepartmentRouting,0,WeightedDistilBERT,0.0,Proctorial,0,0,0,0,,0,0,0
+HeldOutDepartmentRouting,0,WeightedDistilBERT,0.0,Registrar,0,0,0,0,,0,0,0
+HeldOutDepartmentRouting,0,WeightedDistilBERT,0.0,Student Welfare,3,3,0,0,0.0,0,0,0
+HeldOutDepartmentRouting,0,WeightedDistilBERT,0.0,Transport & Parking,4,4,0,4,1.0,4,4,4
+HeldOutDepartmentRouting,0,WeightedDistilBERT,0.0,OutsideTrainingVocabulary,8,8,0,0,0.0,0,0,0
+HeldOutDepartmentRouting,0,WeightedDistilBERT,0.2,Canteen,0,0,0,0,,0,0,0
+HeldOutDepartmentRouting,0,WeightedDistilBERT,0.2,Department Head,8,8,0,8,1.0,8,8,8
+HeldOutDepartmentRouting,0,WeightedDistilBERT,0.2,Finance,4,4,0,4,1.0,4,4,4
+HeldOutDepartmentRouting,0,WeightedDistilBERT,0.2,IT,13,10,3,10,1.0,12,13,13
+HeldOutDepartmentRouting,0,WeightedDistilBERT,0.2,Library,0,0,0,0,,0,0,0
+HeldOutDepartmentRouting,0,WeightedDistilBERT,0.2,Maintenance,19,18,1,18,1.0,19,19,19
+HeldOutDepartmentRouting,0,WeightedDistilBERT,0.2,Proctorial,0,0,0,0,,0,0,0
+HeldOutDepartmentRouting,0,WeightedDistilBERT,0.2,Registrar,0,0,0,0,,0,0,0
+HeldOutDepartmentRouting,0,WeightedDistilBERT,0.2,Student Welfare,3,3,0,0,0.0,0,0,0
+HeldOutDepartmentRouting,0,WeightedDistilBERT,0.2,Transport & Parking,4,4,0,4,1.0,4,4,4
+HeldOutDepartmentRouting,0,WeightedDistilBERT,0.2,OutsideTrainingVocabulary,8,0,8,0,,0,0,0
