@@ -1,1 +1,213 @@
-:root{font-family:system-ui,sans-serif;color:#162637;background:#edf2f6;line-height:1.55}*{box-sizing:border-box}body{margin:0}header{display:flex;align-items:center;gap:1.2rem;flex-wrap:wrap;background:#142f46;color:white;padding:1rem 5vw}header a{color:white;font-weight:700;text-decoration:none}header span{font-size:.85rem;color:#c8d8e5}header form{margin-left:auto}main{max-width:900px;margin:2.5rem auto;padding:0 1.1rem}footer{text-align:center;font-size:.85rem;color:#43576b;padding:2rem}.panel{background:white;padding:1.75rem;border:1px solid #d6e0e7;border-radius:12px;box-shadow:0 6px 18px #142f4610}.login{max-width:430px;margin:auto}.eyebrow{color:#245d6d;font-weight:600;font-size:.82rem;text-transform:uppercase;letter-spacing:.06em}h1,h2{line-height:1.25}label{display:block;font-weight:600;margin-top:1rem}input:not([type=hidden]){width:100%;padding:.7rem;border:1px solid #64788a;border-radius:6px;font:inherit}button{background:#16566b;color:white;border:0;border-radius:6px;padding:.7rem 1rem;font:inherit;cursor:pointer}main form button{margin-top:1.3rem;width:100%}a{color:#0c526d}a:focus-visible,button:focus-visible,input:focus-visible{outline:3px solid #c97719;outline-offset:3px}.error{background:#fff1f0;border-left:4px solid #b42727;padding:.7rem;color:#812424}table{border-collapse:collapse;width:100%;text-align:left}th,td{padding:.65rem;border-bottom:1px solid #d6e0e7}.description{white-space:pre-wrap;overflow-wrap:anywhere}
+/* StudentComplaintAI — shared visual system.
+   Restrained navy and cobalt palette for a higher-education service portal.
+   This stylesheet is presentation-only: routes, forms and access checks are unchanged. */
+:root {
+    color-scheme: light;
+    --navy: #14213B;
+    --navy-deep: #101A2E;
+    --blue: #2454C6;
+    --blue-hover: #1B409C;
+    --blue-soft: #EEF3FF;
+    --ink: #17243A;
+    --muted: #526176;
+    --canvas: #F4F6FA;
+    --surface: #FFFFFF;
+    --border: #DCE3ED;
+    --input-border: #8492A6;
+    --focus: #2454C6;
+    --danger: #A12632;
+    --danger-bg: #FFF2F3;
+    --shadow: 0 12px 36px rgba(16, 26, 46, 0.07), 0 2px 6px rgba(16, 26, 46, 0.04);
+    font-family: 'Segoe UI', system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
+    font-size: 16px;
+    line-height: 1.6;
+    color: var(--ink);
+    background: var(--canvas);
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+body { margin: 0; min-height: 100vh; display: flex; flex-direction: column; }
+
+/* Shared navigation and workspace frame. */
+header {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    flex-wrap: wrap;
+    min-height: 76px;
+    padding: 1rem max(5vw, 1.25rem);
+    background: var(--navy-deep);
+    color: var(--surface);
+    border-bottom: 3px solid var(--blue);
+}
+header a {
+    color: var(--surface);
+    font-size: 1.125rem;
+    font-weight: 750;
+    letter-spacing: -0.035em;
+    text-decoration: none;
+}
+header a:hover { color: #DCE8FF; text-decoration: none; }
+header span {
+    color: #C5D1E6;
+    border-left: 1px solid #52617B;
+    padding-left: 1rem;
+    font-size: .8rem;
+    font-weight: 500;
+    letter-spacing: .015em;
+}
+header form { margin: 0 0 0 auto; }
+header button {
+    color: #F0F5FF;
+    background: #263550;
+    border: 1px solid #637590;
+    padding: .6rem 1rem;
+    box-shadow: none;
+    min-height: 42px;
+}
+header button:hover { background: #354967; }
+main {
+    width: 100%;
+    max-width: 1160px;
+    margin: 0 auto;
+    padding: 2.75rem 2rem 3rem;
+    flex: 1;
+}
+footer {
+    text-align: center;
+    color: var(--muted);
+    font-size: .82rem;
+    padding: 1.5rem 1rem 2rem;
+    border-top: 1px solid var(--border);
+}
+
+/* Consistent cards, hierarchy and text across all existing views. */
+.panel {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 1.75rem 2rem;
+    margin: 1.5rem 0;
+    box-shadow: var(--shadow);
+    overflow-wrap: anywhere;
+}
+h1, h2 {
+    color: var(--ink);
+    font-weight: 700;
+    line-height: 1.25;
+    letter-spacing: -.035em;
+    margin: 0 0 .65rem;
+}
+h1 { font-size: clamp(1.75rem, 3vw, 2.15rem); }
+h2 { font-size: 1.2rem; }
+p { margin: .5rem 0 1rem; }
+main > p { color: var(--muted); }
+.panel > :last-child { margin-bottom: 0; }
+a { color: var(--blue); font-weight: 600; text-underline-offset: .18em; }
+a:hover { color: var(--blue-hover); }
+
+/* Login: a distinct, calm institutional access screen. */
+.login {
+    width: 100%;
+    max-width: 480px;
+    margin: clamp(1rem, 6vh, 4.5rem) auto 2rem;
+    padding: 2.25rem 2.5rem 2.5rem;
+    border-top: 4px solid var(--blue);
+}
+.eyebrow {
+    color: var(--blue);
+    display: inline-block;
+    background: var(--blue-soft);
+    border-radius: 6px;
+    padding: .35rem .65rem;
+    margin: 0 0 1.25rem;
+    font-size: .7rem;
+    font-weight: 750;
+    text-transform: uppercase;
+    letter-spacing: .08em;
+}
+.login h1 { font-size: 2rem; margin-bottom: .5rem; }
+.login > p:not(.eyebrow):not(.error) { color: var(--muted); font-size: .95rem; margin-bottom: 1.5rem; }
+label {
+    display: block;
+    color: var(--ink);
+    font-size: .88rem;
+    font-weight: 650;
+    margin: 1.15rem 0 .35rem;
+}
+input:not([type=hidden]) {
+    display: block;
+    width: 100%;
+    min-height: 48px;
+    padding: .7rem .85rem;
+    border: 1px solid var(--input-border);
+    border-radius: 8px;
+    background: var(--surface);
+    color: var(--ink);
+    font: inherit;
+    transition: border-color .15s, box-shadow .15s;
+}
+input:not([type=hidden]):focus {
+    border-color: var(--blue);
+    box-shadow: 0 0 0 3px var(--blue-soft);
+}
+button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 48px;
+    padding: .75rem 1.25rem;
+    background: var(--blue);
+    color: var(--surface);
+    border: 1px solid transparent;
+    border-radius: 8px;
+    font: inherit;
+    font-weight: 650;
+    cursor: pointer;
+    box-shadow: 0 3px 8px rgba(36, 84, 198, .14);
+    transition: background-color .15s, box-shadow .15s;
+}
+button:hover { background: var(--blue-hover); }
+button:disabled { opacity: .65; cursor: not-allowed; }
+main form button { margin-top: 1.5rem; width: 100%; }
+a:focus-visible, button:focus-visible, input:focus-visible {
+    outline: 3px solid var(--focus);
+    outline-offset: 3px;
+}
+header a:focus-visible, header button:focus-visible { outline-color: #BFD3FF; }
+.error {
+    background: var(--danger-bg);
+    border: 1px solid #F1C4CA;
+    border-left: 4px solid var(--danger);
+    border-radius: 8px;
+    color: var(--danger);
+    padding: .8rem 1rem;
+    font-size: .9rem;
+}
+
+/* Tables for student complaint lists and staff queue counts. */
+table { width: 100%; border-collapse: collapse; text-align: left; margin-top: 1rem; }
+th, td { padding: .85rem 1rem; border-bottom: 1px solid var(--border); vertical-align: top; }
+th { background: var(--blue-soft); color: var(--navy); font-size: .82rem; font-weight: 700; }
+th:first-child { border-top-left-radius: 8px; }
+th:last-child { border-top-right-radius: 8px; }
+td { font-size: .94rem; }
+tbody tr:hover { background: #F6F8FC; }
+tbody tr:last-child td { border-bottom: 0; }
+.description { white-space: pre-wrap; overflow-wrap: anywhere; background: var(--canvas); border: 1px solid var(--border); border-radius: 8px; padding: 1rem; }
+
+/* Keep the portal usable on small screens and with reduced-motion settings. */
+@media (max-width: 600px) {
+    header { gap: .6rem; padding: .8rem 1rem; min-height: 64px; }
+    header a { font-size: 1rem; }
+    header span { border: 0; padding-left: 0; }
+    header form { margin-left: auto; }
+    main { padding: 1.5rem 1rem 2rem; }
+    .panel { padding: 1.25rem; border-radius: 12px; }
+    .login { margin: 1.5rem auto; padding: 1.75rem 1.35rem; }
+    th, td { padding: .65rem .5rem; overflow-wrap: anywhere; }
+    footer { padding: 1.25rem 1rem; }
+}
+@media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after { transition: none !important; }
+}
