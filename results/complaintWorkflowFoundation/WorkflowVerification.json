@@ -1,0 +1,115 @@
+{
+    "Experiment": "ComplaintWorkflowFoundationVerification",
+    "SchemaSHA256": "efaa74dac97380e900795d19d1379a03db996d602e780a5ef8cf72ef361a85b4",
+    "ModelVersionEvidenceCommit": "9e7c42e3d9ee0acb064ab1465f099a1a1d624b73",
+    "ArtifactFingerprints": {
+        "Category": "040cc7e2259a417a674692a078f8a13df24a4d3723c2d3d3c53055364127888b",
+        "Severity": "db70562b58f176d87f0035047b5bec5bf0a8d1b201a860d801b964dae86befc3",
+        "Routing": "3441b335fab98ada63119f427237a50a3b3313a5eefc7d76356a2f9ba5c2d235"
+    },
+    "WorkflowTestsExecuted": 22,
+    "WorkflowTestsPassed": 22,
+    "TestNames": [
+        "testAllUnavailableStillQueuesForReview",
+        "testAuditEventsLinkEachRunAndQueueTransition",
+        "testDatabaseIntegrityAfterWorkflow",
+        "testInactiveStaffAdminAndMissingUsersDenied",
+        "testInferencePersistenceFailureRollsBackAndAllowsRetry",
+        "testInvalidFlagAndRankValidation",
+        "testInvalidIdentifiersAndDescriptionRejected",
+        "testMalformedAdapterResultCannotManufactureRecommendation",
+        "testMissingManifestCannotPreventDurableSubmission",
+        "testNoWriteLockDuringInference",
+        "testOverlappingWorkersPersistOnlyOneOutcomeSet",
+        "testReferenceCollisionRetriesWithoutOrphanEvent",
+        "testRepeatedProcessingDoesNotDuplicatePersistedRuns",
+        "testReviewFlagsThresholdsAndTruncationPersist",
+        "testSubmissionCommittedBeforeInference",
+        "testSubmissionEventFailureRollsBack",
+        "testSuccessPersistsFiveRankedSuggestionsAndThreeVersions",
+        "testUnavailableModelPreservesOtherRecommendations",
+        "testUnexpectedExceptionFailsClosedWithoutLeakingText",
+        "testUnknownComplaintAndDatabaseRefused",
+        "testVersionMismatchPreventsLoading",
+        "testVersionRecordsReusedAcrossComplaints"
+    ],
+    "SyntheticComplaints": 2,
+    "RealModelInvocations": 6,
+    "PersistedRealModelInvocations": 6,
+    "SyntheticResults": [
+        {
+            "Case": "Short",
+            "Task": "Category",
+            "Persisted": true,
+            "SuggestionCount": 1,
+            "Truncated": false,
+            "ReviewFlagRuleVerified": true
+        },
+        {
+            "Case": "Short",
+            "Task": "Severity",
+            "Persisted": true,
+            "SuggestionCount": 1,
+            "Truncated": null,
+            "ReviewFlagRuleVerified": true
+        },
+        {
+            "Case": "Short",
+            "Task": "Routing",
+            "Persisted": true,
+            "SuggestionCount": 3,
+            "Truncated": false,
+            "ReviewFlagRuleVerified": true
+        },
+        {
+            "Case": "Long",
+            "Task": "Category",
+            "Persisted": true,
+            "SuggestionCount": 1,
+            "Truncated": true,
+            "ReviewFlagRuleVerified": true
+        },
+        {
+            "Case": "Long",
+            "Task": "Severity",
+            "Persisted": true,
+            "SuggestionCount": 1,
+            "Truncated": null,
+            "ReviewFlagRuleVerified": true
+        },
+        {
+            "Case": "Long",
+            "Task": "Routing",
+            "Persisted": true,
+            "SuggestionCount": 3,
+            "Truncated": true,
+            "ReviewFlagRuleVerified": true
+        }
+    ],
+    "SyntheticDatabase": {
+        "SchemaVersion": 1,
+        "SQLiteVersion": "3.45.1",
+        "IntegrityCheck": "ok",
+        "ForeignKeyViolations": 0,
+        "TableCounts": {
+            "Users": 5,
+            "Categories": 5,
+            "Departments": 10,
+            "Complaints": 2,
+            "ModelVersions": 3,
+            "InferenceRuns": 6,
+            "Suggestions": 10,
+            "ComplaintEvents": 10,
+            "ComplaintUpdates": 0
+        },
+        "DisabledUsers": 1
+    },
+    "PersistentDatabaseReadOnly": true,
+    "PersistentAggregateStateUnchanged": true,
+    "ResearchDataAccessed": false,
+    "IndependentTestAccessed": false,
+    "TrainingPerformed": false,
+    "StaffConfirmationRequired": true,
+    "NoAutomaticConfirmation": true,
+    "Limitations": "Service-level tests using stub and actual AI on invented complaints. HTTP submission, staff actions, deployment and operational accuracy not tested."
+}
