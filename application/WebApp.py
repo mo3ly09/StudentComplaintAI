@@ -1,8 +1,9 @@
-"""Local Flask foundation for StudentComplaintAI.
+"""Local Flask application for StudentComplaintAI.
 
-This milestone provides authentication, read-only role-specific pages, and
-student ownership checks. Complaint creation and staff decisions belong to
-later milestones. It does not load research data or any model artifacts.
+Authenticated students may submit and track their own complaints via the
+durable workflow. AI recommendations are stored for staff review but are
+not disclosed on student pages. Staff actions are a subsequent milestone.
+No research inputs or held-out data are accessed by the HTTP application.
 """
 from collections import deque
 from datetime import timedelta
@@ -12,6 +13,7 @@ import hashlib
 import hmac
 import os
 import secrets
+import sqlite3
 import threading
 import time
 
@@ -19,17 +21,20 @@ from flask import (Flask, abort, g, redirect, render_template, request,
                    session, url_for)
 from werkzeug.security import check_password_hash, generate_password_hash
 
-from application import Database
+from application import Database, ComplaintWorkflow
 
 
-def createApp(databasePath=Database.DATABASE, secretKey=None, testing=False):
-    """Construct an isolated app; test callers can inject a temporary database."""
+def createApp(databasePath=Database.DATABASE, secretKey=None, testing=False, inferenceService=None):
+    """Construct a local app; test callers can inject temporary DB and inference."""
+    if inferenceService is not None and not testing:
+        raise ValueError('Inference injection is restricted to test applications')
     key = secretKey if testing else os.environ.get('STUDENTCOMPLAINTSECRET')
     if not isinstance(key, str) or len(key) < 43:
         raise RuntimeError('Set STUDENTCOMPLAINTSECRET to a randomly generated secret first')
     path = Path(databasePath).resolve()
     with Database.closingConnection(path, readOnly=True) as connection:
         Database.verifySchema(connection)
+    workflow = ComplaintWorkflow.ComplaintWorkflow(path, inferenceService=inferenceService)
     app = Flask(__name__)
     app.config.update(SECRET_KEY=key, TESTING=testing, DEBUG=False,
         TRUSTED_HOSTS=['127.0.0.1', 'localhost'],
@@ -55,6 +60,12 @@ def createApp(databasePath=Database.DATABASE, secretKey=None, testing=False):
 
     @app.before_request
     def loadIdentity():
+        # Keep the original authentication request ceiling. The description
+        # route permits up to 4,000 Unicode code points; URL encoding can
+        # expand them to 48 KiB, so only this route has a 64 KiB ceiling.
+        if request.endpoint == 'studentNewComplaint' and request.method == 'POST':
+            request.max_content_length = 65536
+            request.max_form_memory_size = 65536
         g.user = None
         userId = session.get('userId')
         if type(userId) is int:
@@ -142,6 +153,43 @@ def createApp(databasePath=Database.DATABASE, secretKey=None, testing=False):
         with Database.closingConnection(path, readOnly=True) as connection:
             complaints = connection.execute('SELECT reference,status,createdAt FROM Complaints WHERE studentId=? ORDER BY complaintId DESC', (g.user['userId'],)).fetchall()
         return render_template('Student.html', complaints=complaints)
+
+    @app.route('/student/complaints/new', methods=['GET','POST'])
+    @roles('student')
+    def studentNewComplaint():
+        if request.method == 'GET':
+            return render_template('NewComplaint.html', description='', error=None)
+        # A browser cannot choose owner, reference, status, labels, flags or
+        # staff assignment. Reject ambiguous/extra fields instead of trusting them.
+        if (set(request.form) != {'csrf','description'} or request.files
+                or len(request.form.getlist('csrf')) != 1
+                or len(request.form.getlist('description')) != 1):
+            abort(400)
+        description = request.form['description']
+        if any(ord(character) < 32 and character not in '\t\n\r' for character in description):
+            return render_template('NewComplaint.html', description='',
+                                   error='Please remove invalid control characters.'), 400
+        try:
+            # The authenticated owner is supplied by server-side session lookup.
+            submitted = workflow.createSubmission(g.user['userId'], description)
+        except ComplaintWorkflow.SubmissionDenied:
+            abort(403)
+        except ValueError:
+            return render_template('NewComplaint.html', description=description,
+                                   error='Enter a complaint containing 1 to 4,000 characters.'), 400
+        except (sqlite3.Error, RuntimeError):
+            # Do not disclose database paths or exception contents.
+            return render_template('NewComplaint.html', description=description,
+                                   error='A saved complaint could not be confirmed. Check your complaints before trying again.'), 503
+
+        try:
+            # Submission and its public reference were committed already.
+            # A failed persistence step leaves a recoverable Submitted record.
+            workflow.processSubmitted(submitted.complaintId)
+        except Exception:
+            app.logger.warning('A saved complaint is awaiting processing.')
+        # POST/Redirect/GET: refreshing the receipt does not submit again.
+        return redirect(url_for('studentComplaint', reference=submitted.reference), code=303)
 
     @app.get('/student/complaints/<reference>')
     @roles('student')

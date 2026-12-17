@@ -1,1 +1,33 @@
-{% extends 'Base.html' %}{% block content %}<p><a href="{{ url_for('studentHome') }}">Back to your complaints</a></p><section class="panel"><h1>{{ complaint.reference }}</h1><p>Status: {{ complaint.status }}</p><p class="description">{{ complaint.description }}</p><h2>Student-visible updates</h2>{% for update in updates %}<p>{{ update.createdAt }} — {{ update.message }}</p>{% else %}<p>No updates available.</p>{% endfor %}</section>{% endblock %}
+{% extends 'Base.html' %}
+{% block title %}Complaint {{ complaint.reference }} | StudentComplaintAI{% endblock %}
+{% block content %}
+<p class="back-link"><a href="{{ url_for('studentHome') }}">← Your complaints</a></p>
+<div class="portal-heading">
+    <h1>Complaint details</h1>
+    <span class="status-pill" aria-label="Status: {{ complaint.status }}">{{ complaint.status }}</span>
+</div>
+<section class="panel">
+    <dl class="complaint-meta">
+        <div><dt>Reference</dt><dd class="reference-text">{{ complaint.reference }}</dd></div>
+        <div><dt>Submitted (UTC)</dt><dd><time datetime="{{ complaint.createdAt }}">{{ complaint.createdAt[:10] }} · {{ complaint.createdAt[11:16] }}</time></dd></div>
+    </dl>
+    {% if complaint.status == 'Submitted' %}
+        <p class="notice" role="status">Your complaint is saved and awaiting processing. Keep your reference number; there is no need to submit it again.</p>
+    {% elif complaint.status == 'Pending Review' %}
+        <p class="notice" role="status">Your complaint is awaiting assessment by authorised staff.</p>
+    {% endif %}
+    <h2>Complaint description</h2>
+    <p class="description">{{ complaint.description }}</p>
+</section>
+<section class="panel">
+    <h2>Updates</h2>
+    {% for update in updates %}
+        <article class="complaint-update">
+            <time class="muted" datetime="{{ update.createdAt }}">{{ update.createdAt[:10] }} · {{ update.createdAt[11:16] }} UTC</time>
+            <p class="update-message">{{ update.message }}</p>
+        </article>
+    {% else %}
+        <p>No updates available.</p>
+    {% endfor %}
+</section>
+{% endblock %}
