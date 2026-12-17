@@ -1,0 +1,91 @@
+{
+    "Experiment": "InferenceFoundationVerification",
+    "UnitTestsExecuted": 16,
+    "UnitTestsPassed": 16,
+    "TestNames": [
+        "testCacheLoadsOnce",
+        "testCategoryOneSuggestionAndNoThreshold",
+        "testFailedInferenceDoesNotManufactureSuggestions",
+        "testInvalidDescriptionsRejected",
+        "testInvalidScoresFailClosed",
+        "testInvalidTruncationIndicatorFails",
+        "testPinnedWeightsCannotBeReplaced",
+        "testRegistryRefusesMissingManifest",
+        "testRoutingLowScoreAndStableTieRanking",
+        "testRoutingThresholdBoundary",
+        "testSeverityBelowThresholdFlagged",
+        "testSeverityTamperingRejectedAndEntryCopied",
+        "testSeverityThresholdBoundary",
+        "testTruncationPreserved",
+        "testUnavailableDoesNotManufactureSuggestions",
+        "testUnknownTaskRejected"
+    ],
+    "SyntheticModelInvocations": 6,
+    "SyntheticInvocationsPassed": 6,
+    "SyntheticResults": [
+        {
+            "Case": "Short",
+            "Task": "Category",
+            "Success": true,
+            "SuggestionCount": 1,
+            "Truncated": false,
+            "FlagRuleVerified": true,
+            "StaffConfirmationRequired": true
+        },
+        {
+            "Case": "Short",
+            "Task": "Severity",
+            "Success": true,
+            "SuggestionCount": 1,
+            "Truncated": null,
+            "FlagRuleVerified": true,
+            "StaffConfirmationRequired": true
+        },
+        {
+            "Case": "Short",
+            "Task": "Routing",
+            "Success": true,
+            "SuggestionCount": 3,
+            "Truncated": false,
+            "FlagRuleVerified": true,
+            "StaffConfirmationRequired": true
+        },
+        {
+            "Case": "Long",
+            "Task": "Category",
+            "Success": true,
+            "SuggestionCount": 1,
+            "Truncated": true,
+            "FlagRuleVerified": true,
+            "StaffConfirmationRequired": true
+        },
+        {
+            "Case": "Long",
+            "Task": "Severity",
+            "Success": true,
+            "SuggestionCount": 1,
+            "Truncated": null,
+            "FlagRuleVerified": true,
+            "StaffConfirmationRequired": true
+        },
+        {
+            "Case": "Long",
+            "Task": "Routing",
+            "Success": true,
+            "SuggestionCount": 3,
+            "Truncated": true,
+            "FlagRuleVerified": true,
+            "StaffConfirmationRequired": true
+        }
+    ],
+    "ArtifactFingerprints": {
+        "Category": "040cc7e2259a417a674692a078f8a13df24a4d3723c2d3d3c53055364127888b",
+        "Severity": "db70562b58f176d87f0035047b5bec5bf0a8d1b201a860d801b964dae86befc3",
+        "Routing": "3441b335fab98ada63119f427237a50a3b3313a5eefc7d76356a2f9ba5c2d235"
+    },
+    "IndependentTestAccessed": false,
+    "ResearchDataAccessed": false,
+    "TrainingPerformed": false,
+    "ApplicationDatabaseAccessed": false,
+    "Limitations": "Contract and smoke tests only; not model accuracy, database persistence or HTTP integration."
+}

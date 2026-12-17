@@ -1,0 +1,80 @@
+{
+    "Experiment": "LocalModelPreparation",
+    "BaseCommit": "d0c221a0074e02b0b2a8538f86b4df28d7b2c193",
+    "PythonVersion": "3.11.9",
+    "Software": {
+        "torch": "2.11.0+cu128",
+        "transformers": "4.57.0",
+        "accelerate": "1.16.0",
+        "scikit-learn": "1.9.1",
+        "joblib": "1.6.0"
+    },
+    "GPU": "NVIDIA GeForce RTX 5060 Laptop GPU",
+    "SourceChecksums": {
+        "DevelopmentPool": "c5045648cbd3d19bc563d7b28312e67779d67c0d4e49bfebef9f25335f0629f7",
+        "Training": "00ecdc09e1e0eda155b857023eb748e2995928ef7933aeeaa8d32439a62f47d2",
+        "Validation": "d6ef4031d278e3f38bb2c7d5e121169851bf39fa6bf55e5f313a431a91c52589"
+    },
+    "Category": {
+        "CorrectPredictions": 48,
+        "Accuracy": 0.8888888888888888,
+        "MacroPrecision": 0.7202380952380952,
+        "MacroRecall": 0.7818181818181819,
+        "MacroF1": 0.742742610457689,
+        "WeightedF1": 0.8524130932394886,
+        "AdministrativeRecall": 0.0,
+        "ValidationRecords": 54,
+        "TruncatedRecords": 0,
+        "QuantisedLinearLayers": 38,
+        "FrozenMetricsCompared": [
+            "CorrectPredictions",
+            "Accuracy",
+            "MacroPrecision",
+            "MacroRecall",
+            "MacroF1",
+            "AdministrativeRecall"
+        ],
+        "WeightedF1PreviouslyRecordedInBenchmark": false,
+        "FrozenAggregateMetricsReproduced": true
+    },
+    "Severity": {
+        "TrainingRecords": 214,
+        "ValidationRecords": 54,
+        "CorrectPredictions": 33,
+        "RetainedAtThreshold": 16,
+        "CorrectRetained": 16,
+        "DeferredAtThreshold": 38,
+        "AllFrozenMetricsReproduced": true,
+        "SerialisationParity": true
+    },
+    "Routing": {
+        "ValidationRecords": 54,
+        "CorrectPredictions": 43,
+        "Top2Accuracy": 0.8333333333333334,
+        "Top3Accuracy": 0.9074074074074074,
+        "RetainedAtThreshold": 40,
+        "CorrectRetained": 36,
+        "DeferredAtThreshold": 14,
+        "TruncatedRecords": 0,
+        "FrozenMetricsAndMatrixReproduced": true,
+        "SingleComplaintTopThreeAndFlagsMatch": true,
+        "MaximumScoreDifference": 0.00012943148612976074,
+        "MaximumAllowedScoreDifference": 0.005,
+        "ReferenceBatchSize": 8,
+        "ServingBatchSize": 1
+    },
+    "ArtifactFingerprints": {
+        "Category": "040cc7e2259a417a674692a078f8a13df24a4d3723c2d3d3c53055364127888b",
+        "Severity": "db70562b58f176d87f0035047b5bec5bf0a8d1b201a860d801b964dae86befc3",
+        "Routing": "3441b335fab98ada63119f427237a50a3b3313a5eefc7d76356a2f9ba5c2d235"
+    },
+    "SourceWeightsUnchanged": true,
+    "SourceDatasetsUnchanged": true,
+    "IndependentTestAccessed": false,
+    "TransformerTrainingPerformed": false,
+    "SeverityFitOnOriginalTrainingOnly": true,
+    "ThresholdsChanged": false,
+    "ApplicationDatabaseAccessed": false,
+    "StaffConfirmationRequired": true,
+    "Limitations": "Same-source fixed development reproduction only. No new test or operational accuracy claim. Scores are uncalibrated. Category ancillary assets are fingerprinted locally; only weights had a historical pinned digest."
+}
