@@ -2,7 +2,7 @@
 
 Authenticated students may submit and track their own complaints via the
 durable workflow. AI recommendations are stored for staff review but are
-not disclosed on student pages. Staff actions are a subsequent milestone.
+not disclosed on student pages. Staff can inspect the review dashboard; write actions are a subsequent milestone.
 No research inputs or held-out data are accessed by the HTTP application.
 """
 from collections import deque
@@ -21,7 +21,7 @@ from flask import (Flask, abort, g, redirect, render_template, request,
                    session, url_for)
 from werkzeug.security import check_password_hash, generate_password_hash
 
-from application import Database, ComplaintWorkflow
+from application import Database, ComplaintWorkflow, StaffReadService
 
 
 def createApp(databasePath=Database.DATABASE, secretKey=None, testing=False, inferenceService=None):
@@ -204,9 +204,32 @@ def createApp(databasePath=Database.DATABASE, secretKey=None, testing=False, inf
     @app.get('/staff')
     @roles('staff','admin')
     def staffHome():
-        with Database.closingConnection(path, readOnly=True) as connection:
-            counts = connection.execute('SELECT status,count(*) AS total FROM Complaints GROUP BY status ORDER BY status').fetchall()
-        return render_template('Staff.html', counts=counts)
+        if (set(request.args) - {'status','attention','q','page'}
+                or any(len(request.args.getlist(key)) != 1 for key in request.args)):
+            abort(400)
+        pageText = request.args.get('page','1')
+        if not 1 <= len(pageText) <= 6 or not pageText.isascii() or not pageText.isdecimal():
+            abort(400)
+        try:
+            dashboard = StaffReadService.readDashboard(
+                path, g.user['userId'], request.args.get('status','All'),
+                request.args.get('attention','All'), request.args.get('q',''), int(pageText))
+        except ValueError:
+            abort(400)
+        except StaffReadService.StaffAccessDenied:
+            abort(403)
+        return render_template('Staff.html', **dashboard)
+
+    @app.get('/staff/complaints/<reference>')
+    @roles('staff','admin')
+    def staffComplaint(reference):
+        try:
+            details = StaffReadService.readComplaint(path, g.user['userId'], reference)
+        except StaffReadService.StaffAccessDenied:
+            abort(403)
+        if details is None:
+            abort(404)
+        return render_template('StaffComplaint.html', **details)
 
     @app.get('/admin')
     @roles('admin')

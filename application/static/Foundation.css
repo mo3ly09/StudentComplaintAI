@@ -307,3 +307,58 @@ main form .form-actions button { width: auto; margin: 0; }
     .form-actions a { text-align: center; }
     textarea { min-height: 200px; }
 }
+
+/* Staff workspace: read-only queue and model provenance. */
+.metric-grid { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: .75rem; }
+.metric-card { padding: 1.15rem; background: var(--surface); border: 1px solid var(--border); border-radius: 12px; }
+.metric-card span { display: block; color: var(--muted); font-size: .79rem; font-weight: 600; }
+.metric-card strong { display: block; color: var(--accent); font-variant-numeric: tabular-nums; font-size: 2rem; line-height: 1.35; }
+.status-overview { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: .6rem; margin-top: 1.25rem; }
+.status-filter { background: var(--canvas); border: 1px solid var(--border); border-radius: 8px; padding: .65rem .75rem; text-decoration: none; }
+.status-filter span { display: block; color: var(--muted); font-size: .8rem; }
+.status-filter strong { font-size: 1.35rem; }
+.status-filter:hover, .status-filter.is-selected { background: var(--accent-soft); border-color: var(--accent); }
+.filter-form { display: grid; grid-template-columns: 1fr 1fr 1.3fr auto; align-items: end; gap: .75rem; margin: .8rem 0 1.25rem; }
+.filter-form label { margin-top: .3rem; }
+select { display: block; min-height: 48px; width: 100%; padding: .7rem .8rem; border: 1px solid var(--input-border); border-radius: 8px; background: #1D1B18; color: var(--ink); font: inherit; }
+select:focus-visible, summary:focus-visible, .table-wrap:focus-visible { outline: 3px solid var(--focus); outline-offset: 3px; }
+.filter-actions { display: flex; align-items: center; gap: .65rem; }
+main form .filter-actions button { margin: 0; width: auto; white-space: nowrap; }
+.queue-table { min-width: 790px; }
+.queue-table td:first-child { width: 25%; }
+.queue-table td { font-size: .85rem; }
+.cell-note { display: block; color: var(--muted); margin-top: .45rem; }
+.cell-list { margin: 0; }
+.cell-list dt { color: var(--muted); font-size: .75rem; margin: .2rem 0 0; }
+.cell-list dd { margin: 0 0 .35rem; overflow-wrap: anywhere; }
+.attention-label { display: block; font-size: .82rem; font-weight: 650; color: var(--accent-hover); margin: .3rem 0; }
+.attention-label.failure { color: var(--danger); }
+.pagination { display: flex; align-items: center; flex-wrap: wrap; justify-content: center; gap: 1.5rem; margin-top: 1.25rem; font-size: .88rem; }
+.breakdown-grid, .recommendation-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1rem; margin-top: 1.25rem; }
+.breakdown-grid > div, .recommendation-card { background: var(--canvas); padding: 1rem; border: 1px solid var(--border); border-radius: 10px; }
+h3 { font-size: 1rem; margin: 0 0 .5rem; line-height: 1.35; }
+.count-list { margin: 0; }
+.count-list > div { display: flex; justify-content: space-between; align-items: baseline; gap: .6rem; padding: .35rem 0; border-bottom: 1px solid var(--border); font-size: .85rem; }
+.count-list > div:last-child { border: 0; }
+.count-list dd { margin: 0; color: var(--accent); font-weight: 650; }
+.confirmed-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: .75rem; margin: 1rem 0; }
+.confirmed-grid > div { border-left: 2px solid var(--border); padding-left: .75rem; }
+.confirmed-grid dt { color: var(--muted); font-size: .8rem; }
+.confirmed-grid dd { margin: .25rem 0 0; font-weight: 650; }
+.score-list { padding-left: 1.5rem; margin: .9rem 0; }
+.score-list li { padding: .4rem 0; border-bottom: 1px solid var(--border); }
+.score-list strong { display: block; color: var(--accent); font-variant-numeric: tabular-nums; font-size: .85rem; }
+.run-details { border-top: 1px solid var(--border); padding-top: .7rem; margin-top: 1rem; font-size: .85rem; }
+.run-details summary { cursor: pointer; color: var(--accent); font-weight: 650; margin-bottom: .5rem; }
+@media (max-width: 900px) {
+    .metric-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+    .status-overview { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+    .filter-form { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .recommendation-grid, .breakdown-grid { grid-template-columns: 1fr; }
+    .confirmed-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (max-width: 600px) {
+    .metric-grid, .status-overview { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .filter-form, .confirmed-grid { grid-template-columns: 1fr; }
+    .filter-actions { justify-content: space-between; }
+}

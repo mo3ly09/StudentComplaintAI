@@ -1,1 +1,72 @@
-{% extends 'Base.html' %}{% block content %}<h1>Staff workspace</h1><p>Signed in as {{ g.user.loginName }}. This read-only foundation displays aggregate queue counts.</p><section class="panel"><h2>Complaint status totals</h2><table><thead><tr><th scope="col">Status</th><th scope="col">Count</th></tr></thead><tbody>{% for item in counts %}<tr><td>{{ item.status }}</td><td>{{ item.total }}</td></tr>{% endfor %}</tbody></table></section>{% if g.user.role == 'admin' %}<p><a href="{{ url_for('adminHome') }}">Administration</a></p>{% endif %}<p>Model suggestions, staff decisions and queue actions are not yet implemented.</p>{% endblock %}
+{% extends 'Base.html' %}
+{% block title %}Staff workspace | StudentComplaintAI{% endblock %}
+{% block content %}
+<div class="portal-heading">
+    <div><h1>Staff workspace</h1><p class="muted">Signed in as {{ g.user.loginName }}</p></div>
+    {% if g.user.role == 'admin' %}<a class="primary-link" href="{{ url_for('adminHome') }}">Administration</a>{% endif %}
+</div>
+<section class="metric-grid" aria-label="Overall complaint totals">
+    {% for label, count in [('Total complaints', summary.totalComplaints), ('Awaiting review', summary.awaitingReview), ('Additional AI flags', summary.flaggedComplaints), ('Incomplete AI', summary.incompleteComplaints), ('AI failures', summary.failedComplaints)] %}
+    <div class="metric-card"><span>{{ label }}</span><strong>{{ count }}</strong></div>
+    {% endfor %}
+</section>
+<p class="field-help">AI attention counts may overlap. All recommendations require staff confirmation.</p>
+<section class="panel">
+    <h2>Workflow status</h2>
+    <div class="status-overview">
+        {% for item in statusCounts %}
+        <a class="status-filter{% if status == item.status %} is-selected{% endif %}" href="{{ url_for('staffHome', status=item.status) }}"{% if status == item.status %} aria-current="true"{% endif %}>
+            <span>{{ item.status }}</span><strong>{{ item.total }}</strong>
+        </a>
+        {% endfor %}
+    </div>
+</section>
+<section class="panel">
+    <div class="section-heading"><h2>Complaint queue</h2><span class="muted">{{ matching }} matching {{ 'complaint' if matching == 1 else 'complaints' }}</span></div>
+    <form class="filter-form" action="{{ url_for('staffHome') }}" method="get">
+        <div><label for="status">Status</label><select name="status" id="status">
+            <option value="All"{% if status == 'All' %} selected{% endif %}>All statuses</option>
+            {% for item in statuses %}<option{% if status == item %} selected{% endif %}>{{ item }}</option>{% endfor %}
+        </select></div>
+        <div><label for="attention">AI attention</label><select name="attention" id="attention">
+            {% for item in attentionOptions %}<option value="{{ item }}"{% if attention == item %} selected{% endif %}>{{ 'All complaints' if item == 'All' else item }}</option>{% endfor %}
+        </select></div>
+        <div><label for="q">Reference search</label><input id="q" name="q" maxlength="64" value="{{ search }}" placeholder="Complaint reference"></div>
+        <div class="filter-actions"><button>Apply filters</button><a href="{{ url_for('staffHome') }}">Reset</a></div>
+    </form>
+    {% if queue %}
+    <div class="table-wrap" tabindex="0" aria-label="Scrollable complaint queue">
+    <table class="queue-table">
+        <thead><tr><th scope="col">Reference / submitted (UTC)</th><th scope="col">Status</th><th scope="col">AI suggestions</th><th scope="col">Confirmed decisions</th><th scope="col">AI attention</th></tr></thead>
+        <tbody>{% for item in queue %}
+        <tr>
+            <td><a class="reference-link" href="{{ url_for('staffComplaint', reference=item.reference) }}">{{ item.reference }}</a><small class="cell-note">{{ item.createdAt[:10] }} · {{ item.createdAt[11:16] }}</small></td>
+            <td><span class="status-pill">{{ item.status }}</span></td>
+            <td><dl class="cell-list"><dt>Category</dt><dd>{{ item.aiCategory or 'Not available' }}</dd><dt>Severity</dt><dd>{{ item.aiSeverity or 'Not available' }}</dd><dt>Top department</dt><dd>{{ item.aiDepartment or 'Not available' }}</dd></dl></td>
+            <td><dl class="cell-list"><dt>Category</dt><dd>{{ item.confirmedCategory or 'Not confirmed' }}</dd><dt>Severity</dt><dd>{{ item.confirmedSeverity or 'Not confirmed' }}</dd><dt>Department</dt><dd>{{ item.confirmedDepartment or 'Not confirmed' }}</dd></dl></td>
+            <td>
+                {% if item.flaggedTasks %}<span class="attention-label">{{ item.flaggedTasks }} flagged task(s)</span>{% endif %}
+                {% if item.failedTasks %}<span class="attention-label failure">{{ item.failedTasks }} unsuccessful task(s)</span>{% endif %}
+                {% if item.recordedTasks < 3 %}<span class="attention-label">{{ 3 - item.recordedTasks }} missing task(s)</span>{% endif %}
+                {% if item.truncatedTasks %}<span class="attention-label">{{ item.truncatedTasks }} truncated input(s)</span>{% endif %}
+                {% if not item.flaggedTasks and not item.failedTasks and item.recordedTasks == 3 and not item.truncatedTasks %}<span class="muted">No additional flags</span>{% endif %}
+            </td>
+        </tr>{% endfor %}</tbody>
+    </table></div>
+    <nav class="pagination" aria-label="Queue pages">
+        {% if page > 1 %}<a href="{{ url_for('staffHome', status=status, attention=attention, q=search, page=page-1) }}">← Previous</a>{% endif %}
+        <span>Page {{ page }} of {{ pages }}</span>
+        {% if page < pages %}<a href="{{ url_for('staffHome', status=status, attention=attention, q=search, page=page+1) }}">Next →</a>{% endif %}
+    </nav>
+    {% else %}<p class="notice">No complaints match these filters.</p>{% endif %}
+</section>
+<section class="panel">
+    <div class="section-heading"><h2>Confirmed decision breakdown</h2><span class="muted">{{ summary.overrideEvents }} recorded override event(s)</span></div>
+    <p class="field-help">Overall totals from staff-confirmed decisions only; AI suggestions are excluded.</p>
+    <div class="breakdown-grid">
+        {% for heading, rows in [('Severity', severityCounts), ('Category', categoryCounts), ('Department', departmentCounts)] %}
+        <div><h3>{{ heading }}</h3><dl class="count-list">{% for item in rows %}<div><dt>{{ item.label }}</dt><dd>{{ item.total }}</dd></div>{% endfor %}</dl></div>
+        {% endfor %}
+    </div>
+</section>
+{% endblock %}
