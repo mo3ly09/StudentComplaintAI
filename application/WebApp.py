@@ -2,7 +2,7 @@
 
 Authenticated students may submit and track their own complaints via the
 durable workflow. AI recommendations are stored for staff review but are
-not disclosed on student pages. Authorised staff can review and assign pending complaints.
+not disclosed on student pages. Authorised staff can review, assign and manage the complaint lifecycle.
 No research inputs or held-out data are accessed by the HTTP application.
 """
 from collections import deque
@@ -21,7 +21,7 @@ from flask import (Flask, abort, g, redirect, render_template, request,
                    session, url_for)
 from werkzeug.security import check_password_hash, generate_password_hash
 
-from application import Database, ComplaintWorkflow, StaffReadService, StaffDecisionService
+from application import Database, ComplaintWorkflow, StaffReadService, StaffDecisionService, ComplaintLifecycleService
 
 
 def createApp(databasePath=Database.DATABASE, secretKey=None, testing=False, inferenceService=None):
@@ -62,8 +62,8 @@ def createApp(databasePath=Database.DATABASE, secretKey=None, testing=False, inf
     def loadIdentity():
         # Keep the original authentication request ceiling. The description
         # route permits up to 4,000 Unicode code points; URL encoding can
-        # expand them to 48 KiB, so only this route has a 64 KiB ceiling.
-        if request.endpoint == 'studentNewComplaint' and request.method == 'POST':
+        # expand them to 48 KiB; only text-entry routes use a 64 KiB ceiling.
+        if request.endpoint in ('studentNewComplaint', 'staffTransition', 'staffUpdate') and request.method == 'POST':
             request.max_content_length = 65536
             request.max_form_memory_size = 65536
         g.user = None
@@ -195,6 +195,7 @@ def createApp(databasePath=Database.DATABASE, secretKey=None, testing=False, inf
     @roles('student')
     def studentComplaint(reference):
         with Database.closingConnection(path, readOnly=True) as connection:
+            connection.execute("BEGIN")
             complaint = connection.execute("""SELECT c.complaintId,c.reference,c.description,c.status,c.createdAt,
                 cat.name AS confirmedCategory,c.confirmedSeverity,dep.name AS confirmedDepartment
                 FROM Complaints c LEFT JOIN Categories cat ON cat.categoryId=c.confirmedCategoryId
@@ -203,6 +204,7 @@ def createApp(databasePath=Database.DATABASE, secretKey=None, testing=False, inf
             if complaint is None:
                 abort(404)  # Do not disclose another student's complaint exists.
             updates = connection.execute("SELECT message,createdAt FROM ComplaintUpdates WHERE complaintId=? AND visibility='Student' ORDER BY updateId", (complaint['complaintId'],)).fetchall()
+            connection.commit()
         return render_template('Complaint.html', complaint=complaint, updates=updates)
 
     @app.get('/staff')
@@ -263,6 +265,38 @@ def createApp(databasePath=Database.DATABASE, secretKey=None, testing=False, inf
         except (sqlite3.Error, RuntimeError):
             return render_template('Error.html', message='The assignment could not be confirmed. Reopen the complaint and check its status before trying again.'), 503
         return redirect(url_for('staffComplaint', reference=reference), code=303)
+
+    def lifecycleWrite(reference, fields, operation):
+        if (set(request.form) != fields or request.files
+                or any(len(request.form.getlist(field)) != 1 for field in fields)):
+            abort(400)
+        try:
+            operation()
+        except StaffReadService.StaffAccessDenied:
+            abort(403)
+        except StaffDecisionService.ComplaintNotFound:
+            abort(404)
+        except StaffDecisionService.ReviewConflict:
+            return render_template('Error.html', message='This action is no longer available. Return to the staff workspace and reload the complaint.'), 409
+        except ValueError:
+            return render_template('Error.html', message='Invalid complaint update. Reopen the complaint and check all required fields.'), 400
+        except (sqlite3.Error, RuntimeError):
+            return render_template('Error.html', message='The complaint action could not be confirmed. Reload the complaint before trying again.'), 503
+        return redirect(url_for('staffComplaint', reference=reference), code=303)
+
+    @app.post('/staff/complaints/<reference>/transition')
+    @roles('staff','admin')
+    def staffTransition(reference):
+        return lifecycleWrite(reference, {'csrf','revision','nextStatus','reason','studentMessage'},
+            lambda: ComplaintLifecycleService.advance(path, g.user['userId'], reference,
+                request.form['revision'], request.form['nextStatus'], request.form['reason'], request.form['studentMessage']))
+
+    @app.post('/staff/complaints/<reference>/update')
+    @roles('staff','admin')
+    def staffUpdate(reference):
+        return lifecycleWrite(reference, {'csrf','revision','visibility','message'},
+            lambda: ComplaintLifecycleService.addUpdate(path, g.user['userId'], reference,
+                request.form['revision'], request.form['visibility'], request.form['message']))
 
     @app.get('/admin')
     @roles('admin')

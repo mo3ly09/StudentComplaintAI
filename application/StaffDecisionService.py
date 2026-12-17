@@ -67,7 +67,7 @@ def assign(databasePath, actorId, reference, revision, categoryId, severity,
             runs = {row["task"]: dict(row) for row in connection.execute(read.LATEST + """
                 SELECT task,inferenceRunId,outcome,reviewFlag,truncated FROM LatestRuns
                 WHERE complaintId=?""", (complaintId,))}
-            if not hmac.compare_digest(revision, read.reviewRevision(complaint, runs)):
+            if not hmac.compare_digest(revision, read.reviewRevision(connection, complaint, runs)):
                 raise ReviewConflict("Review changed; reload before submitting")
 
             category = connection.execute("SELECT name FROM Categories WHERE categoryId=? AND active=1", (categoryId,)).fetchone()

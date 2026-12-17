@@ -17,6 +17,12 @@
         <p class="notice" role="status">Your complaint is awaiting assessment by authorised staff.</p>
     {% elif complaint.status == 'Assigned' %}
         <p class="notice" role="status">Authorised staff have assessed your complaint and assigned it for handling.</p>
+    {% elif complaint.status == 'In Progress' %}
+        <p class="notice" role="status">Your complaint is being handled. See the updates below for progress.</p>
+    {% elif complaint.status == 'Resolved' %}
+        <p class="notice" role="status">Staff have recorded a resolution. See the updates below for the outcome.</p>
+    {% elif complaint.status == 'Closed' %}
+        <p class="notice" role="status">This complaint is closed. Its assessment and updates remain available.</p>
     {% endif %}
     {% if complaint.confirmedCategory or complaint.confirmedSeverity or complaint.confirmedDepartment %}
     <h2>Confirmed assessment</h2>

@@ -379,3 +379,9 @@ h3 { font-size: 1rem; margin: 0 0 .5rem; line-height: 1.35; }
     .assignment-grid, .student-assessment { grid-template-columns: 1fr; }
     .audit-decision-list > div { grid-template-columns: 1fr; gap: .15rem; }
 }
+
+/* Complaint lifecycle controls and explicit update visibility. */
+.update-form { padding: .4rem 0 1.5rem; border-bottom: 1px solid var(--border); margin-bottom: .8rem; }
+.update-form textarea { min-height: 110px; }
+.assignment-panel .assignment-grid > div { min-width: 0; }
+.assignment-panel .notice { margin-top: .85rem; }

@@ -21,10 +21,35 @@
     </dl>
     {% if complaint.status == 'Submitted' %}
     <p class="field-help">Processing is incomplete. This complaint cannot be assigned until it enters Pending Review.</p>
-    {% elif complaint.status != 'Pending Review' %}
-    <p class="field-help">The initial assessment is saved. Further workflow actions will be available in a later milestone.</p>
+    {% elif complaint.status != 'Pending Review' and not lifecycle %}
+    <p class="field-help">Lifecycle actions are available to the assigned staff member or an administrator.</p>
     {% endif %}
 </section>
+{% if lifecycle %}
+<section class="panel assignment-panel">
+    <h2>Manage complaint status</h2>
+    <form method="post" action="{{ url_for('staffTransition', reference=complaint.reference) }}">
+        <input type="hidden" name="csrf" value="{{ csrfToken() }}">
+        <input type="hidden" name="revision" value="{{ lifecycle.revision }}">
+        <label for="nextStatus">Next action</label>
+        <select id="nextStatus" name="nextStatus" required>
+            <option value="">Select action</option>
+            {% for nextStatus in lifecycle.transitions %}<option value="{{ nextStatus }}">{{ {'In Progress':'Start handling — In Progress','Resolved':'Resolve complaint','Closed':'Close complaint','Pending Review':'Reopen for fresh review'}.get(nextStatus,nextStatus) }}</option>{% endfor %}
+        </select>
+        {% if 'Pending Review' in lifecycle.transitions %}<p class="notice">Reopening returns the complaint to Pending Review and clears the current assignment and assessment. Previous decisions and updates remain in the audit history.</p>{% endif %}
+        <div class="assignment-grid">
+            <div><label for="transitionReason">Internal reason (staff only)</label>
+                <textarea id="transitionReason" name="reason" required minlength="5" maxlength="1000" placeholder="Explain why this status change is appropriate."></textarea>
+            </div>
+            <div><label for="studentMessage">Student-visible status update</label>
+                <textarea id="studentMessage" name="studentMessage" required maxlength="4000" placeholder="Explain the progress or outcome to the student."></textarea>
+                <p class="field-help">The student can read this message. Do not include internal notes.</p>
+            </div>
+        </div>
+        <div class="form-actions"><button type="submit">Save status change</button></div>
+    </form>
+</section>
+{% endif %}
 <section class="panel">
     <h2>AI recommendations</h2>
     <p class="notice">Recommendations are advisory. Scores are model outputs, not verified probabilities of correctness. Every decision requires authorised staff confirmation, including those without additional flags.</p>
@@ -97,6 +122,21 @@
 {% endif %}
 <section class="panel">
     <h2>Updates and internal notes</h2>
+    {% if lifecycle and lifecycle.canAddUpdate %}
+    <form class="update-form" method="post" action="{{ url_for('staffUpdate', reference=complaint.reference) }}">
+        <input type="hidden" name="csrf" value="{{ csrfToken() }}">
+        <input type="hidden" name="revision" value="{{ lifecycle.revision }}">
+        <label for="visibility">Who can see this message?</label>
+        <select name="visibility" id="visibility" required>
+            <option value="">Select visibility</option>
+            <option value="Student">Student-visible update</option>
+            <option value="Staff">Internal staff note</option>
+        </select>
+        <label for="message">Message</label>
+        <textarea id="message" name="message" required maxlength="4000" placeholder="Enter a progress update or internal note."></textarea>
+        <div class="form-actions"><button type="submit">Add update or note</button></div>
+    </form>
+    {% endif %}
     {% for update in updates %}
     <article class="complaint-update">
         <div class="section-heading"><span class="status-pill">{{ 'Student-visible update' if update.visibility == 'Student' else 'Internal staff note' }}</span><time class="muted" datetime="{{ update.createdAt }}">{{ update.createdAt[:10] }} · {{ update.createdAt[11:16] }} UTC</time></div>
@@ -111,6 +151,14 @@
         <div class="section-heading"><strong>{{ event.eventType }}</strong><time class="muted" datetime="{{ event.createdAt }}">{{ event.createdAt[:10] }} · {{ event.createdAt[11:16] }} UTC</time></div>
         <p class="field-help">{{ event.actorName or 'System' }}{% if event.previousState and event.newState and event.previousState != event.newState %} · {{ event.previousState }} → {{ event.newState }}{% endif %}</p>
         <p class="update-message">{{ event.reason }}</p>
+        {% if event.priorAssessment %}
+        <p class="field-help">Previous confirmed assessment retained in audit:</p>
+        <dl class="audit-decision-list">
+            {% for label, value in [('Category',event.priorAssessment.category), ('Severity',event.priorAssessment.severity), ('Department',event.priorAssessment.department), ('Assigned staff',event.priorAssessment.assignedStaff)] %}
+            <div><dt>{{ label }}</dt><dd>{{ value or 'Not recorded' }}</dd></div>
+            {% endfor %}
+        </dl>
+        {% endif %}
         {% if event.decisions %}
         <dl class="audit-decision-list">
             {% for decision in event.decisions %}

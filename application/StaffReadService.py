@@ -14,6 +14,9 @@ from application import ModelRegistry as reg
 STATUSES = ("Submitted", "Pending Review", "Assigned", "In Progress", "Resolved", "Closed")
 ATTENTION = ("All", "Flagged", "Failed", "Incomplete", "Truncated")
 PAGE_SIZE = 20
+TRANSITIONS = {"Assigned": ("In Progress",), "In Progress": ("Resolved",),
+               "Resolved": ("Closed", "Pending Review"), "Closed": ("Pending Review",)}
+UPDATE_STATES = ("Assigned", "In Progress", "Resolved")
 
 
 class StaffAccessDenied(PermissionError):
@@ -62,11 +65,12 @@ RunOverview AS (
 
 
 def requireStaff(connection, actorId):
-    if type(actorId) is not int or actorId < 1:
+    if type(actorId) is not int or not 1 <= actorId <= 2**63-1:
         raise StaffAccessDenied("Active staff identity required")
     actor = connection.execute("SELECT role,active FROM Users WHERE userId=?", (actorId,)).fetchone()
     if actor is None or actor["role"] not in ("staff", "admin") or not actor["active"]:
         raise StaffAccessDenied("Active staff identity required")
+    return actor["role"]
 
 
 def validateFilters(status, attention, search, page):
@@ -137,23 +141,41 @@ def readDashboard(databasePath, actorId, status="All", attention="All", search="
                 categoryCounts=categoryCounts,departmentCounts=departmentCounts)
 
 
-def reviewRevision(complaint, runs):
-    """Bind the review to the displayed state and latest immutable run IDs."""
-    snapshot = {"reference": complaint["reference"], "status": complaint["status"],
-                "updatedAt": complaint["updatedAt"],
-                "confirmedCategoryId": complaint["confirmedCategoryId"],
-                "confirmedSeverity": complaint["confirmedSeverity"],
-                "confirmedDepartmentId": complaint["confirmedDepartmentId"],
-                "assignedStaffId": complaint["assignedStaffId"],
-                "runs": {task: runs.get(task, {}).get("inferenceRunId") for task in reg.TASKS}}
+def revisionState(connection, complaint):
+    """Monotonic audit/update identifiers prevent stale forms after reopening."""
+    complaintId = complaint["complaintId"]
+    eventId = connection.execute("SELECT COALESCE(MAX(eventId),0) FROM ComplaintEvents WHERE complaintId=?", (complaintId,)).fetchone()[0]
+    updateId = connection.execute("SELECT COALESCE(MAX(updateId),0) FROM ComplaintUpdates WHERE complaintId=?", (complaintId,)).fetchone()[0]
+    return {"reference": complaint["reference"], "status": complaint["status"],
+            "updatedAt": complaint["updatedAt"], "confirmedCategoryId": complaint["confirmedCategoryId"],
+            "confirmedSeverity": complaint["confirmedSeverity"],
+            "confirmedDepartmentId": complaint["confirmedDepartmentId"],
+            "assignedStaffId": complaint["assignedStaffId"], "eventId": eventId, "updateId": updateId}
+
+
+def reviewRevision(connection, complaint, runs):
+    """Bind the review to displayed state, audit history and immutable run IDs."""
+    snapshot = revisionState(connection, complaint)
+    snapshot["runs"] = {task: runs.get(task, {}).get("inferenceRunId") for task in reg.TASKS}
+    snapshot["operation"] = "review"
     return hashlib.sha256(reg.canonical(snapshot).encode("utf-8")).hexdigest()
+
+
+def lifecycleRevision(connection, complaint):
+    snapshot = revisionState(connection, complaint)
+    snapshot["operation"] = "lifecycle"
+    return hashlib.sha256(reg.canonical(snapshot).encode("utf-8")).hexdigest()
+
+
+def canManage(role, actorId, complaint):
+    return role == "admin" or (role == "staff" and complaint["assignedStaffId"] == actorId)
 
 
 def readComplaint(databasePath, actorId, reference):
     with db.closingConnection(Path(databasePath), readOnly=True) as connection:
         db.verifySchema(connection)
         connection.execute("BEGIN")
-        requireStaff(connection, actorId)
+        role = requireStaff(connection, actorId)
         if not isinstance(reference, str) or not 1 <= len(reference) <= 64:
             return None
         row = connection.execute("""
@@ -196,10 +218,11 @@ def readComplaint(databasePath, actorId, reference):
             # Display only structured review fields, not arbitrary audit JSON.
             decisions = data.get("decisions", []) if event["eventType"] in ("DecisionConfirmed", "DecisionOverridden") else []
             event["decisions"] = [item for item in decisions if isinstance(item, dict)] if isinstance(decisions, list) else []
+            event["priorAssessment"] = data.get("priorAssessment") if event["eventType"] == "Reopened" and isinstance(data.get("priorAssessment"), dict) else None
         assignment = None
         if complaint["status"] == "Pending Review":
             assignment = {
-                "revision": reviewRevision(complaint, runs),
+                "revision": reviewRevision(connection, complaint, runs),
                 "categories": [dict(row) for row in connection.execute("SELECT categoryId AS id,name FROM Categories WHERE active=1 ORDER BY name")],
                 "severities": reg.SEVERITIES,
                 "departments": [dict(row) for row in connection.execute("SELECT departmentId AS id,name FROM Departments WHERE active=1 ORDER BY name")],
@@ -207,6 +230,11 @@ def readComplaint(databasePath, actorId, reference):
                 "top": {run["task"]: run["suggestions"][0]["label"] if run["suggestions"] else None for run in recommendations},
                 "routingRanks": {item["label"]:item["rank"] for item in recommendations[2]["suggestions"]}
             }
+        lifecycle = None
+        if complaint["status"] in TRANSITIONS and canManage(role, actorId, complaint):
+            lifecycle = {"revision": lifecycleRevision(connection, complaint),
+                         "transitions": TRANSITIONS[complaint["status"]],
+                         "canAddUpdate": complaint["status"] in UPDATE_STATES}
         connection.commit()
     return {"complaint": complaint, "recommendations": recommendations, "events": events, "updates": updates,
-            "assignment": assignment}
+            "assignment": assignment, "lifecycle": lifecycle}
