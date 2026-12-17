@@ -15,6 +15,16 @@
         <p class="notice" role="status">Your complaint is saved and awaiting processing. Keep your reference number; there is no need to submit it again.</p>
     {% elif complaint.status == 'Pending Review' %}
         <p class="notice" role="status">Your complaint is awaiting assessment by authorised staff.</p>
+    {% elif complaint.status == 'Assigned' %}
+        <p class="notice" role="status">Authorised staff have assessed your complaint and assigned it for handling.</p>
+    {% endif %}
+    {% if complaint.confirmedCategory or complaint.confirmedSeverity or complaint.confirmedDepartment %}
+    <h2>Confirmed assessment</h2>
+    <dl class="confirmed-grid student-assessment">
+        {% for label, value in [('Category', complaint.confirmedCategory), ('Severity', complaint.confirmedSeverity), ('Responsible department', complaint.confirmedDepartment)] %}
+        <div><dt>{{ label }}</dt><dd>{{ value or 'Not confirmed' }}</dd></div>
+        {% endfor %}
+    </dl>
     {% endif %}
     <h2>Complaint description</h2>
     <p class="description">{{ complaint.description }}</p>

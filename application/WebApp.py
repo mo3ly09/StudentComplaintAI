@@ -2,7 +2,7 @@
 
 Authenticated students may submit and track their own complaints via the
 durable workflow. AI recommendations are stored for staff review but are
-not disclosed on student pages. Staff can inspect the review dashboard; write actions are a subsequent milestone.
+not disclosed on student pages. Authorised staff can review and assign pending complaints.
 No research inputs or held-out data are accessed by the HTTP application.
 """
 from collections import deque
@@ -21,7 +21,7 @@ from flask import (Flask, abort, g, redirect, render_template, request,
                    session, url_for)
 from werkzeug.security import check_password_hash, generate_password_hash
 
-from application import Database, ComplaintWorkflow, StaffReadService
+from application import Database, ComplaintWorkflow, StaffReadService, StaffDecisionService
 
 
 def createApp(databasePath=Database.DATABASE, secretKey=None, testing=False, inferenceService=None):
@@ -195,7 +195,11 @@ def createApp(databasePath=Database.DATABASE, secretKey=None, testing=False, inf
     @roles('student')
     def studentComplaint(reference):
         with Database.closingConnection(path, readOnly=True) as connection:
-            complaint = connection.execute('SELECT complaintId,reference,description,status,createdAt FROM Complaints WHERE reference=? AND studentId=?', (reference,g.user['userId'])).fetchone()
+            complaint = connection.execute("""SELECT c.complaintId,c.reference,c.description,c.status,c.createdAt,
+                cat.name AS confirmedCategory,c.confirmedSeverity,dep.name AS confirmedDepartment
+                FROM Complaints c LEFT JOIN Categories cat ON cat.categoryId=c.confirmedCategoryId
+                LEFT JOIN Departments dep ON dep.departmentId=c.confirmedDepartmentId
+                WHERE c.reference=? AND c.studentId=?""", (reference,g.user['userId'])).fetchone()
             if complaint is None:
                 abort(404)  # Do not disclose another student's complaint exists.
             updates = connection.execute("SELECT message,createdAt FROM ComplaintUpdates WHERE complaintId=? AND visibility='Student' ORDER BY updateId", (complaint['complaintId'],)).fetchall()
@@ -230,6 +234,35 @@ def createApp(databasePath=Database.DATABASE, secretKey=None, testing=False, inf
         if details is None:
             abort(404)
         return render_template('StaffComplaint.html', **details)
+
+    @app.post('/staff/complaints/<reference>/assign')
+    @roles('staff','admin')
+    def staffAssign(reference):
+        fields = {'csrf','revision','categoryId','severity','departmentId','assigneeId','reason','acknowledged'}
+        if (set(request.form) != fields or request.files
+                or any(len(request.form.getlist(field)) != 1 for field in fields)):
+            abort(400)
+        def selectedId(field):
+            value = request.form[field]
+            if not 1 <= len(value) <= 19 or not value.isascii() or not value.isdecimal():
+                raise ValueError('Invalid selected identifier')
+            return int(value)
+        try:
+            StaffDecisionService.assign(path, g.user['userId'], reference,
+                request.form['revision'], selectedId('categoryId'), request.form['severity'],
+                selectedId('departmentId'), selectedId('assigneeId'), request.form['reason'],
+                request.form['acknowledged'] == 'yes')
+        except StaffReadService.StaffAccessDenied:
+            abort(403)
+        except StaffDecisionService.ComplaintNotFound:
+            abort(404)
+        except StaffDecisionService.ReviewConflict:
+            return render_template('Error.html', message='The complaint review has changed or is no longer pending. Return to the staff workspace and reopen the complaint.'), 409
+        except ValueError:
+            return render_template('Error.html', message='Invalid review. Reopen the complaint, choose active options, enter a reason and confirm the review.'), 400
+        except (sqlite3.Error, RuntimeError):
+            return render_template('Error.html', message='The assignment could not be confirmed. Reopen the complaint and check its status before trying again.'), 503
+        return redirect(url_for('staffComplaint', reference=reference), code=303)
 
     @app.get('/admin')
     @roles('admin')

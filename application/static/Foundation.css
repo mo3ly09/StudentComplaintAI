@@ -362,3 +362,20 @@ h3 { font-size: 1rem; margin: 0 0 .5rem; line-height: 1.35; }
     .filter-form, .confirmed-grid { grid-template-columns: 1fr; }
     .filter-actions { justify-content: space-between; }
 }
+
+/* Human review and assignment controls. */
+.assignment-panel { border-top: 3px solid var(--accent); }
+.assignment-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .35rem 1rem; }
+.assignment-panel textarea { min-height: 110px; }
+.review-ack { display: flex; align-items: flex-start; gap: .7rem; padding: .85rem 1rem; background: var(--canvas); border: 1px solid var(--border); border-radius: 8px; }
+.review-ack input[type=checkbox] { flex: 0 0 1.15rem; width: 1.15rem; height: 1.15rem; min-height: 0; padding: 0; margin: .15rem 0 0; accent-color: var(--accent); }
+.audit-decision-list { margin: .75rem 0 0; }
+.audit-decision-list > div { display: grid; grid-template-columns: minmax(85px, 1fr) minmax(0, 3fr); gap: .6rem; border-top: 1px solid var(--border); padding: .55rem 0; font-size: .88rem; }
+.audit-decision-list dt { color: var(--muted); }
+.audit-decision-list dd { margin: 0; }
+.audit-decision-list small { display: block; color: var(--muted); }
+.student-assessment { grid-template-columns: repeat(3, minmax(0, 1fr)); margin-bottom: 1.5rem; }
+@media (max-width: 600px) {
+    .assignment-grid, .student-assessment { grid-template-columns: 1fr; }
+    .audit-decision-list > div { grid-template-columns: 1fr; gap: .15rem; }
+}

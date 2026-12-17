@@ -19,7 +19,11 @@
         <div><dt>{{ label }}</dt><dd>{{ value or 'Not confirmed' }}</dd></div>
         {% endfor %}
     </dl>
-    <p class="field-help">This workspace is read-only. Review and assignment actions are not yet available.</p>
+    {% if complaint.status == 'Submitted' %}
+    <p class="field-help">Processing is incomplete. This complaint cannot be assigned until it enters Pending Review.</p>
+    {% elif complaint.status != 'Pending Review' %}
+    <p class="field-help">The initial assessment is saved. Further workflow actions will be available in a later milestone.</p>
+    {% endif %}
 </section>
 <section class="panel">
     <h2>AI recommendations</h2>
@@ -50,6 +54,47 @@
         {% endfor %}
     </div>
 </section>
+{% if assignment %}
+<section class="panel assignment-panel">
+    <h2>Review and assign complaint</h2>
+    <p class="muted">Select the final category, severity, responsible department and staff account. You may choose a different department from every AI suggestion.</p>
+    <form method="post" action="{{ url_for('staffAssign', reference=complaint.reference) }}">
+        <input type="hidden" name="csrf" value="{{ csrfToken() }}">
+        <input type="hidden" name="revision" value="{{ assignment.revision }}">
+        <div class="assignment-grid">
+            <div><label for="categoryId">Confirmed category</label>
+                <select name="categoryId" id="categoryId" required>
+                    <option value="">Select category</option>
+                    {% for item in assignment.categories %}<option value="{{ item.id }}">{{ item.name }}{% if assignment.top.Category == item.name %} (AI suggestion){% endif %}</option>{% endfor %}
+                </select>
+            </div>
+            <div><label for="severity">Confirmed severity</label>
+                <select name="severity" id="severity" required>
+                    <option value="">Select severity</option>
+                    {% for item in assignment.severities %}<option value="{{ item }}">{{ item }}{% if assignment.top.Severity == item %} (AI suggestion){% endif %}</option>{% endfor %}
+                </select>
+            </div>
+            <div><label for="departmentId">Responsible department</label>
+                <select name="departmentId" id="departmentId" required>
+                    <option value="">Select department</option>
+                    {% for item in assignment.departments %}<option value="{{ item.id }}">{{ item.name }}{% if item.name in assignment.routingRanks %} (AI rank {{ assignment.routingRanks[item.name] }}){% endif %}</option>{% endfor %}
+                </select>
+            </div>
+            <div><label for="assigneeId">Assigned staff account</label>
+                <select name="assigneeId" id="assigneeId" required>
+                    <option value="">Select staff</option>
+                    {% for item in assignment.staff %}<option value="{{ item.id }}">{{ item.name }}</option>{% endfor %}
+                </select>
+            </div>
+        </div>
+        <label for="reason">Review reason (internal audit)</label>
+        <textarea id="reason" name="reason" required minlength="5" maxlength="1000" placeholder="Explain the assessment, including any differences from AI suggestions."></textarea>
+        <p class="field-help">Required for every review. Selecting a different option from the first AI recommendation records an override. An unavailable recommendation is recorded as a manual decision.</p>
+        <label class="review-ack"><input type="checkbox" name="acknowledged" value="yes" required><span>I reviewed the full complaint and take responsibility for these decisions.</span></label>
+        <div class="form-actions"><button type="submit">Confirm and assign</button><a href="{{ url_for('staffHome') }}">Cancel</a></div>
+    </form>
+</section>
+{% endif %}
 <section class="panel">
     <h2>Updates and internal notes</h2>
     {% for update in updates %}
@@ -66,6 +111,13 @@
         <div class="section-heading"><strong>{{ event.eventType }}</strong><time class="muted" datetime="{{ event.createdAt }}">{{ event.createdAt[:10] }} · {{ event.createdAt[11:16] }} UTC</time></div>
         <p class="field-help">{{ event.actorName or 'System' }}{% if event.previousState and event.newState and event.previousState != event.newState %} · {{ event.previousState }} → {{ event.newState }}{% endif %}</p>
         <p class="update-message">{{ event.reason }}</p>
+        {% if event.decisions %}
+        <dl class="audit-decision-list">
+            {% for decision in event.decisions %}
+            <div><dt>{{ decision.task if decision.task != 'Routing' else 'Department' }}</dt><dd>{{ decision.finalLabel }}<span class="muted"> · {{ {'AcceptedTop':'Accepted first suggestion','AlternativeRank':'Selected lower-ranked suggestion','ManualOverride':'Manual override','ManualNoSuggestion':'Manual decision — no suggestion'}.get(decision.decisionMode, 'Recorded decision') }}</span>{% if decision.topSuggestedLabel %}<small>AI first suggestion: {{ decision.topSuggestedLabel }}</small>{% endif %}</dd></div>
+            {% endfor %}
+        </dl>
+        {% endif %}
     </article>
     {% else %}<p class="muted">No events recorded.</p>{% endfor %}
 </section>

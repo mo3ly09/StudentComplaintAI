@@ -5,6 +5,8 @@ Model suggestions, score flags and confirmed decisions remain distinct.
 Read operations do not run inference or change any database records.
 """
 from pathlib import Path
+import hashlib
+import json
 
 from application import Database as db
 from application import ModelRegistry as reg
@@ -135,6 +137,18 @@ def readDashboard(databasePath, actorId, status="All", attention="All", search="
                 categoryCounts=categoryCounts,departmentCounts=departmentCounts)
 
 
+def reviewRevision(complaint, runs):
+    """Bind the review to the displayed state and latest immutable run IDs."""
+    snapshot = {"reference": complaint["reference"], "status": complaint["status"],
+                "updatedAt": complaint["updatedAt"],
+                "confirmedCategoryId": complaint["confirmedCategoryId"],
+                "confirmedSeverity": complaint["confirmedSeverity"],
+                "confirmedDepartmentId": complaint["confirmedDepartmentId"],
+                "assignedStaffId": complaint["assignedStaffId"],
+                "runs": {task: runs.get(task, {}).get("inferenceRunId") for task in reg.TASKS}}
+    return hashlib.sha256(reg.canonical(snapshot).encode("utf-8")).hexdigest()
+
+
 def readComplaint(databasePath, actorId, reference):
     with db.closingConnection(Path(databasePath), readOnly=True) as connection:
         db.verifySchema(connection)
@@ -145,7 +159,8 @@ def readComplaint(databasePath, actorId, reference):
         row = connection.execute("""
             SELECT c.complaintId,c.reference,c.description,c.status,c.createdAt,c.updatedAt,
                    u.loginName AS studentName,cat.name AS confirmedCategory,
-                   c.confirmedSeverity,dep.name AS confirmedDepartment,staff.loginName AS assignedStaff
+                   c.confirmedSeverity,c.confirmedCategoryId,c.confirmedDepartmentId,c.assignedStaffId,
+                   dep.name AS confirmedDepartment,staff.loginName AS assignedStaff
             FROM Complaints c JOIN Users u ON u.userId=c.studentId
             LEFT JOIN Categories cat ON cat.categoryId=c.confirmedCategoryId
             LEFT JOIN Departments dep ON dep.departmentId=c.confirmedDepartmentId
@@ -169,12 +184,29 @@ def readComplaint(databasePath, actorId, reference):
                 WHERE inferenceRunId=? ORDER BY rank""", (entry["inferenceRunId"],))]
             recommendations.append(entry)
         events = [dict(row) for row in connection.execute("""
-            SELECT e.eventType,e.previousState,e.newState,e.reason,e.createdAt,u.loginName AS actorName
+            SELECT e.eventType,e.previousState,e.newState,e.reason,e.createdAt,e.detailsJson,u.loginName AS actorName
             FROM ComplaintEvents e LEFT JOIN Users u ON u.userId=e.actorId
             WHERE e.complaintId=? ORDER BY e.eventId DESC""", (complaintId,))]
         updates = [dict(row) for row in connection.execute("""
             SELECT n.visibility,n.message,n.createdAt,u.loginName AS authorName
             FROM ComplaintUpdates n JOIN Users u ON u.userId=n.authorId
             WHERE n.complaintId=? ORDER BY n.updateId DESC""", (complaintId,))]
+        for event in events:
+            data = json.loads(event.pop("detailsJson"))
+            # Display only structured review fields, not arbitrary audit JSON.
+            decisions = data.get("decisions", []) if event["eventType"] in ("DecisionConfirmed", "DecisionOverridden") else []
+            event["decisions"] = [item for item in decisions if isinstance(item, dict)] if isinstance(decisions, list) else []
+        assignment = None
+        if complaint["status"] == "Pending Review":
+            assignment = {
+                "revision": reviewRevision(complaint, runs),
+                "categories": [dict(row) for row in connection.execute("SELECT categoryId AS id,name FROM Categories WHERE active=1 ORDER BY name")],
+                "severities": reg.SEVERITIES,
+                "departments": [dict(row) for row in connection.execute("SELECT departmentId AS id,name FROM Departments WHERE active=1 ORDER BY name")],
+                "staff": [dict(row) for row in connection.execute("SELECT userId AS id,loginName AS name FROM Users WHERE active=1 AND role IN ('staff','admin') ORDER BY loginName")],
+                "top": {run["task"]: run["suggestions"][0]["label"] if run["suggestions"] else None for run in recommendations},
+                "routingRanks": {item["label"]:item["rank"] for item in recommendations[2]["suggestions"]}
+            }
         connection.commit()
-    return {"complaint": complaint, "recommendations": recommendations, "events": events, "updates": updates}
+    return {"complaint": complaint, "recommendations": recommendations, "events": events, "updates": updates,
+            "assignment": assignment}
