@@ -7,17 +7,19 @@
 <section class="panel submission-panel">
     <p class="notice">This local research prototype is for fictional demonstration complaints only. Do not enter real names, contact details or confidential information.</p>
     {% if error %}<p class="error" role="alert" id="form-error">{{ error }}</p>{% endif %}
-    <form method="post" action="{{ url_for('studentNewComplaint') }}">
+    <form id="complaint-form" method="post" action="{{ url_for('studentNewComplaint') }}" data-api-url="{{ url_for('apiSubmitComplaint') }}">
         <input type="hidden" name="csrf" value="{{ csrfToken() }}">
         <label for="description">Complaint description</label>
         <textarea id="description" name="description" rows="9" maxlength="4000" required
                   aria-describedby="description-help{% if error %} form-error{% endif %}"{% if error %} aria-invalid="true"{% endif %}
                   placeholder="Explain what happened, where it happened, and the support you need.">{{ description }}</textarea>
         <p class="field-help" id="description-help">Up to 4,000 characters. Staff will review the complaint before deciding its priority and assignment.</p>
+        <p id="submission-feedback" role="status" aria-live="polite" hidden></p>
         <div class="form-actions">
             <button type="submit">Submit complaint</button>
             <a href="{{ url_for('studentHome') }}">Cancel</a>
         </div>
     </form>
 </section>
+<script src="{{ url_for('static', filename='ComplaintApi.js') }}" defer></script>
 {% endblock %}

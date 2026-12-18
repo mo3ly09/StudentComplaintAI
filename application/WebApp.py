@@ -12,13 +12,14 @@ from functools import wraps
 from pathlib import Path
 import hashlib
 import hmac
+import json
 import os
 import secrets
 import sqlite3
 import threading
 import time
 
-from flask import (Flask, abort, g, redirect, render_template, request,
+from flask import (Flask, abort, g, jsonify, redirect, render_template, request,
                    session, url_for)
 from werkzeug.security import check_password_hash, generate_password_hash
 
@@ -64,7 +65,7 @@ def createApp(databasePath=Database.DATABASE, secretKey=None, testing=False, inf
         # Keep the original authentication request ceiling. The description
         # route permits up to 4,000 Unicode code points; URL encoding can
         # expand them to 48 KiB; only text-entry routes use a 64 KiB ceiling.
-        if request.endpoint in ('studentNewComplaint', 'staffTransition', 'staffUpdate') and request.method == 'POST':
+        if request.endpoint in ('studentNewComplaint', 'apiSubmitComplaint', 'staffTransition', 'staffUpdate') and request.method == 'POST':
             request.max_content_length = 65536
             request.max_form_memory_size = 65536
         g.user = None
@@ -79,7 +80,14 @@ def createApp(databasePath=Database.DATABASE, secretKey=None, testing=False, inf
         # Every state-changing browser request requires a session-bound token.
         if request.method not in ('GET', 'HEAD', 'OPTIONS'):
             expected = session.get('csrf')
-            supplied = request.form.get('csrf','')
+            if request.endpoint == 'apiSubmitComplaint':
+                if g.user is None:
+                    return apiError(401, 'Sign in before submitting a complaint.')
+                if g.user['role'] != 'student':
+                    return apiError(403, 'Access denied.')
+                supplied = request.headers.get('X-CSRF-Token', '')
+            else:
+                supplied = request.form.get('csrf','')
             if not isinstance(expected, str) or not hmac.compare_digest(expected.encode(), supplied.encode()):
                 abort(400)
 
@@ -90,7 +98,22 @@ def createApp(databasePath=Database.DATABASE, secretKey=None, testing=False, inf
         response.headers['X-Frame-Options'] = 'DENY'
         response.headers['Referrer-Policy'] = 'no-referrer'
         response.headers['Content-Security-Policy'] = "default-src 'none'; style-src 'self'; img-src 'self'; form-action 'self'; base-uri 'none'; frame-ancestors 'none'"
+        if request.endpoint == 'studentNewComplaint':
+            response.headers['Content-Security-Policy'] += "; script-src 'self'; connect-src 'self'"
         return response
+
+    def apiError(code, message):
+        return jsonify(error=message), code
+
+    def apiStudent(view):
+        @wraps(view)
+        def protected(*args, **kwargs):
+            if g.user is None:
+                return apiError(401, 'Sign in before accessing this resource.')
+            if g.user['role'] != 'student':
+                return apiError(403, 'Access denied.')
+            return view(*args, **kwargs)
+        return protected
 
     def roles(*allowed):
         """Always check the database-derived role, not a browser-supplied role."""
@@ -167,34 +190,38 @@ def createApp(databasePath=Database.DATABASE, secretKey=None, testing=False, inf
                 or len(request.form.getlist('description')) != 1):
             abort(400)
         description = request.form['description']
-        if any(ord(character) < 32 and character not in '\t\n\r' for character in description):
+        if invalidDescription(description):
             return render_template('NewComplaint.html', description='',
                                    error='Please remove invalid control characters.'), 400
         try:
-            # The authenticated owner is supplied by server-side session lookup.
-            submitted = workflow.createSubmission(g.user['userId'], description)
+            submitted = createAndProcess(description)
         except ComplaintWorkflow.SubmissionDenied:
             abort(403)
         except ValueError:
             return render_template('NewComplaint.html', description=description,
                                    error='Enter a complaint containing 1 to 4,000 characters.'), 400
         except (sqlite3.Error, RuntimeError):
-            # Do not disclose database paths or exception contents.
             return render_template('NewComplaint.html', description=description,
                                    error='A saved complaint could not be confirmed. Check your complaints before trying again.'), 503
-
-        try:
-            # Submission and its public reference were committed already.
-            # A failed persistence step leaves a recoverable Submitted record.
-            workflow.processSubmitted(submitted.complaintId)
-        except Exception:
-            app.logger.warning('A saved complaint is awaiting processing.')
-        # POST/Redirect/GET: refreshing the receipt does not submit again.
+        # No-JavaScript fallback: POST/Redirect/GET avoids a repeat on reload.
         return redirect(url_for('studentComplaint', reference=submitted.reference), code=303)
 
-    @app.get('/student/complaints/<reference>')
-    @roles('student')
-    def studentComplaint(reference):
+    def invalidDescription(description):
+        return (not isinstance(description, str) or
+                any((ord(character) < 32 and character not in '\t\n\r')
+                    or 0xD800 <= ord(character) <= 0xDFFF for character in description))
+
+    def createAndProcess(description):
+        # Only the authenticated server-derived owner can create the receipt.
+        submitted = workflow.createSubmission(g.user['userId'], description)
+        try:
+            return workflow.processSubmitted(submitted.complaintId)
+        except Exception:
+            # Submission already committed. Do not create another on failure.
+            app.logger.warning('A saved complaint is awaiting processing.')
+            return submitted
+
+    def studentDetail(reference):
         with Database.closingConnection(path, readOnly=True) as connection:
             connection.execute("BEGIN")
             complaint = connection.execute("""SELECT c.complaintId,c.reference,c.description,c.status,c.createdAt,
@@ -203,10 +230,66 @@ def createApp(databasePath=Database.DATABASE, secretKey=None, testing=False, inf
                 LEFT JOIN Departments dep ON dep.departmentId=c.confirmedDepartmentId
                 WHERE c.reference=? AND c.studentId=?""", (reference,g.user['userId'])).fetchone()
             if complaint is None:
-                abort(404)  # Do not disclose another student's complaint exists.
+                abort(404)
             updates = connection.execute("SELECT message,createdAt FROM ComplaintUpdates WHERE complaintId=? AND visibility='Student' ORDER BY updateId", (complaint['complaintId'],)).fetchall()
             connection.commit()
+        return complaint, updates
+
+    @app.get('/student/complaints/<reference>')
+    @roles('student')
+    def studentComplaint(reference):
+        complaint, updates = studentDetail(reference)
         return render_template('Complaint.html', complaint=complaint, updates=updates)
+
+    @app.get('/api/v1/session')
+    @apiStudent
+    def apiSession():
+        # No credentials or identifiers beyond the current role/token.
+        return jsonify(role='student', csrfToken=csrfToken())
+
+    @app.post('/api/v1/complaints')
+    @apiStudent
+    def apiSubmitComplaint():
+        if request.mimetype != 'application/json':
+            return apiError(415, 'Use application/json.')
+        def uniqueFields(pairs):
+            result = {}
+            for field, value in pairs:
+                if field in result:
+                    raise ValueError('Duplicate JSON field')
+                result[field] = value
+            return result
+        try:
+            body = json.loads(request.get_data().decode('utf-8'), object_pairs_hook=uniqueFields)
+        except (ValueError, RecursionError):
+            return apiError(400, 'Invalid JSON request.')
+        if (not isinstance(body, dict) or set(body) != {'description'}
+                or invalidDescription(body['description'])):
+            return apiError(400, 'Provide only a valid complaint description.')
+        try:
+            submitted = createAndProcess(body['description'])
+        except ComplaintWorkflow.SubmissionDenied:
+            return apiError(403, 'Access denied.')
+        except ValueError:
+            return apiError(400, 'Enter a complaint containing 1 to 4,000 characters.')
+        except (sqlite3.Error, RuntimeError):
+            return apiError(503, 'A saved complaint could not be confirmed. Check your complaints before trying again.')
+        # The resource exists even if inference persistence stopped in Submitted.
+        detail = url_for('apiComplaint', reference=submitted.reference)
+        webDetail = url_for('studentComplaint', reference=submitted.reference)
+        response = jsonify(reference=submitted.reference, status=submitted.status,
+                           apiUrl=detail, detailUrl=webDetail)
+        response.headers['Location'] = detail
+        return response, 201
+
+    @app.get('/api/v1/complaints/<reference>')
+    @apiStudent
+    def apiComplaint(reference):
+        complaint, updates = studentDetail(reference)
+        fields = ('reference', 'description', 'status', 'createdAt', 'confirmedCategory',
+                  'confirmedSeverity', 'confirmedDepartment')
+        return jsonify(complaint={field: complaint[field] for field in fields},
+                       updates=[dict(row) for row in updates])
 
     @app.get('/staff')
     @roles('staff','admin')
@@ -394,6 +477,8 @@ def createApp(databasePath=Database.DATABASE, secretKey=None, testing=False, inf
     @app.errorhandler(405)
     def errorPage(error):
         messages = {400:'Invalid request or expired form.',403:'Access denied.',404:'Page not found.',413:'Request too large.',405:'Method not allowed.'}
+        if request.path.startswith('/api/v1/'):
+            return apiError(error.code, messages[error.code])
         # Host validation may fail before a URL adapter is available. Avoid
         # template URL generation for bad requests, including untrusted hosts.
         if error.code == 400:

@@ -1,0 +1,93 @@
+{
+    "PreviousRegressionTestsPassed": 228,
+    "ApiTestsPassed": 23,
+    "TotalAutomatedTestsPassed": 251,
+    "ApiTestNames": [
+        "testAnonymousDenied",
+        "testDuplicateJsonKeysRejected",
+        "testGetDoesNotReprocess",
+        "testHtmlFormStillSupportsFallback",
+        "testInitialPersistenceFailureGeneric",
+        "testInvalidDescriptionAndBodyRejected",
+        "testMalformedJsonRejected",
+        "testMissingOrIncorrectCsrfRejected",
+        "testNonJsonRejected",
+        "testNonStudentDenied",
+        "testOtherSessionTokenRejected",
+        "testOtherStudentCannotReadReceipt",
+        "testOversizedBodyRejected",
+        "testOwnerGetHasNoRawAiOrInternalData",
+        "testProcessingFailureKeepsCommittedReceipt",
+        "testRevokedSessionDenied",
+        "testSessionTokenAndHeaders",
+        "testStudentApiExcludesPrivateNotesAfterWorkflow",
+        "testSubmitPersistsAllTasksAndReceipt",
+        "testUnavailableModelsDoNotManufactureSuggestions",
+        "testUnexpectedFieldsRejected",
+        "testUnicodeFourThousandAccepted",
+        "testWrongHttpMethodJsonError"
+    ],
+    "RealApiJourney": {
+        "SyntheticComplaints": 2,
+        "SuccessfulModelInvocations": 6,
+        "ModelRecords": [
+            {
+                "Case": "Short",
+                "Task": "Category",
+                "Outcome": "Success",
+                "SuggestionCount": 1,
+                "Truncated": false,
+                "ReviewFlag": false
+            },
+            {
+                "Case": "Short",
+                "Task": "Severity",
+                "Outcome": "Success",
+                "SuggestionCount": 1,
+                "Truncated": null,
+                "ReviewFlag": false
+            },
+            {
+                "Case": "Short",
+                "Task": "Routing",
+                "Outcome": "Success",
+                "SuggestionCount": 3,
+                "Truncated": false,
+                "ReviewFlag": true
+            },
+            {
+                "Case": "Long",
+                "Task": "Category",
+                "Outcome": "Success",
+                "SuggestionCount": 1,
+                "Truncated": true,
+                "ReviewFlag": false
+            },
+            {
+                "Case": "Long",
+                "Task": "Severity",
+                "Outcome": "Success",
+                "SuggestionCount": 1,
+                "Truncated": null,
+                "ReviewFlag": true
+            },
+            {
+                "Case": "Long",
+                "Task": "Routing",
+                "Outcome": "Success",
+                "SuggestionCount": 3,
+                "Truncated": true,
+                "ReviewFlag": true
+            }
+        ],
+        "ModelSuggestions": 10,
+        "IntegrityCheck": "ok"
+    },
+    "ApprovedArtifactsUnchanged": true,
+    "PersistentDatabaseReadOnly": true,
+    "PersistentAggregateStateUnchanged": true,
+    "TrackedPrivateFiles": false,
+    "ResearchDataAccessed": false,
+    "TrainingPerformed": false,
+    "Limitations": "Local HTTP test-client verification using invented complaints; browser JavaScript execution requires manual validation. No operational accuracy or production deployment evaluated."
+}
