@@ -1,0 +1,111 @@
+{
+  "SelectionVersion": "SecondaryBoundedReview1",
+  "SelectionSeed": 42,
+  "MaxReviewRecords": 48,
+  "PotentialDirectRegistrationGroups": 2,
+  "PotentialAdditionalBroadRegistrationGroups": 22,
+  "EligibleCueGroupsBeforeStratumReservation": {
+    "Registration": 24,
+    "Library": 11,
+    "Assessment": 75
+  },
+  "SelectedByCueStratum": {
+    "Registration": 24,
+    "Library": 11,
+    "Assessment": 12
+  },
+  "SelectedReviewRecords": 47,
+  "OneRepresentativePerHeuristicGroup": true,
+  "ArchiveSHA256": "80ddfe411697786dea12d49861b8064a8d199e6fc708bd35b421d471d2291227",
+  "DataUseConfirmationMethod": "ResearcherSelfReported",
+  "DataUsePermissionsIndependentlyVerified": false,
+  "AnnotationMethodSelfReported": "human-assisted",
+  "SavedDecisions": 47,
+  "UnreviewedRecords": 0,
+  "UnresolvedOrExcludedSecondaryRecords": 7,
+  "CandidateLabelledSecondaryRecords": 40,
+  "CombinedCandidateCoverage": [
+    {
+      "Category": "Academic",
+      "PrimaryQualifiedRecords": 21,
+      "SecondaryQualifiedRecords": 26,
+      "PrimaryHeuristicGroups": 8,
+      "SecondaryHeuristicGroups": 26,
+      "CombinedHeuristicGroups": 34,
+      "MeetsProvisionalFiveGroupScreen": true
+    },
+    {
+      "Category": "Assessment",
+      "PrimaryQualifiedRecords": 8,
+      "SecondaryQualifiedRecords": 0,
+      "PrimaryHeuristicGroups": 2,
+      "SecondaryHeuristicGroups": 0,
+      "CombinedHeuristicGroups": 2,
+      "MeetsProvisionalFiveGroupScreen": false
+    },
+    {
+      "Category": "Registration",
+      "PrimaryQualifiedRecords": 0,
+      "SecondaryQualifiedRecords": 0,
+      "PrimaryHeuristicGroups": 0,
+      "SecondaryHeuristicGroups": 0,
+      "CombinedHeuristicGroups": 0,
+      "MeetsProvisionalFiveGroupScreen": false
+    },
+    {
+      "Category": "Fees",
+      "PrimaryQualifiedRecords": 23,
+      "SecondaryQualifiedRecords": 0,
+      "PrimaryHeuristicGroups": 17,
+      "SecondaryHeuristicGroups": 0,
+      "CombinedHeuristicGroups": 17,
+      "MeetsProvisionalFiveGroupScreen": true
+    },
+    {
+      "Category": "Facilities",
+      "PrimaryQualifiedRecords": 113,
+      "SecondaryQualifiedRecords": 1,
+      "PrimaryHeuristicGroups": 75,
+      "SecondaryHeuristicGroups": 1,
+      "CombinedHeuristicGroups": 76,
+      "MeetsProvisionalFiveGroupScreen": true
+    },
+    {
+      "Category": "IT",
+      "PrimaryQualifiedRecords": 63,
+      "SecondaryQualifiedRecords": 4,
+      "PrimaryHeuristicGroups": 30,
+      "SecondaryHeuristicGroups": 4,
+      "CombinedHeuristicGroups": 34,
+      "MeetsProvisionalFiveGroupScreen": true
+    },
+    {
+      "Category": "Library",
+      "PrimaryQualifiedRecords": 4,
+      "SecondaryQualifiedRecords": 7,
+      "PrimaryHeuristicGroups": 1,
+      "SecondaryHeuristicGroups": 7,
+      "CombinedHeuristicGroups": 8,
+      "MeetsProvisionalFiveGroupScreen": true
+    },
+    {
+      "Category": "Student Services",
+      "PrimaryQualifiedRecords": 26,
+      "SecondaryQualifiedRecords": 2,
+      "PrimaryHeuristicGroups": 9,
+      "SecondaryHeuristicGroups": 2,
+      "CombinedHeuristicGroups": 11,
+      "MeetsProvisionalFiveGroupScreen": true
+    }
+  ],
+  "GroupsWithMultipleNewLabels": 0,
+  "AllCategoriesMeetProvisionalFiveGroupScreen": false,
+  "PublisherGenresUsed": false,
+  "DemographicsUsedAsFeatures": false,
+  "PrivacyIndependentlyVerified": false,
+  "GoldLabelsIndependentlyVerified": false,
+  "IndependentTestAccessed": false,
+  "TrainingPerformed": false,
+  "EligibleForTraining": false,
+  "Interpretation": "Provisional reviewed candidates only. Uncertain/excluded decisions are not candidate labels; the primary review and all exclusions are retained. Grouping and privacy review require verification. Target-selected material cannot provide unbiased independent validation."
+}

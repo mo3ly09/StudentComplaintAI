@@ -1,7 +1,7 @@
 """Local aggregate-only screening of the secondary complaint archive.
 
-Run with actual data only after documenting dataset reuse and institutional
-ethics scope confirmation. This script cannot authenticate those permissions.
+Run with actual data only after confirming permitted dataset reuse and
+institutional ethics scope. This script cannot authenticate permissions.
 """
 import argparse
 import csv
@@ -21,21 +21,27 @@ COLUMNS = {'Genre', 'Reports', 'Age', 'Gpa', 'Year', 'Count', 'Gender', 'Nationa
 MAX_BYTES = 5_000_000
 
 
-def requireEvidence(scope, reuse, archive):
-    paths = [Path(scope), Path(reuse)]
-    for path in paths:
+def requireEvidence(scope, reuse, archive, confirmScope=False, confirmReuse=False):
+    if confirmScope or confirmReuse:
+        if not (confirmScope and confirmReuse) or scope is not None or reuse is not None:
+            raise ValueError('Use both explicit confirmations or both documentary evidence paths.')
+        return 'ResearcherSelfReported'
+    if scope is None or reuse is None:
+        raise ValueError('Both documentary permission evidence paths are required.')
+    for path in (Path(scope), Path(reuse)):
         if not path.is_file() or path.stat().st_size == 0:
             raise ValueError('Both nonempty local permission evidence files are required.')
         if path.resolve() == Path(archive).resolve():
             raise ValueError('The dataset itself is not permission evidence.')
+    return 'ResearcherSuppliedEvidenceFilesPresent'
 
 
 def normalise(text):
     return re.sub(r'\s+', ' ', unicodedata.normalize('NFKC', text).strip().casefold())
 
 
-def assess(archive, scope, reuse):
-    requireEvidence(scope, reuse, archive)
+def assess(archive, scope=None, reuse=None, confirmScope=False, confirmReuse=False):
+    permissionMethod = requireEvidence(scope, reuse, archive, confirmScope, confirmReuse)
     archive = Path(archive)
     if archive.stat().st_size > MAX_BYTES:
         raise ValueError('Archive exceeds the local audit size limit.')
@@ -72,7 +78,10 @@ def assess(archive, scope, reuse):
     return {
         'Source': 'Omar Sobhy — University Students Complaints and Reports (Kaggle)',
         'ArchiveSHA256': hashlib.sha256(archive.read_bytes()).hexdigest(),
-        'DataUseEvidenceFilesPresent': True,
+        'DataUseConfirmationMethod': permissionMethod,
+        'ResearcherConfirmsEthicsScope': True,
+        'ResearcherConfirmsReusePermission': True,
+        'DataUseEvidenceFilesPresent': permissionMethod == 'ResearcherSuppliedEvidenceFilesPresent',
         'DataUsePermissionsIndependentlyVerified': False,
         'Rows': totals,
         'MissingComplaintText': emptyText,
@@ -90,21 +99,24 @@ def assess(archive, scope, reuse):
         'IndependentTestAccessed': False,
         'TrainingPerformed': False,
         'EligibleForTraining': False,
-        'Interpretation': 'Aggregate-only screening. File presence is not proof of permission. Normalised duplicates are not distinct complaint groups. Publisher genres are not eight-category ground truth.'
+        'Interpretation': 'Aggregate-only screening. Researcher confirmations and file presence do not independently establish permission. Normalised duplicates are not distinct complaint groups. Publisher genres are not eight-category ground truth.'
     }
 
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--archive', required=True, type=Path)
-    parser.add_argument('--scope-confirmation', required=True, type=Path)
-    parser.add_argument('--reuse-confirmation', required=True, type=Path)
+    parser.add_argument('--scope-confirmation', type=Path, help='Actual institutional confirmation file')
+    parser.add_argument('--reuse-confirmation', type=Path, help='Actual dataset reuse permission file')
+    parser.add_argument('--confirm-ethics-scope', action='store_true', help='Researcher attests that the intended use is within confirmed institutional ethics scope')
+    parser.add_argument('--confirm-reuse-permission', action='store_true', help='Researcher attests that the intended dataset reuse has been permitted')
     parser.add_argument('--record', action='store_true', help='Save aggregate evidence without overwriting')
     args = parser.parse_args()
     try:
-        result = assess(args.archive, args.scope_confirmation, args.reuse_confirmation)
+        result = assess(args.archive, args.scope_confirmation, args.reuse_confirmation,
+                        args.confirm_ethics_scope, args.confirm_reuse_permission)
     except (OSError, ValueError, UnicodeError, csv.Error, zipfile.BadZipFile):
-        parser.exit(2, 'Audit stopped: check the permission evidence, archive and expected schema. No complaint text was printed.\n')
+        parser.exit(2, 'Audit stopped: check both permission confirmations (or evidence files), archive and expected schema. No complaint text was printed.\n')
     if args.record:
         REPORT.parent.mkdir(parents=True, exist_ok=True)
         try:

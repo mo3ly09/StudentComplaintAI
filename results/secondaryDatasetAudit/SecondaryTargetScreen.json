@@ -1,0 +1,42 @@
+{
+  "PrimaryDevelopmentRows": 268,
+  "SecondaryNormalisedUniqueRows": 999,
+  "SimilarityMethod": "TF-IDF character 3–5 grams; cosine threshold; connected components; primary group links retained",
+  "SimilarityThreshold": 0.82,
+  "SecondaryHeuristicGroups": 990,
+  "SecondaryRowsInGroupsTouchingPrimaryDevelopment": 0,
+  "SecondaryGroupsTouchingPrimaryDevelopment": 0,
+  "SecondaryRowsInGroupsWithPrivacyCue": 0,
+  "SecondaryGroupsWithPrivacyCue": 0,
+  "Targets": [
+    {
+      "TargetCategory": "Assessment",
+      "CueMatchingRows": 77,
+      "CueMatchingGroups": 75,
+      "GroupsWithoutDetectedDevelopmentOverlapOrPrivacyCue": 75
+    },
+    {
+      "TargetCategory": "Registration",
+      "CueMatchingRows": 2,
+      "CueMatchingGroups": 2,
+      "GroupsWithoutDetectedDevelopmentOverlapOrPrivacyCue": 2
+    },
+    {
+      "TargetCategory": "Library",
+      "CueMatchingRows": 11,
+      "CueMatchingGroups": 11,
+      "GroupsWithoutDetectedDevelopmentOverlapOrPrivacyCue": 11
+    }
+  ],
+  "PublisherGenresUsedForScreening": false,
+  "DemographicsUsedAsFeatures": false,
+  "ComplaintTextsExported": false,
+  "IndependentTestAccessed": false,
+  "TrainingPerformed": false,
+  "EightCategoryLabelsEstablished": false,
+  "EligibleForTraining": false,
+  "Interpretation": "Target cue matches are not labels. Groups are heuristic, can over- or under-group near duplicates, and require manual checking. Privacy cue detection is incomplete; human privacy review is needed. Target-selected development candidates are not an independent or representative validation set. Counts do not establish performance.",
+  "ArchiveSHA256": "80ddfe411697786dea12d49861b8064a8d199e6fc708bd35b421d471d2291227",
+  "DataUseConfirmationMethod": "ResearcherSelfReported",
+  "DataUsePermissionsIndependentlyVerified": false
+}

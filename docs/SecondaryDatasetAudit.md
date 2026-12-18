@@ -17,17 +17,25 @@ Extract this ZIP into the existing StudentComplaintAI root. No prior files are r
 python -m unittest evaluation.VerifySecondaryDatasetAudit -v
 ```
 
-Expected: 6 tests, OK. Tests use invented data only. No archive or research data is included in this kit.
+Expected: 8 tests, OK. Tests use invented data only. No archive or research data is included in this kit.
 
 ## Run actual aggregate audit only after both confirmations
 
-Retain actual evidence of (1) institutional ethics scope confirmation or appropriate amendment and (2) dataset-owner reuse terms/permission, locally and outside Git. File presence is a procedural gate, not authentication; do not substitute invented documents. If either is unresolved, stop after the fictional tests.
+Retain actual evidence of (1) institutional ethics scope confirmation or appropriate amendment and (2) dataset-owner reuse terms/permission, locally and outside Git. File presence is a procedural gate, not authentication; do not substitute invented documents. If either is unresolved, stop after the fictional tests. The researcher has reported having the permissions, but the earlier example PDF paths were not present. If both permissions really have been obtained, the researcher may instead explicitly attest to both using the documented confirmation flags below. This is recorded as self-reported, not independently verified.
 
 After confirmation, adapt these paths to the actual archive and evidence files:
 
 ```powershell
 python -m evaluation.SecondaryDatasetAudit --archive "$HOME\Downloads\archive (3).zip" --scope-confirmation "C:\Path\To\ActualScopeConfirmation.pdf" --reuse-confirmation "C:\Path\To\ActualReusePermission.pdf" --record
 ```
+
+Alternatively, only if BOTH approvals really have been obtained, record explicit researcher attestations without inventing or supplying placeholder permission files:
+
+```powershell
+python -m evaluation.SecondaryDatasetAudit --archive "$HOME\Downloads\UniversityStudentsComplaintsKaggle.zip" --confirm-ethics-scope --confirm-reuse-permission --record
+```
+
+The report distinguishes self-reported confirmation from the presence of documentary evidence. Neither mode verifies permissions independently.
 
 The script reads the archive in memory without extracting it, ignores demographic values in the analysis, and reports aggregate counts, an archive checksum, and limitations only. No raw complaints, publisher genre strings, student demographics, or private approval references are printed. The report is `results/secondaryDatasetAudit/SecondaryDatasetAudit.json`. It refuses to replace an existing report.
 

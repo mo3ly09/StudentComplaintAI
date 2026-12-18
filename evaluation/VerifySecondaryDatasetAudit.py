@@ -76,6 +76,24 @@ class AuditTests(unittest.TestCase):
         with self.assertRaises(ValueError):
             assess(self.archive, self.archive, self.reuse)
 
+    def testExplicitResearcherConfirmations(self):
+        self.makeArchive([['Fictional category', 'Fictional issue', 20, 3, 1, 1, 'X', 'Example']])
+        result = assess(self.archive, confirmScope=True, confirmReuse=True)
+        self.assertEqual(result['DataUseConfirmationMethod'], 'ResearcherSelfReported')
+        self.assertTrue(result['ResearcherConfirmsEthicsScope'])
+        self.assertTrue(result['ResearcherConfirmsReusePermission'])
+        self.assertFalse(result['DataUseEvidenceFilesPresent'])
+        self.assertFalse(result['DataUsePermissionsIndependentlyVerified'])
+        self.assertFalse(result['TrainingPerformed'])
+
+    def testIncompleteOrMixedConfirmationStopsFirst(self):
+        with self.assertRaises(ValueError):
+            assess(self.archive, confirmScope=True)
+        with self.assertRaises(ValueError):
+            assess(self.archive, confirmReuse=True)
+        with self.assertRaises(ValueError):
+            assess(self.archive, self.scope, self.reuse, confirmScope=True, confirmReuse=True)
+
 
 if __name__ == '__main__':
     unittest.main()
