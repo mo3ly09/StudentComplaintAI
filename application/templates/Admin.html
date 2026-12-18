@@ -1,1 +1,34 @@
-{% extends 'Base.html' %}{% block content %}<h1>Administrator workspace</h1><section class="panel"><p>Signed in as {{ g.user.loginName }}. Administrator access is verified on the server.</p><p><a href="{{ url_for('staffHome') }}">View staff workspace</a></p><p>Account provisioning currently uses the local command-line utility. Browser administration is not implemented.</p></section>{% endblock %}
+{% extends 'Base.html' %}
+{% block title %}Administration | StudentComplaintAI{% endblock %}
+{% block content %}
+<div class="portal-heading">
+    <div><h1>Administrator workspace</h1><p class="muted">Signed in as {{ g.user.loginName }}</p></div>
+    <div class="admin-actions"><a href="{{ url_for('staffHome') }}">Staff workspace</a><a class="primary-link" href="{{ url_for('adminUsers') }}">Manage accounts</a></div>
+</div>
+<section class="metric-grid admin-metrics" aria-label="System overview">
+    {% for label,count in [('Total accounts',totalUsers),('Active accounts',activeUsers),('Disabled accounts',disabledUsers),('Total complaints',totalComplaints)] %}
+    <div class="metric-card"><span>{{ label }}</span><strong>{{ count }}</strong></div>
+    {% endfor %}
+</section>
+<section class="panel">
+    <div class="section-heading"><h2>Accounts by role</h2><a href="{{ url_for('adminNewAccount') }}">Create account</a></div>
+    <div class="table-wrap" tabindex="0" aria-label="Account counts">
+        <table><thead><tr><th scope="col">Role</th><th scope="col">Active</th><th scope="col">Disabled</th><th scope="col">Total</th></tr></thead>
+        <tbody>{% for item in roleCounts %}<tr>
+            <td><a href="{{ url_for('adminUsers',role=item.role) }}">{{ item.role|capitalize }}</a></td>
+            <td>{{ item.active }}</td><td>{{ item.disabled }}</td><td>{{ item.active + item.disabled }}</td>
+        </tr>{% endfor %}</tbody></table>
+    </div>
+</section>
+<section class="panel">
+    <div class="section-heading"><h2>Complaint workflow</h2><a href="{{ url_for('staffHome') }}">Open complaint queue</a></div>
+    <div class="status-overview">{% for item in statusCounts %}
+        <a class="status-filter" href="{{ url_for('staffHome',status=item.status) }}"><span>{{ item.status }}</span><strong>{{ item.total }}</strong></a>
+    {% endfor %}</div>
+</section>
+<section class="panel"><h2>Account administration</h2>
+    <p>Manage synthetic student, staff and administrator accounts. Disabling an account or setting a new password invalidates its existing sessions.</p>
+    <p class="muted">Account roles are fixed after creation. Account deletion is not supported. Complaints and their audit records are preserved.</p>
+    <a href="{{ url_for('adminUsers') }}">View all accounts →</a>
+</section>
+{% endblock %}

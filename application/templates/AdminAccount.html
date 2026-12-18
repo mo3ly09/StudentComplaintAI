@@ -1,0 +1,45 @@
+{% extends 'Base.html' %}
+{% block title %}Account details | StudentComplaintAI{% endblock %}
+{% block content %}
+<p class="back-link"><a href="{{ url_for('adminUsers') }}">← Manage accounts</a></p>
+<div class="portal-heading"><h1>Account details</h1><span class="status-pill{% if not account.active %} account-disabled{% endif %}">{{ 'Active' if account.active else 'Disabled' }}</span></div>
+<section class="panel">
+    <h2>{{ account.loginName }}</h2>
+    <dl class="confirmed-grid">
+        <div><dt>Role</dt><dd>{{ account.role|capitalize }}</dd></div>
+        <div><dt>Created (UTC)</dt><dd>{{ account.createdAt[:10] }} · {{ account.createdAt[11:16] }}</dd></div>
+        <div><dt>Open assignments</dt><dd>{{ account.openAssignments }}</dd></div>
+        <div><dt>Status</dt><dd>{{ 'Active' if account.active else 'Disabled' }}</dd></div>
+    </dl>
+    {% if ownAccount %}<p class="notice">This is your administrator account. To prevent lockout, you cannot disable it or reset your own password here. Use another administrator or the local demo provisioning utility.</p>{% endif %}
+</section>
+{% if not ownAccount %}
+<section class="panel submission-panel assignment-panel">
+    <h2>{{ 'Reset password' if account.active else 'Enable account' }}</h2>
+    <p class="muted">{{ 'The old password and any existing sessions will become invalid.' if account.active else 'Set a new password before this account can sign in again.' }}</p>
+    <form action="{{ url_for('adminPassword',userId=account.userId) }}" method="post">
+        <input type="hidden" name="csrf" value="{{ csrfToken() }}"><input type="hidden" name="revision" value="{{ revision }}">
+        <input type="hidden" name="action" value="{{ 'reset' if account.active else 'enable' }}">
+        <label for="newPassword">New password</label><input type="password" id="newPassword" name="newPassword" minlength="12" maxlength="128" autocomplete="new-password" required>
+        <label for="confirmPassword">Confirm password</label><input type="password" id="confirmPassword" name="confirmPassword" minlength="12" maxlength="128" autocomplete="new-password" required>
+        <p class="field-help">12–128 characters. Passwords are never displayed again.</p>
+        <div class="form-actions"><button>{{ 'Reset password' if account.active else 'Enable account' }}</button></div>
+    </form>
+</section>
+{% if account.active %}
+<section class="panel submission-panel">
+    <h2>Disable account</h2>
+    {% if account.openAssignments %}
+    <p class="notice">This account has {{ account.openAssignments }} open assignment(s). Complete or reopen those complaints before disabling it.</p>
+    {% else %}
+    <p>Disabling prevents sign-in and invalidates existing sessions. Complaint records and past activity are retained.</p>
+    <form action="{{ url_for('adminDisableAccount',userId=account.userId) }}" method="post">
+        <input type="hidden" name="csrf" value="{{ csrfToken() }}"><input type="hidden" name="revision" value="{{ revision }}">
+        <label class="review-ack"><input type="checkbox" name="acknowledged" value="yes" required><span>I confirm that this account should no longer have access.</span></label>
+        <div class="form-actions"><button class="disable-button">Disable account</button></div>
+    </form>
+    {% endif %}
+</section>
+{% endif %}
+{% endif %}
+{% endblock %}

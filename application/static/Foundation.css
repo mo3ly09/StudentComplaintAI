@@ -385,3 +385,12 @@ h3 { font-size: 1rem; margin: 0 0 .5rem; line-height: 1.35; }
 .update-form textarea { min-height: 110px; }
 .assignment-panel .assignment-grid > div { min-width: 0; }
 .assignment-panel .notice { margin-top: .85rem; }
+
+/* Administrator dashboard and account controls. */
+.admin-metrics { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+.admin-actions { display: flex; flex-wrap: wrap; gap: 1rem; align-items: center; }
+.admin-table { min-width: 680px; }
+.account-disabled { background: var(--danger-bg); color: var(--danger); border-color: var(--danger); }
+.disable-button { background: var(--danger-bg); color: var(--danger); border: 1px solid var(--danger); }
+.disable-button:hover { background: var(--danger); color: var(--canvas); }
+@media (max-width: 800px) { .admin-metrics { grid-template-columns: repeat(2, minmax(0, 1fr)); } }

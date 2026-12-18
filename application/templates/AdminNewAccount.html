@@ -1,0 +1,23 @@
+{% extends 'Base.html' %}
+{% block title %}Create account | StudentComplaintAI{% endblock %}
+{% block content %}
+<p class="back-link"><a href="{{ url_for('adminUsers') }}">← Manage accounts</a></p>
+<h1>Create account</h1>
+<section class="panel submission-panel assignment-panel">
+    <p class="notice">Use invented login names and passwords for this local demonstration. The role cannot be changed after creation; administrators have full account management access.</p>
+    <form method="post" action="{{ url_for('adminNewAccount') }}">
+        <input type="hidden" name="csrf" value="{{ csrfToken() }}">
+        <label for="loginName">Login name</label>
+        <input type="text" id="loginName" name="loginName" minlength="3" maxlength="50" pattern="[A-Za-z][A-Za-z0-9.\-]{2,49}" autocomplete="off" required>
+        <p class="field-help">3–50 characters, beginning with a letter. Letters, digits, dots and hyphens only.</p>
+        <label for="role">Account role</label>
+        <select id="role" name="role" required><option value="">Select role</option>{% for item in roles %}<option value="{{ item }}">{{ item|capitalize }}</option>{% endfor %}</select>
+        <label for="newPassword">Password</label>
+        <input type="password" id="newPassword" name="newPassword" minlength="12" maxlength="128" autocomplete="new-password" required>
+        <label for="confirmPassword">Confirm password</label>
+        <input type="password" id="confirmPassword" name="confirmPassword" minlength="12" maxlength="128" autocomplete="new-password" required>
+        <p class="field-help">12–128 characters. Passwords are never displayed again.</p>
+        <div class="form-actions"><button>Create active account</button><a href="{{ url_for('adminUsers') }}">Cancel</a></div>
+    </form>
+</section>
+{% endblock %}

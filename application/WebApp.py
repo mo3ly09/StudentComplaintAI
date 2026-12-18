@@ -3,6 +3,7 @@
 Authenticated students may submit and track their own complaints via the
 durable workflow. AI recommendations are stored for staff review but are
 not disclosed on student pages. Authorised staff can review, assign and manage the complaint lifecycle.
+Administrators can manage local synthetic accounts.
 No research inputs or held-out data are accessed by the HTTP application.
 """
 from collections import deque
@@ -21,7 +22,7 @@ from flask import (Flask, abort, g, redirect, render_template, request,
                    session, url_for)
 from werkzeug.security import check_password_hash, generate_password_hash
 
-from application import Database, ComplaintWorkflow, StaffReadService, StaffDecisionService, ComplaintLifecycleService
+from application import Database, ComplaintWorkflow, StaffReadService, StaffDecisionService, ComplaintLifecycleService, AdminService
 
 
 def createApp(databasePath=Database.DATABASE, secretKey=None, testing=False, inferenceService=None):
@@ -301,7 +302,78 @@ def createApp(databasePath=Database.DATABASE, secretKey=None, testing=False, inf
     @app.get('/admin')
     @roles('admin')
     def adminHome():
-        return render_template('Admin.html')
+        return adminRead('Admin.html', AdminService.dashboard)
+
+    def adminRead(template, operation, *args):
+        try:
+            data = operation(path, g.user['userId'], session.get('stamp'), key, *args)
+        except AdminService.AccessDenied:
+            abort(403)
+        except AdminService.NotFound:
+            abort(404)
+        except ValueError:
+            abort(400)
+        except (sqlite3.Error, RuntimeError):
+            return render_template('Error.html', message='Account information is temporarily unavailable.'), 503
+        return render_template(template, **data)
+
+    @app.get('/admin/users')
+    @roles('admin')
+    def adminUsers():
+        if (set(request.args) - {'role','state','q','page'}
+                or any(len(request.args.getlist(field)) != 1 for field in request.args)):
+            abort(400)
+        page = request.args.get('page','1')
+        if not 1 <= len(page) <= 6 or not page.isascii() or not page.isdecimal():
+            abort(400)
+        return adminRead('AdminUsers.html', AdminService.users, request.args.get('role','All'),
+                         request.args.get('state','All'),request.args.get('q',''),int(page))
+
+    @app.get('/admin/users/<int:userId>')
+    @roles('admin')
+    def adminAccount(userId):
+        return adminRead('AdminAccount.html', AdminService.account, userId)
+
+    def adminWrite(fields, operation, *args):
+        if (set(request.form) != fields or request.files
+                or any(len(request.form.getlist(field)) != 1 for field in fields)):
+            abort(400)
+        try:
+            result = operation(path,g.user['userId'],session.get('stamp'),key,*args)
+        except AdminService.AccessDenied:
+            abort(403)
+        except AdminService.NotFound:
+            abort(404)
+        except AdminService.Conflict as error:
+            return render_template('Error.html', message=str(error)), 409
+        except ValueError as error:
+            return render_template('Error.html', message=str(error)), 400
+        except (sqlite3.Error, RuntimeError):
+            return render_template('Error.html', message='The account change could not be confirmed. Return to administration and refresh the account.'), 503
+        return redirect(url_for('adminAccount',userId=result if result is not None else args[0]),code=303)
+
+    @app.route('/admin/users/new',methods=['GET','POST'])
+    @roles('admin')
+    def adminNewAccount():
+        if request.method == 'GET':
+            return render_template('AdminNewAccount.html',roles=AdminService.ROLES)
+        fields = {'csrf','loginName','role','newPassword','confirmPassword'}
+        return adminWrite(fields,AdminService.create,request.form.get('loginName'),request.form.get('role'),
+                          request.form.get('newPassword'),request.form.get('confirmPassword'))
+
+    @app.post('/admin/users/<int:userId>/disable')
+    @roles('admin')
+    def adminDisableAccount(userId):
+        if request.form.get('acknowledged') != 'yes':
+            abort(400)
+        return adminWrite({'csrf','revision','acknowledged'},AdminService.disable,userId,request.form.get('revision'))
+
+    @app.post('/admin/users/<int:userId>/password')
+    @roles('admin')
+    def adminPassword(userId):
+        return adminWrite({'csrf','revision','action','newPassword','confirmPassword'},AdminService.setPassword,
+                          userId,request.form.get('revision'),request.form.get('action'),
+                          request.form.get('newPassword'),request.form.get('confirmPassword'))
 
     @app.errorhandler(400)
     @app.errorhandler(403)

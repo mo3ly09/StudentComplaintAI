@@ -1,0 +1,31 @@
+{% extends 'Base.html' %}
+{% block title %}Manage accounts | StudentComplaintAI{% endblock %}
+{% block content %}
+<p class="back-link"><a href="{{ url_for('adminHome') }}">← Administrator workspace</a></p>
+<div class="portal-heading">
+    <h1>Manage accounts</h1><a class="primary-link" href="{{ url_for('adminNewAccount') }}">Create account</a>
+</div>
+<section class="panel">
+    <div class="section-heading"><h2>Account directory</h2><span class="muted">{{ matching }} matching {{ 'account' if matching == 1 else 'accounts' }}</span></div>
+    <form class="filter-form" method="get" action="{{ url_for('adminUsers') }}">
+        <div><label for="role">Role</label><select id="role" name="role"><option value="All">All roles</option>{% for item in roles %}<option value="{{ item }}"{% if role==item %} selected{% endif %}>{{ item|capitalize }}</option>{% endfor %}</select></div>
+        <div><label for="state">Account status</label><select id="state" name="state">{% for item in states %}<option value="{{ item }}"{% if state==item %} selected{% endif %}>{{ 'All statuses' if item=='All' else item }}</option>{% endfor %}</select></div>
+        <div><label for="q">Login name</label><input id="q" name="q" maxlength="100" value="{{ search }}" placeholder="Search accounts"></div>
+        <div class="filter-actions"><button>Apply filters</button><a href="{{ url_for('adminUsers') }}">Reset</a></div>
+    </form>
+    {% if accounts %}
+    <div class="table-wrap" tabindex="0" aria-label="Scrollable account directory"><table class="admin-table">
+        <thead><tr><th scope="col">Login name</th><th scope="col">Role</th><th scope="col">Status</th><th scope="col">Open assignments</th><th scope="col">Created (UTC)</th></tr></thead>
+        <tbody>{% for item in accounts %}<tr>
+            <td><a href="{{ url_for('adminAccount',userId=item.userId) }}">{{ item.loginName }}</a>{% if item.userId==g.user.userId %}<small class="cell-note">Your account</small>{% endif %}</td>
+            <td>{{ item.role|capitalize }}</td><td><span class="status-pill{% if not item.active %} account-disabled{% endif %}">{{ 'Active' if item.active else 'Disabled' }}</span></td>
+            <td>{{ item.openAssignments }}</td><td>{{ item.createdAt[:10] }} · {{ item.createdAt[11:16] }}</td>
+        </tr>{% endfor %}</tbody></table></div>
+    <nav class="pagination" aria-label="Account pages">
+        {% if page>1 %}<a href="{{ url_for('adminUsers',role=role,state=state,q=search,page=page-1) }}">← Previous</a>{% endif %}
+        <span>Page {{ page }} of {{ pages }}</span>
+        {% if page<pages %}<a href="{{ url_for('adminUsers',role=role,state=state,q=search,page=page+1) }}">Next →</a>{% endif %}
+    </nav>
+    {% else %}<p>No accounts match these filters.</p>{% endif %}
+</section>
+{% endblock %}
