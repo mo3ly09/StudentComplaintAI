@@ -1,0 +1,37 @@
+{% extends 'Base.html' %}
+{% block title %}Account audit history | StudentComplaintAI{% endblock %}
+{% block content %}
+<p class="back-link"><a href="{{ url_for('adminHome') }}">← Administrator workspace</a></p>
+<div class="portal-heading"><h1>Account audit history</h1><a class="primary-link" href="{{ url_for('adminUsers') }}">Manage accounts</a></div>
+<section class="panel">
+    <p class="notice">Successful account changes are recorded from the audit migration onwards. Earlier account activity is not reconstructed. Passwords and password hashes are never recorded here.</p>
+    <div class="section-heading"><h2>Recorded activity</h2><span class="muted">{{ matching }} matching {{ 'event' if matching==1 else 'events' }}</span></div>
+    {% set eventLabels={'Created':'Account created','Enabled':'Account enabled','Disabled':'Account disabled','PasswordReset':'Password reset','DisabledCredentialRotated':'Disabled credentials rotated'} %}
+    {% set sourceLabels={'WebAdministrator':'Administrator workspace','LocalProvisioning':'Local provisioning utility'} %}
+    <form class="filter-form" method="get" action="{{ url_for('adminAudit') }}">
+        <div><label for="event">Event</label><select id="event" name="event"><option value="All">All events</option>{% for item in eventOptions %}<option value="{{ item }}"{% if item==event %} selected{% endif %}>{{ eventLabels[item] }}</option>{% endfor %}</select></div>
+        <div><label for="source">Source</label><select id="source" name="source"><option value="All">All sources</option>{% for item in sourceOptions %}<option value="{{ item }}"{% if item==source %} selected{% endif %}>{{ sourceLabels[item] }}</option>{% endfor %}</select></div>
+        <div><label for="q">Account or administrator</label><input id="q" name="q" maxlength="100" value="{{ search }}" placeholder="Search login names"></div>
+        <div class="filter-actions"><button>Apply filters</button><a href="{{ url_for('adminAudit') }}">Reset</a></div>
+    </form>
+    {% if events %}
+    <div class="table-wrap" tabindex="0" aria-label="Scrollable account audit history">
+        <table class="account-audit-table">
+            <thead><tr><th scope="col">Recorded (UTC)</th><th scope="col">Event</th><th scope="col">Target account</th><th scope="col">Actor / source</th><th scope="col">Account status</th></tr></thead>
+            <tbody>{% for item in events %}<tr>
+                <td>{{ item.createdAt[:10] }} · {{ item.createdAt[11:19] }}<small class="cell-note">Event {{ item.accountEventId }}</small></td>
+                <td>{{ eventLabels[item.eventType] }}</td>
+                <td><a href="{{ url_for('adminAccount',userId=item.targetId) }}">{{ item.targetLoginName }}</a><small class="cell-note">{{ item.targetRole|capitalize }}</small></td>
+                <td>{{ item.actorLoginName or 'Local operator (identity not captured)' }}<small class="cell-note">{{ sourceLabels[item.source] }}</small></td>
+                <td>{% if item.oldActive is none %}New{% elif item.oldActive %}Active{% else %}Disabled{% endif %} → {{ 'Active' if item.newActive else 'Disabled' }}</td>
+            </tr>{% endfor %}</tbody>
+        </table>
+    </div>
+    <nav class="pagination" aria-label="Audit pages">
+        {% if page>1 %}<a href="{{ url_for('adminAudit',event=event,source=source,q=search,page=page-1) }}">← Previous</a>{% endif %}
+        <span>Page {{ page }} of {{ pages }}</span>
+        {% if page<pages %}<a href="{{ url_for('adminAudit',event=event,source=source,q=search,page=page+1) }}">Next →</a>{% endif %}
+    </nav>
+    {% else %}<p>No account events match these filters.</p>{% endif %}
+</section>
+{% endblock %}

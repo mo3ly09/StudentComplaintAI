@@ -329,6 +329,18 @@ def createApp(databasePath=Database.DATABASE, secretKey=None, testing=False, inf
         return adminRead('AdminUsers.html', AdminService.users, request.args.get('role','All'),
                          request.args.get('state','All'),request.args.get('q',''),int(page))
 
+    @app.get('/admin/audit')
+    @roles('admin')
+    def adminAudit():
+        if (set(request.args)-{'event','source','q','page'}
+                or any(len(request.args.getlist(field))!=1 for field in request.args)):
+            abort(400)
+        page=request.args.get('page','1')
+        if not 1<=len(page)<=6 or not page.isascii() or not page.isdecimal():
+            abort(400)
+        return adminRead('AdminAudit.html',AdminService.audit,request.args.get('event','All'),
+                         request.args.get('source','All'),request.args.get('q',''),int(page))
+
     @app.get('/admin/users/<int:userId>')
     @roles('admin')
     def adminAccount(userId):

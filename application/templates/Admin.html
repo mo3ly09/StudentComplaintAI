@@ -3,7 +3,7 @@
 {% block content %}
 <div class="portal-heading">
     <div><h1>Administrator workspace</h1><p class="muted">Signed in as {{ g.user.loginName }}</p></div>
-    <div class="admin-actions"><a href="{{ url_for('staffHome') }}">Staff workspace</a><a class="primary-link" href="{{ url_for('adminUsers') }}">Manage accounts</a></div>
+    <div class="admin-actions"><a href="{{ url_for('staffHome') }}">Staff workspace</a><a href="{{ url_for('adminAudit') }}">Account audit</a><a class="primary-link" href="{{ url_for('adminUsers') }}">Manage accounts</a></div>
 </div>
 <section class="metric-grid admin-metrics" aria-label="System overview">
     {% for label,count in [('Total accounts',totalUsers),('Active accounts',activeUsers),('Disabled accounts',disabledUsers),('Total complaints',totalComplaints)] %}
@@ -29,6 +29,6 @@
 <section class="panel"><h2>Account administration</h2>
     <p>Manage synthetic student, staff and administrator accounts. Disabling an account or setting a new password invalidates its existing sessions.</p>
     <p class="muted">Account roles are fixed after creation. Account deletion is not supported. Complaints and their audit records are preserved.</p>
-    <a href="{{ url_for('adminUsers') }}">View all accounts →</a>
+    <div class="admin-actions"><a href="{{ url_for('adminUsers') }}">View all accounts →</a><a href="{{ url_for('adminAudit') }}">View account audit history →</a></div>
 </section>
 {% endblock %}

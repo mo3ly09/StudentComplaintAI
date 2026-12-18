@@ -1,6 +1,6 @@
 """Provision existing synthetic accounts locally, without storing plaintext.
 
-No HTTP registration or privilege changes are enabled in this milestone.
+The separate browser administration interface is not part of this CLI.
 Only the four seeded identities may be enabled or disabled using this CLI.
 """
 import argparse
@@ -22,7 +22,7 @@ def provision(path, name, password=None, disable=False):
     with Database.closingConnection(path) as connection:
         Database.verifySchema(connection)
         with Database.transaction(connection):
-            row = connection.execute('SELECT userId,role FROM Users WHERE loginName=?', (name,)).fetchone()
+            row = connection.execute('SELECT userId,role,active FROM Users WHERE loginName=?', (name,)).fetchone()
             if not row or row['role'] != DEMO[name]:
                 raise RuntimeError('Expected synthetic fixture account not found')
             if disable:
@@ -30,6 +30,8 @@ def provision(path, name, password=None, disable=False):
                 connection.execute('UPDATE Users SET active=0,passwordHash=? WHERE userId=?', (Database.disabledPasswordHash(),row['userId']))
             else:
                 connection.execute('UPDATE Users SET active=1,passwordHash=? WHERE userId=?', (value,row['userId']))
+            event = ('Disabled' if row['active'] else 'DisabledCredentialRotated') if disable else ('PasswordReset' if row['active'] else 'Enabled')
+            Database.recordAccountEvent(connection,None,row['userId'],event,row['active'],'LocalProvisioning')
 
 
 def main():

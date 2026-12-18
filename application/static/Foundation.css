@@ -394,3 +394,7 @@ h3 { font-size: 1rem; margin: 0 0 .5rem; line-height: 1.35; }
 .disable-button { background: var(--danger-bg); color: var(--danger); border: 1px solid var(--danger); }
 .disable-button:hover { background: var(--danger); color: var(--canvas); }
 @media (max-width: 800px) { .admin-metrics { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+
+/* Account administration audit history. */
+.account-audit-table { min-width: 850px; }
+.account-audit-table td { font-size: .85rem; vertical-align: top; }

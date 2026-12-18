@@ -4,7 +4,7 @@
 <p class="back-link"><a href="{{ url_for('adminUsers') }}">← Manage accounts</a></p>
 <div class="portal-heading"><h1>Account details</h1><span class="status-pill{% if not account.active %} account-disabled{% endif %}">{{ 'Active' if account.active else 'Disabled' }}</span></div>
 <section class="panel">
-    <h2>{{ account.loginName }}</h2>
+    <div class="section-heading"><h2>{{ account.loginName }}</h2><a href="{{ url_for('adminAudit',q=account.loginName) }}">Search audit history</a></div>
     <dl class="confirmed-grid">
         <div><dt>Role</dt><dd>{{ account.role|capitalize }}</dd></div>
         <div><dt>Created (UTC)</dt><dd>{{ account.createdAt[:10] }} · {{ account.createdAt[11:16] }}</dd></div>

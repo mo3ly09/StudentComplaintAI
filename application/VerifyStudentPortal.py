@@ -372,7 +372,7 @@ def realHttpSmoke():
         after = db.inspectDatabase(path)
         delta = {table: after["TableCounts"][table] - before["TableCounts"][table] for table in db.TABLES}
         expected = {"Users": 0, "Categories": 0, "Departments": 0, "Complaints": 2, "ModelVersions": 3,
-                    "InferenceRuns": 6, "Suggestions": 10, "ComplaintEvents": 10, "ComplaintUpdates": 0}
+                    "InferenceRuns": 6, "Suggestions": 10, "ComplaintEvents": 10, "ComplaintUpdates": 0, "AccountEvents": 0}
         if delta != expected:
             raise RuntimeError("Synthetic HTTP persistence aggregate counts differ")
         return records, delta

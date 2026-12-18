@@ -53,7 +53,7 @@ class DatabaseTests(unittest.TestCase):
         self.connection.execute("UPDATE Complaints SET status='Assigned',confirmedCategoryId=1,confirmedSeverity='Medium',confirmedDepartmentId=1,assignedStaffId=3 WHERE complaintId=1")
 
     def testMigrationAndReferenceLabels(self):
-        self.assertEqual(db.verifySchema(self.connection),1)
+        self.assertEqual(db.verifySchema(self.connection),db.VERSION)
         self.assertEqual(self.connection.execute('SELECT count(*) FROM Categories').fetchone()[0],5)
         self.assertEqual(self.connection.execute('SELECT count(*) FROM Departments WHERE modelSupported=1').fetchone()[0],10)
         db.initialise(self.path)
@@ -224,7 +224,8 @@ def main():
     if snapshot != after:
         raise RuntimeError('Persistent database aggregate snapshot changed during tests')
     report = dict(Experiment='DatabaseFoundationVerification', PythonVersion=sys.version.split()[0],
-        SchemaSHA256=hashlib.sha256(db.SCHEMA.read_bytes()).hexdigest(), PersistentDatabase=snapshot,
+        SchemaSHA256=hashlib.sha256(db.SCHEMA.read_bytes()).hexdigest(),
+        AccountAuditMigrationSHA256=hashlib.sha256(db.AUDIT_MIGRATION.read_bytes()).hexdigest(), PersistentDatabase=snapshot,
         PersistentDatabaseReadOnly=True, TestsExecuted=result.testsRun, TestsPassed=result.testsRun,
         TestNames=names, Failures=0, Errors=0, GitDatabaseAndSidecarsIgnored=True,
         ResearchDataAccessed=False, ModelInferencePerformed=False, SyntheticTestsOnly=True,

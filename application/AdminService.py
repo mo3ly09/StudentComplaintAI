@@ -15,6 +15,8 @@ ROLES = ('student', 'staff', 'admin')
 STATES = ('All', 'Active', 'Disabled')
 STATUSES = ('Submitted', 'Pending Review', 'Assigned', 'In Progress', 'Resolved', 'Closed')
 PAGE_SIZE = 20
+AUDIT_EVENTS = ('Created','Enabled','Disabled','PasswordReset','DisabledCredentialRotated')
+AUDIT_SOURCES = ('WebAdministrator','LocalProvisioning')
 SELECT_USER = """SELECT u.userId,u.loginName,u.role,u.active,u.createdAt,
     (SELECT count(*) FROM Complaints c WHERE c.assignedStaffId=u.userId
      AND c.status IN ('Assigned','In Progress','Resolved')) AS openAssignments
@@ -142,8 +144,10 @@ def create(path, actorId, stamp, key, loginName, role, password, confirmation):
         if connection.execute('SELECT 1 FROM Users WHERE loginName=?',(loginName,)).fetchone():
             raise Conflict('That login name is already in use.')
         value = passwordHash(password,confirmation)
-        return connection.execute('INSERT INTO Users(loginName,role,passwordHash,active) VALUES (?,?,?,1)',
+        userId = connection.execute('INSERT INTO Users(loginName,role,passwordHash,active) VALUES (?,?,?,1)',
                                   (loginName,role,value)).lastrowid
+        db.recordAccountEvent(connection,actorId,userId,'Created',None,'WebAdministrator')
+        return userId
 
 
 def disable(path, actorId, stamp, key, userId, supplied):
@@ -161,6 +165,7 @@ def disable(path, actorId, stamp, key, userId, supplied):
             raise Conflict('This account has complaints awaiting completion. Finish or reopen those complaints before disabling it.')
         connection.execute('UPDATE Users SET active=0,passwordHash=? WHERE userId=?',
                            (db.disabledPasswordHash(),userId))
+        db.recordAccountEvent(connection,actorId,userId,'Disabled',row['active'],'WebAdministrator')
 
 
 def setPassword(path, actorId, stamp, key, userId, supplied, action, password, confirmation):
@@ -176,3 +181,38 @@ def setPassword(path, actorId, stamp, key, userId, supplied, action, password, c
             raise Conflict('Account state does not permit this action.')
         value = passwordHash(password,confirmation)
         connection.execute('UPDATE Users SET active=1,passwordHash=? WHERE userId=?',(value,userId))
+        db.recordAccountEvent(connection,actorId,userId,'PasswordReset' if action=='reset' else 'Enabled',row['active'],'WebAdministrator')
+
+
+def audit(path, actorId, stamp, key, event='All', source='All', search='', page=1):
+    """Read a bounded, filtered page of account history; do not access hashes."""
+    if (event not in ('All',*AUDIT_EVENTS) or source not in ('All',*AUDIT_SOURCES)
+            or not isinstance(search,str) or len(search)>100
+            or any(ord(c)<32 or ord(c)==127 for c in search)
+            or type(page) is not int or not 1<=page<=999999):
+        raise ValueError('Invalid audit filters')
+    search=search.strip()
+    where=' WHERE 1=1'
+    values=[]
+    if event!='All':
+        where+=' AND eventType=?'
+        values.append(event)
+    if source!='All':
+        where+=' AND source=?'
+        values.append(source)
+    if search:
+        where+=" AND (instr(lower(targetLoginName),lower(?))>0 OR instr(lower(coalesce(actorLoginName,'')),lower(?))>0)"
+        values.extend((search,search))
+    with db.closingConnection(path,readOnly=True) as connection:
+        connection.execute('BEGIN')
+        requireAdmin(connection,actorId,stamp,key)
+        total=connection.execute('SELECT count(*) FROM AccountEvents'+where,values).fetchone()[0]
+        pages=max(1,(total+PAGE_SIZE-1)//PAGE_SIZE)
+        if page>pages:
+            raise ValueError('Page exceeds available results')
+        events=connection.execute("""SELECT accountEventId,actorLoginName,targetId,targetLoginName,targetRole,
+            eventType,source,oldActive,newActive,createdAt FROM AccountEvents"""+where+
+            ' ORDER BY accountEventId DESC LIMIT ? OFFSET ?',[*values,PAGE_SIZE,(page-1)*PAGE_SIZE]).fetchall()
+        connection.commit()
+    return dict(events=events,matching=total,page=page,pages=pages,event=event,source=source,search=search,
+                eventOptions=AUDIT_EVENTS,sourceOptions=AUDIT_SOURCES)

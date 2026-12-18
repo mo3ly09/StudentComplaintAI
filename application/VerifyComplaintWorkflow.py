@@ -394,7 +394,7 @@ def realModelSmoke():
                 raise RuntimeError("Synthetic repeat processing differs")
         finalState = db.inspectDatabase(path)
         expected = {"Users": 5, "Categories": 5, "Departments": 10, "Complaints": 2, "ModelVersions": 3,
-                    "InferenceRuns": 6, "Suggestions": 10, "ComplaintEvents": 10, "ComplaintUpdates": 0}
+                    "InferenceRuns": 6, "Suggestions": 10, "ComplaintEvents": 10, "ComplaintUpdates": 0, "AccountEvents": 0}
         if finalState["TableCounts"] != expected:
             raise RuntimeError("Synthetic integration table counts differ")
         return checked, finalState

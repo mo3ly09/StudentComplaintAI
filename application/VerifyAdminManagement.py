@@ -334,10 +334,12 @@ class AdminTests(unittest.TestCase):
 
     def testComplaintsAndAuditRemainUnchanged(self):
         self.login()
-        before={table:self.rows('SELECT * FROM '+table) for table in db.TABLES if table!='Users'}
+        before={table:self.rows('SELECT * FROM '+table) for table in db.TABLES if table not in ('Users','AccountEvents')}
+        auditBefore=len(self.rows('SELECT * FROM AccountEvents'))
         self.createAccount()
         self.assertEqual(self.action(1,'disable').status_code,303)
         self.assertEqual(self.action(1,'enable').status_code,303)
+        self.assertEqual(len(self.rows('SELECT * FROM AccountEvents')),auditBefore+3)
         self.assertEqual(before,{table:self.rows('SELECT * FROM '+table) for table in before})
         self.assertEqual(db.inspectDatabase(self.path)['ForeignKeyViolations'],0)
         self.assertEqual(self.stub.calls,[])
@@ -374,8 +376,8 @@ def main():
                  SchemaSHA256=reg.checksum(db.SCHEMA),**result,TotalTestsPassed=total,
                  PersistentDatabaseReadOnly=True,PersistentAggregateStateUnchanged=True,
                  SyntheticTestsOnly=True,ModelInferencePerformed=False,ResearchDataAccessed=False,
-                 IndependentTestAccessed=False,TrainingPerformed=False,AccountAuditImplemented=False,
-                 Limitations='Local synthetic service and Flask HTTP tests only; no production deployment, browser rendering, separate account-action audit, or real AI inference.')
+                 IndependentTestAccessed=False,TrainingPerformed=False,AccountAuditImplemented=True,AccountAuditMigrationSHA256=reg.checksum(db.AUDIT_MIGRATION),
+                 Limitations='Local synthetic service and Flask HTTP tests only; no production deployment, browser rendering, independent account-audit verification, or real AI inference.')
     OUTPUT.parent.mkdir(parents=True,exist_ok=True)
     OUTPUT.write_text(json.dumps(summary,indent=4,allow_nan=False)+'\n',encoding='utf-8')
     print(json.dumps(summary,indent=4,allow_nan=False))
