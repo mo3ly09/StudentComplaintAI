@@ -1,0 +1,75 @@
+{
+  "AnnotationMethodSelfReported": "human-assisted",
+  "TotalReviewRecords": 268,
+  "DecisionsSaved": 268,
+  "UnreviewedRecords": 0,
+  "UncertainRecords": 10,
+  "ExcludedOutOfScopeRecords": 0,
+  "CandidateLabelledRecords": 258,
+  "CategoryCoverage": [
+    {
+      "Category": "Academic",
+      "ReviewedRecords": 21,
+      "DistinctGroups": 9,
+      "MeetsScreeningMinimum": true
+    },
+    {
+      "Category": "Assessment",
+      "ReviewedRecords": 8,
+      "DistinctGroups": 2,
+      "MeetsScreeningMinimum": false
+    },
+    {
+      "Category": "Registration",
+      "ReviewedRecords": 0,
+      "DistinctGroups": 0,
+      "MeetsScreeningMinimum": false
+    },
+    {
+      "Category": "Fees",
+      "ReviewedRecords": 23,
+      "DistinctGroups": 17,
+      "MeetsScreeningMinimum": true
+    },
+    {
+      "Category": "Facilities",
+      "ReviewedRecords": 113,
+      "DistinctGroups": 78,
+      "MeetsScreeningMinimum": true
+    },
+    {
+      "Category": "IT",
+      "ReviewedRecords": 63,
+      "DistinctGroups": 31,
+      "MeetsScreeningMinimum": true
+    },
+    {
+      "Category": "Library",
+      "ReviewedRecords": 4,
+      "DistinctGroups": 1,
+      "MeetsScreeningMinimum": false
+    },
+    {
+      "Category": "Student Services",
+      "ReviewedRecords": 26,
+      "DistinctGroups": 11,
+      "MeetsScreeningMinimum": true
+    }
+  ],
+  "GroupsWithMultipleNewLabels": 0,
+  "MinimumDistinctGroupsPerCategory": 5,
+  "AllRecordsReviewedWithoutUnresolvedLabels": false,
+  "AllCategoriesMeetScreeningMinimum": false,
+  "ThreeFoldDevelopmentCoverageFeasible": null,
+  "FoldCoverage": [],
+  "EligibleForDevelopmentExperiment": false,
+  "GoldLabelsIndependentlyVerified": false,
+  "IndependentTestAccessed": false,
+  "TrainingPerformed": false,
+  "ExternalDataUsed": false,
+  "LocalPhraseDraftAssistantAvailable": true,
+  "LocalPhraseDraftAssistantVersion": "LocalPhraseRules1",
+  "PerRecordAssistanceProvenanceRecorded": false,
+  "Interpretation": "Provisional human-reviewed labels, not independently established ground truth. Passing this screen does not establish predictive accuracy or sufficient sample size.",
+  "SourceUnchanged": true
+}

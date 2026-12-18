@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="en">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Eight-category annotation review</title><link rel="stylesheet" href="{{ url_for('static',filename='EightCategoryReview.css') }}">{% if assistance %}<script defer src="{{ url_for('static',filename='EightCategorySuggestions.js') }}"></script>{% endif %}</head>
+<body>
+<header><strong>StudentComplaintAI</strong><span>Private development annotation</span></header>
+<main>
+    <h1>Eight-category review</h1>
+    <p class="notice">Local research data only. Do not share complaint text, screenshots of records, or review files. Choose the primary issue from the text alone. Do not infer a category from a department. Leave uncertain cases for review.</p>
+    <section class="metrics" aria-label="Saved review progress">
+        <div><span>Saved decisions</span><strong>{{ summary.DecisionsSaved }} / {{ summary.TotalReviewRecords }}</strong></div>
+        <div><span>Unreviewed</span><strong>{{ summary.UnreviewedRecords }}</strong></div>
+        <div><span>Uncertain</span><strong>{{ summary.UncertainRecords }}</strong></div>
+        <div><span>Candidate labels</span><strong>{{ summary.CandidateLabelledRecords }}</strong></div>
+    </section>
+    {% if assistance %}
+    <p class="assistance-notice"><strong>Local annotation assistance is on.</strong> Suggestions are based on text-only phrase rules and may be wrong. Read every complaint, then choose “Use · High” or “Use · Medium” only if you agree and that is your own confidence. Otherwise choose the correct category manually. Nothing is saved until you save the page.</p>
+    {% endif %}
+    <details class="guide"><summary>Category definitions and fictional examples</summary>
+        <dl>{% for name,definition,example in guide %}<dt>{{ name }}</dt><dd>{{ definition }} <em>{{ example }}</em></dd>{% endfor %}</dl>
+        <p><strong>Unclear:</strong> no clear primary issue, several equally plausible labels or insufficient text. <strong>Out of scope:</strong> no category fits. Explain these decisions or any low-confidence label.</p>
+    </details>
+    <div class="page-heading"><h2>Review page {{ page }} of {{ pages }}</h2><form method="get" action="{{ url_for('home') }}"><label for="jump">Go to page</label><input id="jump" name="page" type="number" min="1" max="{{ pages }}" value="{{ page }}" required><button>Go</button></form></div>
+    {% if error %}<p class="error" role="alert">{{ error }}</p>{% endif %}
+    <form method="post" action="{{ url_for('save') }}">
+        <input type="hidden" name="csrf" value="{{ csrf }}">
+        <input type="hidden" name="revision" value="{{ revision }}">
+        <input type="hidden" name="page" value="{{ page }}">
+        {% for row in rows %}
+        <fieldset>
+            <legend>{{ row.id }}</legend>
+            <p class="complaint">{{ row.text }}</p>
+            {% if row.suggestion %}
+            <div class="suggestion">
+                <div>
+                    {% if row.suggestion.label %}
+                    <strong>Suggested: {{ row.suggestion.label }}</strong>
+                    {% else %}
+                    <strong>No automatic recommendation</strong>
+                    {% endif %}
+                    <span>{{ row.suggestion.message }}{% if row.suggestion.signals %} Cues: {{ row.suggestion.signals|join(', ') }}.{% endif %}{% if row.suggestion.alternatives %} Also consider: {{ row.suggestion.alternatives|join(', ') }}.{% endif %}</span>
+                </div>
+                {% if row.suggestion.label %}
+                <div class="quick-actions">
+                    <button class="quick-confirm" type="button" data-row="{{ row.id }}" data-category="{{ row.suggestion.label }}" data-confidence="High">Use · High</button>
+                    <button class="quick-confirm" type="button" data-row="{{ row.id }}" data-category="{{ row.suggestion.label }}" data-confidence="Medium">Use · Medium</button>
+                </div>
+                {% endif %}
+            </div>
+            {% elif assistance and row.saved %}<p class="muted">Previously saved decision. Edit only if correction is needed.</p>{% endif %}
+            <div class="fields">
+                <div><label for="label{{ row.id }}">Review category</label>
+                    <select name="label{{ row.id }}" id="label{{ row.id }}"><option value="">Not reviewed</option>
+                    {% for label in labels %}<option value="{{ label }}"{% if row.decision.label==label %} selected{% endif %}>{{ label }}</option>{% endfor %}
+                    </select></div>
+                <div><label for="confidence{{ row.id }}">Reviewer confidence</label>
+                    <select name="confidence{{ row.id }}" id="confidence{{ row.id }}"><option value="">Select confidence</option>
+                    {% for item in confidence %}<option{% if row.decision.confidence==item %} selected{% endif %}>{{ item }}</option>{% endfor %}
+                    </select></div>
+                <div><label for="note{{ row.id }}">Decision note</label>
+                    <textarea rows="2" maxlength="300" name="note{{ row.id }}" id="note{{ row.id }}" placeholder="Required if unclear, out of scope or low confidence">{{ row.decision.note or '' }}</textarea></div>
+            </div>
+        </fieldset>
+        {% endfor %}
+        <div class="actions">
+            {% if page>1 %}<a href="{{ url_for('home',page=page-1) }}">← Previous (unsaved edits lost)</a>{% endif %}
+            <button name="action" value="save">Save this page</button>
+            {% if page<pages %}<button name="action" value="next">Save and continue →</button>{% endif %}
+        </div>
+    </form>
+    <p class="muted">Saved decisions are stored only in the private local review directory. Save a page before jumping to another page.</p>
+</main>
+</body>
+</html>

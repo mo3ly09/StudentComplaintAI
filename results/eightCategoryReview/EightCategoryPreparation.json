@@ -1,0 +1,24 @@
+{
+  "OriginalDevelopmentRecords": 273,
+  "UniqueReviewRecords": 268,
+  "DistinctComplaintGroups": 153,
+  "RepeatedTextsRemoved": 5,
+  "RequiredCategories": [
+    "Academic",
+    "Assessment",
+    "Registration",
+    "Fees",
+    "Facilities",
+    "IT",
+    "Library",
+    "Student Services"
+  ],
+  "DevelopmentPoolSHA256": "c5045648cbd3d19bc563d7b28312e67779d67c0d4e49bfebef9f25335f0629f7",
+  "BlindedReviewPrepared": true,
+  "AnnotationMethodSelfReported": "human",
+  "LabelsCreated": 0,
+  "OriginalSourceUnchanged": true,
+  "IndependentTestAccessed": false,
+  "ExternalDataUsed": false,
+  "TrainingPerformed": false
+}
