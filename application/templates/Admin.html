@@ -3,7 +3,7 @@
 {% block content %}
 <div class="portal-heading">
     <div><h1>Administrator workspace</h1><p class="muted">Signed in as {{ g.user.loginName }}</p></div>
-    <div class="admin-actions"><a href="{{ url_for('staffHome') }}">Staff workspace</a><a href="{{ url_for('adminAudit') }}">Account audit</a><a class="primary-link" href="{{ url_for('adminUsers') }}">Manage accounts</a></div>
+    <div class="admin-actions"><a href="{{ url_for('staffHome') }}">Staff workspace</a><a href="{{ url_for('staffAnalytics') }}">Recurring issues</a><a href="{{ url_for('adminAudit') }}">Account audit</a><a class="primary-link" href="{{ url_for('adminUsers') }}">Manage accounts</a></div>
 </div>
 <section class="metric-grid admin-metrics" aria-label="System overview">
     {% for label,count in [('Total accounts',totalUsers),('Active accounts',activeUsers),('Disabled accounts',disabledUsers),('Total complaints',totalComplaints)] %}

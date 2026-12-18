@@ -23,7 +23,7 @@ from flask import (Flask, abort, g, jsonify, redirect, render_template, request,
                    session, url_for)
 from werkzeug.security import check_password_hash, generate_password_hash
 
-from application import Database, ComplaintWorkflow, StaffReadService, StaffDecisionService, ComplaintLifecycleService, AdminService
+from application import Database, ComplaintWorkflow, StaffReadService, StaffDecisionService, ComplaintLifecycleService, AdminService, RecurringAnalyticsService
 
 
 def createApp(databasePath=Database.DATABASE, secretKey=None, testing=False, inferenceService=None):
@@ -309,6 +309,21 @@ def createApp(databasePath=Database.DATABASE, secretKey=None, testing=False, inf
         except StaffReadService.StaffAccessDenied:
             abort(403)
         return render_template('Staff.html', **dashboard)
+
+    @app.get('/staff/analytics')
+    @roles('staff','admin')
+    def staffAnalytics():
+        if (set(request.args) - {'weeks'}
+                or any(len(request.args.getlist(key)) != 1 for key in request.args)):
+            abort(400)
+        period = request.args.get('weeks', str(RecurringAnalyticsService.DEFAULT_WEEKS))
+        if period not in {str(weeks) for weeks in RecurringAnalyticsService.WEEK_OPTIONS}:
+            abort(400)
+        try:
+            analytics = RecurringAnalyticsService.readAnalytics(path, g.user['userId'], int(period))
+        except StaffReadService.StaffAccessDenied:
+            abort(403)
+        return render_template('RecurringAnalytics.html', **analytics)
 
     @app.get('/staff/complaints/<reference>')
     @roles('staff','admin')

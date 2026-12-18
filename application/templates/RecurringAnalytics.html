@@ -1,0 +1,62 @@
+{% extends 'Base.html' %}
+{% block title %}Recurring issues | StudentComplaintAI{% endblock %}
+{% block content %}
+<p class="back-link"><a href="{{ url_for('adminHome' if g.user.role == 'admin' else 'staffHome') }}">← {{ 'Administrator workspace' if g.user.role == 'admin' else 'Staff workspace' }}</a></p>
+<div class="portal-heading">
+    <div><h1>Recurring issues</h1><p class="muted">Complaints submitted {{ start }} to {{ end }} (UTC)</p></div>
+    <a href="{{ url_for('staffHome') }}">Complaint queue →</a>
+</div>
+<form class="analytics-filter" action="{{ url_for('staffAnalytics') }}" method="get">
+    <div><label for="weeks">Reporting period</label><select name="weeks" id="weeks">
+        {% for option in weekOptions %}<option value="{{ option }}"{% if weeks == option %} selected{% endif %}>{{ option }} calendar weeks</option>{% endfor %}
+    </select></div>
+    <div class="filter-actions"><button type="submit">Apply period</button></div>
+</form>
+<section class="metric-grid admin-metrics" aria-label="Selected period totals">
+    {% for label, count in [('Submissions', summary.total), ('Confirmed assessments', summary.confirmed), ('Not confirmed', summary.unconfirmed), ('Recurring patterns', summary.recurringPatterns)] %}
+    <div class="metric-card"><span>{{ label }}</span><strong>{{ count }}</strong></div>
+    {% endfor %}
+</section>
+<section class="panel">
+    <h2>Recurring category and department patterns</h2>
+    <p class="field-help">Two or more complaints with the same staff-confirmed category and department in the selected period. Reopened complaints without current confirmation and AI suggestions are excluded. Groupings indicate possible common issues, not necessarily the same incident.</p>
+    {% if recurring %}
+    <div class="table-wrap" tabindex="0" aria-label="Recurring category and department patterns">
+        <table class="analytics-patterns">
+            <thead><tr><th scope="col">Category</th><th scope="col">Department</th><th scope="col">Complaints</th><th scope="col">Weeks reported</th><th scope="col">Outstanding</th><th scope="col">Latest submission</th></tr></thead>
+            <tbody>{% for row in recurring %}<tr>
+                <td>{{ row.category }}</td><td>{{ row.department }}</td>
+                <td class="analytics-number">{{ row.total }}</td><td>{{ row.weeks }}</td>
+                <td>{{ row.outstanding }}</td><td>{{ row.latest }}</td>
+            </tr>{% endfor %}</tbody>
+        </table>
+    </div>
+    {% else %}<p class="notice">No recurring confirmed category and department patterns in this period.</p>{% endif %}
+</section>
+<section class="panel">
+    <h2>Weekly submission trend</h2>
+    <p class="field-help">Calendar weeks start on Monday. Confirmation reflects current assessment, not the week in which it was made. The latest week may be incomplete.</p>
+    <div class="table-wrap" tabindex="0" aria-label="Weekly submission trend">
+        <table class="analytics-trend">
+            <thead><tr><th scope="col">Week (UTC)</th><th scope="col">Submission volume</th><th scope="col">Confirmed</th><th scope="col">Not confirmed</th></tr></thead>
+            <tbody>{% for row in weekly %}<tr>
+                <th scope="row">{{ row.start }}<small class="cell-note">to {{ row.end }}{% if row.partial %} · partial{% endif %}</small></th>
+                <td class="analytics-volume"><meter min="0" max="{{ peak }}" value="{{ row.total }}" aria-label="Submissions for week starting {{ row.start }}: {{ row.total }}">{{ row.total }}</meter><strong>{{ row.total }}</strong></td>
+                <td>{{ row.confirmed }}</td><td>{{ row.unconfirmed }}</td>
+            </tr>{% endfor %}</tbody>
+        </table>
+    </div>
+</section>
+<section class="panel">
+    <h2>Confirmed assessment breakdown</h2>
+    <p class="field-help">Repeated categories or departments (two or more submissions) are marked. Resolved and closed complaints remain in the totals; outstanding means neither resolved nor closed.</p>
+    <div class="analytics-breakdown">
+        {% for heading, rows in [('Categories', categories), ('Departments', departments)] %}
+        <div><h3>{{ heading }}</h3>
+        {% if rows %}<dl class="count-list">{% for row in rows %}<div><dt>{{ row.label }}{% if row.repeated %} <small class="repeat-label">Repeated</small>{% endif %}</dt><dd>{{ row.total }}</dd></div>{% endfor %}</dl>
+        {% else %}<p class="muted">No confirmed assessments in this period.</p>{% endif %}
+        </div>
+        {% endfor %}
+    </div>
+</section>
+{% endblock %}

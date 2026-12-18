@@ -398,3 +398,27 @@ h3 { font-size: 1rem; margin: 0 0 .5rem; line-height: 1.35; }
 /* Account administration audit history. */
 .account-audit-table { min-width: 850px; }
 .account-audit-table td { font-size: .85rem; vertical-align: top; }
+
+/* Read-only recurring complaint analytics: accessible native chart markers. */
+.analytics-filter { display: flex; align-items: end; gap: 1rem; flex-wrap: wrap; margin: 0 0 1.5rem; }
+.analytics-filter > div:first-child { flex: 0 1 280px; min-width: 190px; }
+.analytics-filter label { margin-top: 0; }
+.analytics-patterns { min-width: 670px; }
+.analytics-trend { min-width: 610px; }
+.analytics-trend th[scope=row] { color: var(--ink); background: none; font-size: .87rem; font-weight: 600; white-space: nowrap; vertical-align: middle; }
+.analytics-trend .cell-note { margin-top: .12rem; font-weight: 400; }
+.analytics-volume { min-width: 150px; }
+.analytics-volume meter { width: calc(100% - 2.6rem); max-width: 220px; height: 1rem; vertical-align: middle; margin-right: .5rem; accent-color: var(--accent); }
+.analytics-volume meter::-webkit-meter-bar { background: var(--canvas); border: 1px solid var(--border); border-radius: 4px; box-shadow: none; }
+.analytics-volume meter::-webkit-meter-optimum-value { background: var(--accent); border-radius: 3px; }
+.analytics-volume meter::-moz-meter-bar { background: var(--accent); }
+.analytics-volume strong, .analytics-number { color: var(--accent); font-variant-numeric: tabular-nums; font-weight: 650; }
+.analytics-breakdown { display: grid; grid-template-columns: repeat(2, minmax(0,1fr)); gap: 1rem; }
+.analytics-breakdown > div { padding: 1rem; background: var(--canvas); border: 1px solid var(--border); border-radius: 10px; }
+.repeat-label { color: var(--accent-hover); font-size: .72rem; margin-left: .4rem; }
+@media (max-width: 600px) {
+    .analytics-filter { align-items: stretch; flex-direction: column; gap: .5rem; }
+    .analytics-filter > div:first-child { flex-basis: auto; min-width: 0; }
+    .analytics-filter .filter-actions button { width: 100%; }
+    .analytics-breakdown { grid-template-columns: 1fr; }
+}
