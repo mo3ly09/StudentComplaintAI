@@ -340,8 +340,11 @@ def createApp(databasePath=Database.DATABASE, secretKey=None, testing=False, inf
     @roles('staff','admin')
     def staffAssign(reference):
         fields = {'csrf','revision','categoryId','severity','departmentId','assigneeId','reason','acknowledged'}
-        if (set(request.form) != fields or request.files
-                or any(len(request.form.getlist(field)) != 1 for field in fields)):
+        # Allow legacy forms without the optional field; still reject duplicates
+        # and every unrecognised field, including client-provided provenance.
+        supplied = set(request.form)
+        if (not fields <= supplied <= fields | {'detailedCategory'} or request.files
+                or any(len(request.form.getlist(field)) != 1 for field in supplied)):
             abort(400)
         def selectedId(field):
             value = request.form[field]
@@ -352,7 +355,7 @@ def createApp(databasePath=Database.DATABASE, secretKey=None, testing=False, inf
             StaffDecisionService.assign(path, g.user['userId'], reference,
                 request.form['revision'], selectedId('categoryId'), request.form['severity'],
                 selectedId('departmentId'), selectedId('assigneeId'), request.form['reason'],
-                request.form['acknowledged'] == 'yes')
+                request.form['acknowledged'] == 'yes', request.form.get('detailedCategory'))
         except StaffReadService.StaffAccessDenied:
             abort(403)
         except StaffDecisionService.ComplaintNotFound:

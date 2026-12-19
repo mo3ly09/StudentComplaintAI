@@ -9,7 +9,7 @@ import hashlib
 import json
 
 from application import Database as db
-from application import ModelRegistry as reg
+from application import ModelRegistry as reg, DetailedCategory as detail
 
 STATUSES = ("Submitted", "Pending Review", "Assigned", "In Progress", "Resolved", "Closed")
 ATTENTION = ("All", "Flagged", "Failed", "Incomplete", "Truncated")
@@ -50,6 +50,7 @@ RunOverview AS (
 ), Overview AS (
     SELECT c.complaintId,c.reference,c.status,c.createdAt,
            cat.name AS confirmedCategory,c.confirmedSeverity,
+           """ + detail.CURRENT_EVENT_SQL + """ AS detailedCategory,
            dep.name AS confirmedDepartment,
            COALESCE(r.recordedTasks,0) AS recordedTasks,
            COALESCE(r.flaggedTasks,0) AS flaggedTasks,
@@ -122,6 +123,14 @@ def readDashboard(databasePath, actorId, status="All", attention="All", search="
                 createdAt, complaintId
             LIMIT ? OFFSET ?""", (*values, PAGE_SIZE, (page - 1) * PAGE_SIZE))]
 
+        for item in queue:
+            if item["detailedCategory"] not in detail.CATEGORIES:
+                item["detailedCategory"] = None
+        detailTotals = {row["detailedCategory"]: row["total"] for row in connection.execute(
+            OVERVIEW + "SELECT detailedCategory,COUNT(*) AS total FROM Overview GROUP BY detailedCategory")}
+        detailedCategoryCounts = [{"label": name, "total": detailTotals.get(name, 0)} for name in detail.CATEGORIES]
+        unconfirmedDetailCount = summary["totalComplaints"] - sum(row["total"] for row in detailedCategoryCounts)
+
         severities = {row["confirmedSeverity"]: row["total"] for row in connection.execute("""
             SELECT confirmedSeverity,COUNT(*) AS total FROM Complaints
             WHERE confirmedSeverity IS NOT NULL GROUP BY confirmedSeverity""")}
@@ -138,7 +147,8 @@ def readDashboard(databasePath, actorId, status="All", attention="All", search="
     return dict(summary=summary,statusCounts=statusCounts,queue=queue,matching=matching,
                 page=page,pages=pages,pageSize=PAGE_SIZE,status=status,attention=attention,search=search,
                 statuses=STATUSES,attentionOptions=ATTENTION,severityCounts=severityCounts,
-                categoryCounts=categoryCounts,departmentCounts=departmentCounts)
+                categoryCounts=categoryCounts,departmentCounts=departmentCounts,
+                detailedCategoryCounts=detailedCategoryCounts,unconfirmedDetailCount=unconfirmedDetailCount)
 
 
 def revisionState(connection, complaint):
@@ -181,6 +191,7 @@ def readComplaint(databasePath, actorId, reference):
         row = connection.execute("""
             SELECT c.complaintId,c.reference,c.description,c.status,c.createdAt,c.updatedAt,
                    u.loginName AS studentName,cat.name AS confirmedCategory,
+                   """ + detail.CURRENT_EVENT_SQL + """ AS detailedCategory,
                    c.confirmedSeverity,c.confirmedCategoryId,c.confirmedDepartmentId,c.assignedStaffId,
                    dep.name AS confirmedDepartment,staff.loginName AS assignedStaff
             FROM Complaints c JOIN Users u ON u.userId=c.studentId
@@ -190,6 +201,8 @@ def readComplaint(databasePath, actorId, reference):
         if row is None:
             return None
         complaint = dict(row)
+        if complaint["detailedCategory"] not in detail.CATEGORIES:
+            complaint["detailedCategory"] = None
         complaintId = complaint["complaintId"]
         runs = {row["task"]: dict(row) for row in connection.execute(LATEST + """
             SELECT inferenceRunId,task,modelName,artifactFingerprint,outcome,threshold,
@@ -218,12 +231,14 @@ def readComplaint(databasePath, actorId, reference):
             # Display only structured review fields, not arbitrary audit JSON.
             decisions = data.get("decisions", []) if event["eventType"] in ("DecisionConfirmed", "DecisionOverridden") else []
             event["decisions"] = [item for item in decisions if isinstance(item, dict)] if isinstance(decisions, list) else []
+            event["detailedCategory"] = detail.readEvent(data) if (event["eventType"] in ("DecisionConfirmed", "DecisionOverridden") and event["previousState"] == "Pending Review" and event["newState"] == "Assigned") else None
             event["priorAssessment"] = data.get("priorAssessment") if event["eventType"] == "Reopened" and isinstance(data.get("priorAssessment"), dict) else None
         assignment = None
         if complaint["status"] == "Pending Review":
             assignment = {
                 "revision": reviewRevision(connection, complaint, runs),
                 "categories": [dict(row) for row in connection.execute("SELECT categoryId AS id,name FROM Categories WHERE active=1 ORDER BY name")],
+                "detailedCategories": detail.DEFINITIONS,
                 "severities": reg.SEVERITIES,
                 "departments": [dict(row) for row in connection.execute("SELECT departmentId AS id,name FROM Departments WHERE active=1 ORDER BY name")],
                 "staff": [dict(row) for row in connection.execute("SELECT userId AS id,loginName AS name FROM Users WHERE active=1 AND role IN ('staff','admin') ORDER BY loginName")],

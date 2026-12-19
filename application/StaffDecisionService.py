@@ -8,7 +8,7 @@ from pathlib import Path
 import re
 
 from application import ComplaintWorkflow as wf, Database as db
-from application import ModelRegistry as reg, StaffReadService as read
+from application import ModelRegistry as reg, StaffReadService as read, DetailedCategory as detail
 
 
 class ReviewConflict(RuntimeError):
@@ -35,7 +35,7 @@ def validateReason(reason):
 
 
 def assign(databasePath, actorId, reference, revision, categoryId, severity,
-           departmentId, assigneeId, reason, acknowledged):
+           departmentId, assigneeId, reason, acknowledged, detailedCategory=None):
     """Review and assign a complaint once; reject stale/invalid requests.
 
     The database's active reference lists and authenticated staff identity
@@ -49,6 +49,7 @@ def assign(databasePath, actorId, reference, revision, categoryId, severity,
     if not isinstance(revision, str) or re.fullmatch(r"[0-9a-f]{64}", revision) is None:
         raise ValueError("Invalid review revision")
     reason = validateReason(reason)
+    detailedCategory = detail.validate(detailedCategory)
     path = Path(databasePath).resolve()
     if not path.is_file():
         raise FileNotFoundError("Application database unavailable")
@@ -113,7 +114,7 @@ def assign(databasePath, actorId, reference, revision, categoryId, severity,
                         reason, previous="Pending Review", new="Assigned", actorId=actorId,
                         details={"decisions":decisions,"assignedStaffId":assigneeId,
                                  "assignedStaffName":assignee["loginName"],"acknowledged":True,
-                                 "reviewRevision":revision})
+                                 "reviewRevision":revision, "detailedCategory":detail.eventData(detailedCategory)})
             wf.addEvent(connection, complaintId, "StatusChanged", "Staff review completed and complaint assigned.",
                         previous="Pending Review", new="Assigned", actorId=actorId)
             return wf.SubmissionReceipt(complaintId, reference, "Assigned")

@@ -46,7 +46,7 @@
             <td><a class="reference-link" href="{{ url_for('staffComplaint', reference=item.reference) }}">{{ item.reference }}</a><small class="cell-note">{{ item.createdAt[:10] }} · {{ item.createdAt[11:16] }}</small></td>
             <td><span class="status-pill">{{ item.status }}</span></td>
             <td><dl class="cell-list"><dt>Category</dt><dd>{{ item.aiCategory or 'Not available' }}</dd><dt>Severity</dt><dd>{{ item.aiSeverity or 'Not available' }}</dd><dt>Top department</dt><dd>{{ item.aiDepartment or 'Not available' }}</dd></dl></td>
-            <td><dl class="cell-list"><dt>Category</dt><dd>{{ item.confirmedCategory or 'Not confirmed' }}</dd><dt>Severity</dt><dd>{{ item.confirmedSeverity or 'Not confirmed' }}</dd><dt>Department</dt><dd>{{ item.confirmedDepartment or 'Not confirmed' }}</dd></dl></td>
+            <td><dl class="cell-list"><dt>Broad category</dt><dd>{{ item.confirmedCategory or 'Not confirmed' }}</dd><dt>Detailed (staff)</dt><dd>{{ item.detailedCategory or 'Not confirmed' }}</dd><dt>Severity</dt><dd>{{ item.confirmedSeverity or 'Not confirmed' }}</dd><dt>Department</dt><dd>{{ item.confirmedDepartment or 'Not confirmed' }}</dd></dl></td>
             <td>
                 {% if item.flaggedTasks %}<span class="attention-label">{{ item.flaggedTasks }} flagged task(s)</span>{% endif %}
                 {% if item.failedTasks %}<span class="attention-label failure">{{ item.failedTasks }} unsuccessful task(s)</span>{% endif %}
@@ -67,9 +67,17 @@
     <div class="section-heading"><h2>Confirmed decision breakdown</h2><span class="muted">{{ summary.overrideEvents }} recorded override event(s)</span></div>
     <p class="field-help">Overall totals from staff-confirmed decisions only; AI suggestions are excluded.</p>
     <div class="breakdown-grid">
-        {% for heading, rows in [('Severity', severityCounts), ('Category', categoryCounts), ('Department', departmentCounts)] %}
+        {% for heading, rows in [('Severity', severityCounts), ('Broad category', categoryCounts), ('Department', departmentCounts)] %}
         <div><h3>{{ heading }}</h3><dl class="count-list">{% for item in rows %}<div><dt>{{ item.label }}</dt><dd>{{ item.total }}</dd></div>{% endfor %}</dl></div>
         {% endfor %}
     </div>
+</section>
+<section class="panel">
+    <h2>Detailed categories — staff confirmed</h2>
+    <p class="field-help">Current human decisions in the eight-category taxonomy, separate from broad AI predictions. Reopened or unclassified complaints are unconfirmed.</p>
+    <div class="breakdown-grid"><div><dl class="count-list">
+        {% for item in detailedCategoryCounts %}<div><dt>{{ item.label }}</dt><dd>{{ item.total }}</dd></div>{% endfor %}
+        <div><dt>Not confirmed</dt><dd>{{ unconfirmedDetailCount }}</dd></div>
+    </dl></div></div>
 </section>
 {% endblock %}
